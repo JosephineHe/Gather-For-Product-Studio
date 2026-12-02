@@ -1,0 +1,159 @@
+<div id="gather-concepts" class="viz-carousel" aria-label="Gather homepage concepts">
+  <section data-variant="Search first" aria-label="Search first homepage"><div class="gather-screen search-first"></div></section>
+  <section data-variant="Restaurant guide" aria-label="Restaurant guide homepage" hidden><div class="gather-screen restaurant-guide"></div></section>
+  <section data-variant="Profile index" aria-label="Profile index homepage" hidden><div class="gather-screen profile-index"></div></section>
+</div>
+<style>
+  #gather-concepts .gather-screen {
+    --paper: light-dark(#fff9ee, #241d18);
+    --ink: light-dark(#32251c, #fff0d9);
+    --secondary-ink: light-dark(#705b4b, #ceb8a1);
+    --line: light-dark(#daccb9, #634f40);
+    --field: light-dark(#fffcf6, #2e251e);
+    --warm: light-dark(#ffedcd, #513629);
+    --cool: light-dark(#dcecf3, #2c414b);
+    --hover: light-dark(#f6ead9, #433529);
+    box-sizing: border-box;
+    min-height: 475px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.45 system-ui, sans-serif;
+  }
+  #gather-concepts .gather-screen * { box-sizing: border-box; }
+  #gather-concepts .gather-bar {
+    display: flex; align-items: center; min-height: 60px;
+    padding: 0 clamp(18px, 5vw, 56px); border-bottom: 1px solid var(--line);
+  }
+  #gather-concepts .gather-brand { font: 850 26px/1 system-ui, sans-serif; letter-spacing: -.075em; }
+  #gather-concepts .gather-main { padding: 38px clamp(18px, 5vw, 56px); }
+  #gather-concepts .gather-title {
+    margin: 0; color: inherit; font: 850 clamp(34px, 6vw, 68px)/.98 system-ui, sans-serif;
+    letter-spacing: -.075em; text-wrap: balance;
+  }
+  #gather-concepts .gather-copy { margin: 11px 0 0; color: var(--secondary-ink); }
+  #gather-concepts .gather-search { min-width: 0; margin-top: 22px; text-align: left; }
+  #gather-concepts .gather-input {
+    display: flex; align-items: center; gap: 10px; padding: 0 13px;
+    background: var(--field); border: 1px solid var(--line); border-radius: 10px;
+  }
+  #gather-concepts .gather-input input {
+    width: 100%; min-width: 0; min-height: 46px; padding: 0;
+    border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 16px;
+  }
+  #gather-concepts input::placeholder { color: var(--secondary-ink); }
+  #gather-concepts .gather-list {
+    margin-top: 7px; padding: 7px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--field); box-shadow: 0 9px 20px light-dark(#492b1112, #0003);
+  }
+  #gather-concepts .gather-list[hidden], #gather-concepts .gather-entry[hidden] { display: none; }
+  #gather-concepts .gather-label, #gather-concepts .gather-empty {
+    margin: 0; padding: 5px 9px; color: var(--secondary-ink); font-size: 12px;
+  }
+  #gather-concepts .gather-entry {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px;
+    width: 100%; min-height: 44px; padding: 5px 9px; border: 0; border-radius: 5px;
+    background: transparent; color: var(--ink); font: inherit; text-align: left;
+  }
+  #gather-concepts .gather-entry:hover, #gather-concepts .gather-entry:focus-visible { background: var(--hover); }
+  #gather-concepts .gather-entry svg { width: 15px; height: 15px; }
+  #gather-concepts .gather-feedback { min-height: 1.45em; margin: 7px 0 0; color: var(--secondary-ink); font-size: 13px; }
+  #gather-concepts .search-first .gather-intro { text-align: center; }
+  #gather-concepts .search-first .gather-search { max-width: 470px; margin-inline: auto; }
+  #gather-concepts .restaurant-guide .gather-main {
+    display: grid; grid-template-columns: 1.04fr 1fr; gap: 26px; align-items: start;
+  }
+  #gather-concepts .restaurant-guide .gather-intro {
+    padding: clamp(22px, 4vw, 46px); background: var(--warm); border-radius: 4px 32px 4px 4px;
+  }
+  #gather-concepts .restaurant-guide .gather-title { font: 500 clamp(35px, 5vw, 60px)/.98 Georgia, serif; letter-spacing: -.055em; }
+  #gather-concepts .restaurant-guide .gather-search { margin-top: 2px; }
+  #gather-concepts .profile-index .gather-main { padding-top: 28px; }
+  #gather-concepts .profile-index .gather-intro {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 24px;
+    padding: 18px 22px; background: var(--cool); border-radius: 4px;
+  }
+  #gather-concepts .profile-index .gather-title { font-size: clamp(29px, 4vw, 45px); }
+  #gather-concepts .profile-index .gather-copy { margin: 0; }
+  #gather-concepts .profile-index .gather-search { margin-top: 15px; }
+  #gather-concepts .profile-index .gather-list { border: 0; border-radius: 0; padding: 0; box-shadow: none; background: transparent; }
+  #gather-concepts .profile-index .gather-entry { border-top: 1px solid var(--line); border-radius: 0; }
+  @media (max-width: 620px) {
+    #gather-concepts .gather-screen { min-height: 525px; }
+    #gather-concepts .restaurant-guide .gather-main { grid-template-columns: 1fr; gap: 14px; }
+    #gather-concepts .gather-main { padding-top: 23px; padding-bottom: 17px; }
+  }
+</style>
+<script>
+  (() => {
+    const root = document.getElementById('gather-concepts');
+    const restaurants = ['IRION', 'Rule of Thirds', 'Atomix'];
+    const concepts = [
+      ['Find a restaurant', 'Search by name to open its profile.'],
+      ['Find your next table', 'Explore menus, signature dishes, and similar restaurants.'],
+      ['Restaurant profiles', 'Choose a restaurant or search by name.']
+    ];
+    root.querySelectorAll('.gather-screen').forEach((screen, index) => {
+      const id = 'gather-search-' + index;
+      const [heading, copy] = concepts[index];
+      screen.innerHTML = `
+        <header class="gather-bar"><span class="gather-brand">Gather</span></header>
+        <main class="gather-main">
+          <div class="gather-intro"><h2 class="gather-title">${heading}</h2><p class="gather-copy">${copy}</p></div>
+          <div class="gather-search" aria-label="Restaurant search">
+            <label class="gather-input" for="${id}">
+              <i data-lucide="search" aria-hidden="true"></i>
+              <input id="${id}" type="search" aria-label="Search restaurants" placeholder="Search restaurants" autocomplete="off" aria-controls="${id}-list">
+            </label>
+            <div class="gather-list" id="${id}-list">
+              <p class="gather-label" aria-live="polite">Search history</p>
+              ${restaurants.map(name => `<button class="gather-entry cursor-interaction" type="button"><i data-lucide="history" aria-hidden="true"></i><span>${name}</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></button>`).join('')}
+              <p class="gather-empty" hidden>No matching restaurants.</p>
+            </div>
+            <p class="gather-feedback" aria-live="polite"></p>
+          </div>
+        </main>`;
+      const search = screen.querySelector('.gather-search');
+      const input = search.querySelector('input');
+      const list = search.querySelector('.gather-list');
+      const label = search.querySelector('.gather-label');
+      const empty = search.querySelector('.gather-empty');
+      const feedback = search.querySelector('.gather-feedback');
+      const entries = [...search.querySelectorAll('.gather-entry')];
+      const state = { showHistory: true };
+      function update() {
+        const query = input.value.trim().toLowerCase();
+        entries.forEach((entry, position) => {
+          entry.hidden = !restaurants[position].toLowerCase().includes(query);
+        });
+        const total = entries.filter(entry => !entry.hidden).length;
+        label.textContent = query ? total + (total === 1 ? ' result' : ' results') : 'Search history';
+        empty.hidden = total > 0;
+        list.hidden = false;
+        feedback.textContent = '';
+      }
+      input.addEventListener('focus', update);
+      input.addEventListener('input', update);
+      search.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          input.focus();
+          list.hidden = true;
+        }
+        if (event.target === input && event.key === 'Enter' && !list.hidden) {
+          const matches = entries.filter(entry => !entry.hidden);
+          if (matches.length === 1) matches[0].click();
+        }
+      });
+      entries.forEach((entry, position) => entry.addEventListener('click', () => {
+        input.value = restaurants[position];
+        input.focus();
+        list.hidden = true;
+        feedback.textContent = restaurants[position] + ' profile selected';
+      }));
+      if (globalThis.Tweak) {
+        const tweak = new Tweak({ container: search, onChange: () => { list.hidden = !state.showHistory; } });
+        tweak.addToggle(state, 'showHistory', { label: 'Show search history' });
+      }
+    });
+  })();
+</script>

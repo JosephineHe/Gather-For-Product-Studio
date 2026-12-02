@@ -222,6 +222,31 @@ main:focus {
   font-size: 11px;
 }
 
+.stats.twin-facts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 172px), 1fr));
+  margin-bottom: 12px;
+}
+
+.twin-facts .stat {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: #fffaf2;
+}
+
+.twin-facts .stat:first-child > strong {
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  line-height: 1.05;
+  margin-block: 8px 4px;
+}
+
+.booking-stat .reservation-action {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 .section {
   margin-top: 24px;
 }
@@ -306,6 +331,12 @@ main:focus {
   width: 19px;
   height: 19px;
 }
+
+.reservation-action {
+  margin-top: 6px;
+}
+
+.irion-visit-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .next p {
   font-size: 11px;
@@ -896,7 +927,7 @@ body:has(.irion-cover, .irion-guide, .irion-detail) { background: #eeeae4; }
 .irion-guide .card { padding: 14px; border-radius: 22px; }
 .irion-guide .card .card-top,.irion-guide .card-info { padding: 0; background: transparent; }
 .irion-guide .card .photo { margin: 10px 0; }
-.irion-guide .card .photo img { aspect-ratio: 2.4; object-fit: cover; }
+.irion-guide .card .photo img { aspect-ratio: 16 / 9; object-fit: cover; }
 .irion-guide .card-top h2 { font-size: 27px; }
 .irion-guide summary,.irion-cover summary { cursor: pointer; }
 .irion-note[open] summary { margin-bottom: 10px; }
@@ -935,9 +966,13 @@ body:has(.irion-cover, .irion-guide, .irion-detail) { background: #eeeae4; }
 .match-ring > span { display: grid; align-content: center; justify-items: center; border-radius: inherit; background: var(--card); color: #462138; }
 .match-ring strong { font: bold 23px/1 Georgia, serif; }
 .match-ring small { font: bold 11px/1.4 ui-monospace, monospace; }
-.restaurant-switch { display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin:0 0 14px; }
-.restaurant-switch > * { color:var(--ink); font:700 13px/1.2 var(--body); padding:10px 13px; text-decoration:none; border:1px solid currentColor; border-radius:100px; }
-.restaurant-switch [aria-current] { background:#282124; color:white; }
+.card-top .match-ring { width: 94px; height: 94px; }
+.card-top .match-ring strong { font-size: 34px; }
+.twin-hero .match-ring { width: clamp(114px, 28vw, 144px); height: clamp(114px, 28vw, 144px); }
+.twin-hero .match-ring strong { font-size: clamp(44px, 10vw, 60px); letter-spacing: -.04em; }
+.twin-hero .match-ring small { font-size: 13px; }
+.twin-hero > div, .card-top > div { min-width: 0; overflow-wrap: anywhere; }
+.restaurant-home-link { display:inline-flex; align-items:center; min-height:44px; margin-bottom:14px; color:var(--ink); font:700 13px/1.2 var(--body); padding:10px 13px; text-decoration:none; border:1px solid currentColor; border-radius:100px; }
 .rule-guide .cover-heading h1 { font-size:clamp(42px,12vw,60px); }
 .rule-guide .rule-sticker { border-radius:50%; object-fit:cover; height:auto; aspect-ratio:1.35; border:3px solid #fff4dc; }
 .rule-guide .dish-ticket .photo img { width:100%; }
