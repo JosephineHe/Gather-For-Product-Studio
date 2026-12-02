@@ -1,8 +1,11 @@
-import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
-import { Footer, Masthead, MatchRing, ScoreColumn } from './components';
+import { BookingStat, Masthead, MatchRing, ScoreColumn, Stat } from './components';
+import { TwinDishHighlights } from './TwinDishHighlights';
+import { twinDishPhotos } from './twin-food';
 
-import { ArrowUpRight, Banknote, CalendarDays, Sparkles, Clock3, Layers2, MapPin, Shrimp, Utensils } from 'lucide-react';
+import { Banknote, CalendarDays, MapPin, Utensils } from 'lucide-react';
+import type { Booking } from './restaurants';
+import { irionDishes, irionMenu } from './irion-data';
 
 const factorIcons = { Dishes: Utensils, Price: Banknote, Location: MapPin };
 const factors = ['Dishes', 'Price', 'Location'] as const;
@@ -17,13 +20,15 @@ type Candidate = {
   dishes?: string;
   crab?: boolean;
   nearby?: boolean;
+  booking?: Booking;
+  bookingRequest?: string;
   prices?: { appetizers: number[]; mains: number[] };
 };
 
-const irionMenu = 'https://www.ubereats.com/store/irion/A05MBUUDU8q4OT9TmORlAw';
 const candidates: Candidate[] = [
   {
     name: 'Rice Thief', area: 'Long Island City', korean: true, crab: true,
+    booking: { platform: 'Resy', url: 'https://resy.com/cities/new-york-ny/venues/rice-thief?venueId=83839' },
     atmosphere: 'Both are sit-down Korean restaurants with seafood and dishes for sharing.',
     dishes: 'Soy-marinated raw blue crab and spicy raw crab, plus gamjatang and beef short rib soup.',
     prices: { appetizers: [13.75, 18, 19, 25.25], mains: [24, 25.75, 27.75, 28, 28, 28, 29.75, 29.75, 34, 35, 35, 35, 40, 44] },
@@ -37,6 +42,7 @@ const candidates: Candidate[] = [
   },
   {
     name: 'Hahm Ji Bach', area: 'Flushing', korean: true, crab: true,
+    bookingRequest: 'https://www.hahmjibach.com/reservation/',
     atmosphere: 'Both offer sit-down Korean meals with dishes to share. Hahm Ji Bach also offers tabletop barbecue.',
     dishes: 'Soy-marinated raw blue crab served as a set.',
     source: 'https://www.hahmjibach.com/product-category/hahm-ji-bach-special/page/2/',
@@ -50,10 +56,12 @@ const candidates: Candidate[] = [
   },
   {
     name: 'Il Falco', area: '21-50 44th Drive, Long Island City', nearby: true,
+    booking: { platform: 'OpenTable', url: 'https://www.opentable.com/il-falco-restaurant' },
     source: 'https://www.ilfalcolic.com/contact-us',
   },
   {
     name: 'Soothr LIC', area: '25-20 43rd Avenue, Long Island City', nearby: true,
+    booking: { platform: 'OpenTable', url: 'https://www.opentable.com/r/soothr-lic-queens' },
     atmosphere: 'Both are sit-down restaurants serving shareable starters and comfort food.',
     prices: { appetizers: [14, 15], mains: [23, 23, 24, 26, 27, 30] },
     source: 'https://soothrlic.com/food-menu',
@@ -77,22 +85,6 @@ const basePrices = { appetizers: [10, 10], mains: [23, 23, 28, 36] };
 const baseline = dinnerPrice(basePrices);
 const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 const money = (price: number) => currency.format(price);
-
-const highlights = [
-  ['Raw marinated crab', 36, 'Marinated raw crab served with rice and banchan.'],
-  ['Raw marinated shrimp', 28, 'Marinated raw shrimp served with rice and banchan.'],
-  ['Gamjatang', 23, 'Korean pork bone stew served with rice and banchan.'],
-  ['Beef bone soup', 23, 'Korean beef bone broth served with rice and banchan.'],
-  ['Fried pork dumplings', 10, 'A crisp starter filled with pork.'],
-] as const;
-
-const dishIllustrations = [
-  '/images/irion/raw-crab.webp',
-  '/images/irion/raw-shrimp.webp',
-  '/images/irion/gamjatang.webp',
-  '/images/irion/beef-soup.webp',
-  '/images/irion/pork-dumplings.webp',
-] as const;
 
 const signatureDishes: Record<string, string[]> = {
   'rice-thief': ['Soy-marinated raw blue crab', 'Gamjatang', 'Galbitang'],
@@ -133,7 +125,7 @@ const dishMatches: Record<string, [string, number, string][]> = {
 };
 
 function comparisons(candidate: Candidate) {
-  return highlights.map((_, index) => dishMatches[slug(candidate.name)]?.[index] ??
+  return irionDishes.map((_, index) => dishMatches[slug(candidate.name)]?.[index] ??
     ['', 0, 'No comparable dish identified in the reviewed menu.'] as const);
 }
 
@@ -156,6 +148,21 @@ function scoreFactors(candidate: Candidate, selected: readonly Factor[]) {
 function matchPercent(candidate: Candidate, selected: readonly Factor[]) {
   return Math.round(scoreFactors(candidate, selected).reduce((sum, factor) => sum + factor.score, 0) / selected.length);
 }
+function IrionTwinFacts({ candidate }: { candidate: Candidate }) {
+  return <div className="stats twin-facts">
+    <Stat label="Estimated dinner"
+      value={candidate.prices ? money(dinnerPrice(candidate.prices)) : 'Unavailable'}
+      detail={candidate.prices ? 'Per person' : 'No comparable estimate available'} />
+    {candidate.booking ? <BookingStat booking={candidate.booking} /> : candidate.bookingRequest ?
+      <div className="stat booking-stat">
+        <span className="label">Reservations</span>
+        <a className="primary reservation-action" href={candidate.bookingRequest}>
+          <CalendarDays aria-hidden="true" /> Request a table
+        </a>
+      </div> : <Stat label="Reservations" value="Unconfirmed" />}
+  </div>;
+}
+
 export function IrionDinner() {
   const [params, setParams] = useSearchParams();
   const active = factors.filter((factor) => params.getAll('match').includes(factor));
@@ -179,7 +186,7 @@ export function IrionDinner() {
 
   return (
     <div className="frame irion-guide">
-      <Masthead step="Dinner twins" back="/" backLabel="IRION" />
+      <Masthead step="Dinner twins" back="/irion" backLabel="IRION" />
       <main id="content" tabIndex={-1}>
         <div className="intro"><span className="eyebrow">Alternatives to IRION</span><h1>Restaurant Twins</h1></div>
         <fieldset className="irion-filters">
@@ -217,12 +224,9 @@ export function IrionDinner() {
                 <div><span className="label">{match.area}</span><h2>{match.name}</h2></div>
                 <MatchRing score={total} />
               </Link>
-              <ProfilePhoto id={slug(match.name)} kind={photos[slug(match.name)]?.room ? 'room' : 'food'} />
-              <div className="card-info">
-                <span><small>Estimated per person</small><strong>{match.prices ? money(dinnerPrice(match.prices)) : 'Unavailable'}</strong></span>
-
-              </div>
-              <details className="card-breakdown"><summary>Why this {total}% match?</summary><IrionMatchVisual candidate={match} selected={selected} /></details>
+              <ProfilePhoto id={slug(match.name)} kind="food" />
+              <IrionTwinFacts candidate={match} />
+              <details className="card-breakdown"><summary>Match breakdown</summary><IrionMatchVisual candidate={match} selected={selected} /></details>
               <Link className="card-more" to={target}>View match details →</Link>
             </article>;
           })}
@@ -236,38 +240,38 @@ function slug(name: string) {
   return name.toLowerCase().replaceAll(' ', '-');
 }
 
-const photos: Record<string, { room?: string; food?: string; caption: string; source: string }> = {
-  irion: {
-    food: '/images/irion/dinner.webp',
-    caption: 'Dinner at IRION', source: 'https://www.theinfatuation.com/new-york/reviews/irion',
-  },
+const photos: Record<string, { room?: string; food?: string; caption: string; source: string; foodSource?: string }> = {
   'rice-thief': {
     room: 'https://coverage-a1933870fdc99036cfa0818041d3e0b8.web.ordersave.com/pluto-images/49c06134-bca3-4c79-acd7-a777ce78b411?fit=cover&w=900',
-    food: 'https://coverage-a1933870fdc99036cfa0818041d3e0b8.web.ordersave.com/pluto-images/0f229408-933d-42d5-af31-fe9cfe08394b?fit=cover&w=900',
+    food: '/images/rice-thief/marinated-crab.png',
     caption: 'Raw marinated crab platter', source: 'https://coverage-a1933870fdc99036cfa0818041d3e0b8.web.ordersave.com/',
   },
   haejang: {
-    food: 'https://static.wixstatic.com/media/14b2bd_688869b1a3624bad957f1f5d2cc11588~mv2.png/v1/fit/w_900,h_900/14b2bd_688869b1a3624bad957f1f5d2cc11588~mv2.png',
+    food: '/images/haejang/gamjatang.png',
     caption: 'Gamjatang at Haejang', source: 'https://www.haejang.com/menu?menu=korean-delights',
   },
   'hahm-ji-bach': {
-    food: 'https://www.hahmjibach.com/wp-content/uploads/2022/12/hahmjibach_S11_%EA%B0%84%EC%9E%A5%EA%B2%8C%EC%9E%A5%EB%B0%B1%EB%B0%98_ganjang_gejang_baekban.jpg',
+    food: '/images/hahm-ji-bach/marinated-crab.jpg',
     caption: 'Soy-marinated raw crab set', source: 'https://www.hahmjibach.com/menu/',
   },
   'kuku-korean-cuisine-lic': {
-    food: 'https://tb-static.uber.com/prod/image-proc/processed_images/0aa0f3226d8af1e80991914ccf9b1739/5143f1e218c67c20fe5a4cd33d90b07b.jpeg',
+    food: '/images/kuku-korean-cuisine-lic/fried-chicken.jpg',
     caption: 'Korean fried chicken at Kuku LIC', source: 'https://postmates.com/store/kuku-korean-cuisine-lic/gfPJXHNVRVWYIEJii0miUw',
   },
   'ramen-spot-lic': {
     room: 'https://pub-ba1a74be17d7442a9f2541946eb9510e.r2.dev/shops/1dfae7c6-432c-48bb-aff7-d1a19038a30f/4.jpg',
-    caption: 'Ramen Spot LIC', source: 'https://joe.coffee/locations/ny/long-island-city/ramen-spot-made-in-ny-lic-long-island-city/',
+    food: '/images/ramen-spot-lic/toroniku-ramen.webp',
+    caption: 'Toroniku ramen at Ramen Spot LIC', source: 'https://joe.coffee/locations/ny/long-island-city/ramen-spot-made-in-ny-lic-long-island-city/',
+    foodSource: 'https://www.gourmandsyndrome.com/nyc/ramen/ramen-spot/',
   },
   'il-falco': {
     room: 'https://static.wixstatic.com/media/ff82e9_dd740567bfe440aaaaa69d4f91781a7d~mv2.jpg/v1/fit/w_900,h_900/IMG_6292.jpg',
-    caption: 'Dinner at Il Falco', source: 'https://www.ilfalcolic.com/',
+    food: '/images/il-falco/mushroom-ravioli.webp',
+    caption: 'Mushroom ravioli at Il Falco', source: 'https://www.ilfalcolic.com/',
+    foodSource: 'https://www.ijustwanttoeat.com/post/restaurant-review/italian-il-falco-in-long-island-city-nyc-new-york',
   },
   'soothr-lic': {
-    food: 'https://static.spotapps.co/spots/f8/22b4c68fd247338c8bb4925e6ac346/w926',
+    food: '/images/soothr-lic/jeeb.jpg',
     caption: 'Jeeb dumplings at Soothr LIC', source: 'https://soothrlic.com/food-menu',
   },
 };
@@ -277,8 +281,8 @@ function ProfilePhoto({ id, kind }: { id: string; kind: 'room' | 'food' }) {
   const url = photo?.[kind];
   if (!url) return null;
   return <figure className={`photo irion-photo ${kind === 'room' ? 'hero-photo' : 'dish-photo'}`}>
-    <img src={url} alt={kind === 'room' ? 'Dining room' : photo.caption} onError={(event) => { event.currentTarget.hidden = true; }} />
-    <figcaption><a href={photo.source}>{kind === 'room' ? 'Dining room photo' : photo.caption} · source</a></figcaption>
+    <img src={url} alt={kind === 'room' ? 'Dining room' : photo.caption} loading={kind === 'food' ? 'lazy' : 'eager'} decoding="async" onError={(event) => { event.currentTarget.hidden = true; }} />
+    <figcaption><a href={kind === 'food' ? photo.foodSource ?? photo.source : photo.source}>{kind === 'room' ? 'Dining room photo' : photo.caption} · source</a></figcaption>
   </figure>;
 }
 
@@ -294,72 +298,21 @@ function IrionMatchVisual({ candidate, selected }: { candidate: Candidate; selec
   </figure>;
 }
 
-const dishLabels = ['Crab', 'Shrimp', 'Pork stew', 'Beef soup', 'Dumplings'];
-
 function DishComparison({ candidate }: { candidate: Candidate }) {
-  const [active, setActive] = useState(0);
-  const rows = comparisons(candidate);
-  const [name, , reason] = rows[active];
-  return <div className="score-panel dish-scores">
-    <div className="score-columns" role="group" aria-label="Compare dishes with IRION">
-      {rows.map(([, score], index) =>
-        <button type="button" className="score-column" key={dishLabels[index]}
-          aria-pressed={active === index} aria-controls="dish-match-note"
-          aria-label={highlights[index][0] + ', ' + score + '% match'}
-          onClick={() => setActive(index)}>
-          <ScoreColumn score={score} label={dishLabels[index]} />
-        </button>)}
-    </div>
-    <div className="dish-match-note" id="dish-match-note" aria-live="polite">
-      <small>IRION · {highlights[active][0]}</small><h3>{name || 'No comparable dish found'}</h3><p>{reason}</p>
-    </div>
-  </div>;
-}
-
-export function IrionProfile() {
-  const [selectedDish, setSelectedDish] = useState<number | null>(null);
-  return <div className="frame irion-cover">
-    <Masthead step="Restaurant" />
-    <main id="content" tabIndex={-1}>
-      <nav className="restaurant-switch" aria-label="Restaurant guides"><span aria-current="page">IRION</span><Link to="/rule-of-thirds">Rule of Thirds</Link><a href="/Gather_Atomix_Restaurant_Twins.html">Atomix</a></nav>
-      <section className="cover-story" aria-labelledby="restaurant-name">
-        <div className="cover-heading"><h1 id="restaurant-name">IRION</h1><span className="cuisine">Contemporary<br />Korean</span></div>
-        <div className="cover-photo">
-          <ProfilePhoto id="irion" kind="food" />
-          <span className="area-sticker"><MapPin />Long Island City</span>
-          <span className="seafood-seal" aria-hidden="true"><Shrimp /></span>
-        </div>
-        <p className="cover-address"><MapPin />21-59 44th Drive</p>
-        <div className="dinner-facts">
-          <span><Banknote /><strong>{money(baseline)}</strong><small>Est. per person</small></span>
-          <span><Clock3 /><strong>5–10 pm</strong><small>Dinner hours</small></span>
-          <a href="https://resy.com/cities/new-york-ny/venues/irion"><CalendarDays /><strong>Resy ↗</strong><small>Reservations</small></a>
-        </div>
-      </section>
-      <section className="menu-sheet">
-        <h2>Dinner highlights</h2>
-        <div className="dish-cloud" role="group" aria-label="Dinner dishes">
-          {highlights.map(([name, price], index) => (
-            <button className="dish-bubble" key={name} type="button"
-              aria-expanded={selectedDish === index} aria-controls="dish-description"
-              onClick={() => setSelectedDish(selectedDish === index ? null : index)}>
-              <img className="bubble-sticker" src={dishIllustrations[index]} alt="" draggable={false} />
-              {index === 0 && <span className="top-pick"><Sparkles aria-hidden="true" />Top pick</span>}
-              <strong>{name}</strong><span className="bubble-price">{money(price)}</span>
-            </button>
-          ))}
-        </div>
-        <div id="dish-description" aria-live="polite">
-          {selectedDish !== null && <article key={selectedDish} className="dish-ticket">
-            <img src={dishIllustrations[selectedDish]} alt="" />
-            <div><h3>{highlights[selectedDish][0]}</h3><p>{highlights[selectedDish][2]}</p></div>
-          </article>}
-        </div>
-        <a className="menu-link" href={irionMenu}>Full ordering menu <ArrowUpRight /></a>
-      </section>
-    </main>
-    <Footer><Link className="primary" to="/irion/twins"><Layers2 /> Explore Restaurant Twins</Link></Footer>
-  </div>;
+  const id = slug(candidate.name);
+  if (!dishMatches[id]) return <p>No comparable dishes were identified on the reviewed menu.</p>;
+  const featuredDish = {
+    'rice-thief': 'Soy-marinated raw blue crab',
+    haejang: 'Gamjatang',
+    'hahm-ji-bach': 'Ganjang gejang baekban',
+  }[id];
+  const featuredPhoto = photos[id];
+  return <TwinDishHighlights restaurant="IRION" dishes={comparisons(candidate).map(([name, score, reason], index) => ({
+    name, score, reason, reference: irionDishes[index].name, photo: twinDishPhotos[id]?.[name] ??
+      (name === featuredDish && featuredPhoto?.food ? {
+        url: featuredPhoto.food, caption: featuredPhoto.caption, credit: 'Restaurant menu', source: featuredPhoto.source,
+      } : undefined),
+  }))} />;
 }
 
 export function IrionTwinProfile() {
@@ -381,7 +334,8 @@ export function IrionTwinProfile() {
         <MatchRing score={matchPercent(match, selected)} />
       </section>
       <ProfilePhoto id={slug(match.name)} kind="room" />
-      <section className="section">
+      <IrionTwinFacts candidate={match} />
+      <section className="katz-card twin-profile-card">
         <h2>How the match adds up</h2>
         <IrionMatchVisual candidate={match} selected={selected} />
               {dishes && <p><strong>Dishes.</strong> {match.dishes}</p>}
@@ -391,12 +345,12 @@ export function IrionTwinProfile() {
               {location && <p><strong>Location.</strong> Near IRION in Court Square, within the 20-minute walking area based on the published addresses.
                 {' '}<a href={`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent('IRION, 21-59 44th Drive, Queens, NY')}&destination=${encodeURIComponent(match.name + ', ' + match.area)}&travelmode=walking`}>Walking directions</a></p>}
       </section>
-            {dishes && <section className="section">
+      <section className="katz-card twin-profile-card">
         <h2>How the dishes compare</h2>
         <DishComparison candidate={match} key={match.name} />
-        <details className="score-guide"><summary>What do the dish percentages mean?</summary><p>100% is the same core dish, 75% is a close preparation, 50% is a partial match, and 0% means no comparable dish was identified.</p></details>
-      </section>}
-      <section className="section">
+        {dishMatches[slug(match.name)] && <details className="score-guide"><summary>What do the dish percentages mean?</summary><p>100% is the same core dish, 75% is a close preparation, and 50% is a partial match.</p></details>}
+      </section>
+      <section className="katz-card twin-profile-card">
         <h2>{dishes ? 'Dinner and atmosphere' : 'Signature dishes'}</h2>
         {dishes ? <>
           {match.atmosphere && <p>{match.atmosphere}</p>}
@@ -406,8 +360,8 @@ export function IrionTwinProfile() {
             <article className="item" key={name}><div className="dish-top"><h3>{name}</h3></div></article>
           ))}
         </div>}
-        <ProfilePhoto id={slug(match.name)} kind="food" />
-        <a href={match.source}>Restaurant details and menu</a>
+        {!dishes && <ProfilePhoto id={slug(match.name)} kind="food" />}
+        <a className="primary twin-menu-action" href={match.source}>Restaurant details and menu</a>
       </section>
     </main>
   </div>;

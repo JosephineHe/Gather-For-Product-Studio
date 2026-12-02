@@ -1,4 +1,4 @@
-import { ArrowLeft, Asterisk, Check } from 'lucide-react';
+import { ArrowLeft, Asterisk, CalendarDays, Check } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { availabilityDate, restaurant, twins, type Booking, type MealId, type Photo, type TwinId } from './restaurants';
@@ -39,25 +39,32 @@ export function Masthead({ step, back, backLabel }: { step: string; back?: strin
   );
 }
 
-export function Stat({ label, value, detail }: { label: string; value: ReactNode; detail: string }) {
+export function Stat({ label, value, detail }: { label: string; value: ReactNode; detail?: string }) {
   return (
     <div className="stat">
       <span className="label">{label}</span>
       <strong>{value}</strong>
-      <small>{detail}</small>
+      {detail && <small>{detail}</small>}
     </div>
   );
 }
 
+export function BookingAction({ booking }: { booking: Booking }) {
+  if (booking.platform === 'Softbite') {
+    return <a href={booking.url} target="_blank" rel="noopener noreferrer">Contact Softbite</a>;
+  }
+  return <a className="primary reservation-action" href={booking.url} target="_blank" rel="noopener noreferrer">
+    <CalendarDays aria-hidden="true" /> Book on {booking.platform}
+  </a>;
+}
+
 export function BookingStat({ booking }: { booking: Booking }) {
   return (
-    <Stat
-      label={booking.opening ? 'Table for two observed' : 'Reservations'}
-      value={<a href={booking.url} target="_blank" rel="noopener noreferrer">
-        {booking.opening ?? (booking.platform === 'Softbite' ? 'Contact Softbite' : `Check ${booking.platform}`)}
-      </a>}
-      detail={booking.opening ? `Checked ${availabilityDate} · ${booking.platform}` : 'See the venue for availability'}
-    />
+    <div className="stat booking-stat">
+      <span className="label">{booking.platform === 'Softbite' ? 'Availability' : 'Reservations'}</span>
+      {booking.opening && <small>Table for two observed: {booking.opening} · Checked {availabilityDate}</small>}
+      <BookingAction booking={booking} />
+    </div>
   );
 }
 
