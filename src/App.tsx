@@ -1,7 +1,9 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Banknote, MapPin, Utensils } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router';
+import { Link, Navigate, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router';
 import { Home } from './Home';
+import { CatalogRestaurant } from './CatalogRestaurant';
+import { CatalogTwins } from './CatalogTwins';
 import { AtomixProfile } from './AtomixProfile';
 import { RuleOfThirdsProfile, savedRuleMeal } from './RuleOfThirdsProfile';
 import { KatzProfile, KatzTwins, KatzTwinProfile } from './Katz';
@@ -9,6 +11,8 @@ import { IrionDinner, IrionTwinProfile } from './IrionDinner';
 import { IrionProfile } from './IrionProfile';
 import { ruleTwinFood, twinDishPhotos } from './twin-food';
 import { TwinDishHighlights } from './TwinDishHighlights';
+import { twinFactors, twinWeights } from './rank-restaurant-twins';
+import { distanceBetween, locationPoints } from './twin-score';
 import {
   BookingStat, ChoiceSummary, Footer, Masthead, MatchRing, ScoreColumn,
   RestaurantPhoto, SelectButton, Stat,
@@ -19,6 +23,19 @@ import {
 } from './restaurants';
 
 const twinIds = Object.keys(twins).filter(isTwinId);
+const ruleFactorLabels = { dishes: 'Dishes', price: 'Price', location: 'Location' };
+const ruleFactorIcons = { dishes: Utensils, price: Banknote, location: MapPin };
+// Coordinates from the NYC inspection venue index.
+const ruleCoordinates = { latitude: 40.72451870397, longitude: -73.95453822415 };
+const ruleTwinCoordinates = {
+  softbite: { latitude: 40.74917195538, longitude: -73.94188576465 },
+  'vert-frais': { latitude: 40.74870007329, longitude: -73.94231566154 },
+  'hi-collar': { latitude: 40.72961316131, longitude: -73.9882304827 },
+  yopparai: { latitude: 40.7197370803, longitude: -73.98474375084 },
+  teruko: { latitude: 40.74445190578, longitude: -73.99652104494 },
+  wakuwaku: { latitude: 40.65591090812, longitude: -74.00707117815 },
+} satisfies Record<TwinId, typeof ruleCoordinates>;
+const ruleDistances = new Map(twinIds.map((id) => [id, distanceBetween(ruleCoordinates, ruleTwinCoordinates[id])]));
 
 function Page({ title, step, back, children, footer }: {
   title: string;
@@ -38,31 +55,35 @@ function Page({ title, step, back, children, footer }: {
   );
 }
 
-function TwinCard({ id, rank }: { id: TwinId; rank: number }) {
+function TwinCard({ id, rank, score, search, location }: {
+  id: TwinId; rank: number; score: number; search: string; location: boolean;
+}) {
   const twin: Twin = twins[id];
-  const { total } = matchPoints(twin);
+  const target = { pathname: `/twins/${twin.meal}/${id}`, search };
+  const distance = ruleDistances.get(id);
 
   return (
     <article className="card" data-tone={twin.tone}>
-      <Link className="card-top" to={`/twins/${twin.meal}/${id}`}>
+      <Link className="card-top" to={target}>
 
         <div>
           <span className="label">Twin {rank}</span>
           <h2>{twin.name}</h2>
         </div>
-        <MatchRing score={total} />
+        <MatchRing score={score} />
       </Link>
       {ruleTwinFood[id] && <RestaurantPhoto photo={ruleTwinFood[id]} kind="hero-photo" />}
       <div className="stats twin-facts">
         <Stat label="Estimated per person" value={formatPrice(twin.price)} />
         <BookingStat booking={twin.booking} />
       </div>
+      {location && distance != null && <p>{distance.toFixed(1)} km from Rule of Thirds in a straight line</p>}
       {twin.affiliation && <p className="card-affiliation"><span className="label">Same restaurant group</span></p>}
       <details className="card-breakdown">
-        <summary>Match breakdown</summary>
+        <summary>Overall match breakdown · {matchPoints(twin).total}%</summary>
         <MatchVisual twin={twin} />
       </details>
-      <Link className="card-more" to={`/twins/${twin.meal}/${id}`} aria-label={`View ${twin.name} match details`}>
+      <Link className="card-more" to={target} aria-label={`View ${twin.name} match details`}>
         View match details <ArrowRight aria-hidden="true" />
       </Link>
     </article>
@@ -70,10 +91,22 @@ function TwinCard({ id, rank }: { id: TwinId; rank: number }) {
 }
 
 function OverviewPage({ meal }: { meal: MealId }) {
+  const [params, setParams] = useSearchParams();
   const menu = meals[meal];
+  const selected = twinFactors.filter((factor) => params.getAll('match').includes(factor));
+  const maximum = selected.reduce((total, factor) => total + twinWeights[factor], 0);
   const ranked = twinIds
     .filter((id) => twins[id].meal === meal)
-    .sort((a, b) => matchPoints(twins[b]).total - matchPoints(twins[a]).total);
+    .flatMap((id) => {
+      const points = matchPoints(twins[id]);
+      if (!maximum) return [{ id, score: points.total }];
+      const distance = ruleDistances.get(id);
+      if (selected.includes('location') && distance == null) return [];
+      const scores = { ...points, location: distance == null ? 0 : locationPoints(distance, twinWeights.location) };
+      const score = Math.round(selected.reduce((total, factor) => total + scores[factor], 0) / maximum * 100);
+      return [{ id, score }];
+    })
+    .sort((a, b) => b.score - a.score);
 
   return (
     <Page title={`${menu.label} Twins`} step="Compare" back={"/rule-of-thirds?meal=" + meal}>
@@ -82,8 +115,24 @@ function OverviewPage({ meal }: { meal: MealId }) {
         <h1>{menu.label} Twins</h1>
         <p>Compare dishes, estimated prices and atmosphere for the same meal.</p>
       </div>
+      <fieldset className="irion-filters">
+        <legend>Match on</legend>
+        {twinFactors.map((factor) => {
+          const Icon = ruleFactorIcons[factor];
+          return <button key={factor} type="button" aria-pressed={selected.includes(factor)} onClick={() => {
+            const next = new URLSearchParams(params);
+            next.delete('match');
+            for (const item of twinFactors) {
+              if (item === factor ? !selected.includes(item) : selected.includes(item)) next.append('match', item);
+            }
+            setParams(next, { replace: true });
+          }}><Icon aria-hidden="true" />{ruleFactorLabels[factor]}</button>;
+        })}
+      </fieldset>
+      <p role="status">{selected.length ? 'Showing match percentages for ' + selected.map((factor) => ruleFactorLabels[factor]).join(' and ') + '.' : 'Showing overall match percentages.'}</p>
       <div className="cards">
-        {ranked.map((id, index) => <TwinCard id={id} rank={index + 1} key={id} />)}
+        {ranked.map(({ id, score }, index) => <TwinCard id={id} rank={index + 1} key={id}
+          score={score} search={params.toString()} location={selected.includes('location')} />)}
       </div>
       <ChoiceSummary meal={meal} allowReset />
       {meal === 'dinner' && <p className="footnote">Dinner times were observed Nov. 10, 2026. Follow the booking links for current availability.</p>}
@@ -162,11 +211,12 @@ function MatchBreakdown({ twin }: { twin: Twin }) {
 }
 
 function TwinPage({ id }: { id: TwinId }) {
+  const { search } = useLocation();
   const twin: Twin = twins[id];
   const menu: Meal = meals[twin.meal];
 
   return (
-    <Page title={twin.name} step="Twin details" back={`/twins/${twin.meal}`} footer={
+    <Page title={twin.name} step="Twin details" back={`/twins/${twin.meal}${search}`} footer={
       <Footer note={`Records your ${menu.label.toLowerCase()} study choice.`}><SelectButton id={id} /></Footer>
     }>
       <section className="hero twin-hero" data-tone={twin.tone}>
@@ -231,6 +281,9 @@ export function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/restaurants/:id" element={<CatalogRestaurant />} />
+      <Route path="/restaurants/:id/twins" element={<CatalogTwins />} />
+      <Route path="/restaurants/:id/twins/:twinId" element={<CatalogTwins />} />
       <Route path="/atomix" element={<AtomixProfile />} />
       <Route path="/katz" element={<KatzProfile />} />
       <Route path="/katz/twins" element={<KatzTwins />} />

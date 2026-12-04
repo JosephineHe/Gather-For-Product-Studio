@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "saranrom-thai",
+  "camis": "50141338",
+  "name": "Saranrom Thai",
+  "aliases": [
+    "Saran Rom"
+  ],
+  "neighborhood": "Elmhurst",
+  "address": "81-10 Broadway, Elmhurst, NY 11373",
+  "cuisine": "Thai",
+  "coordinates": null,
+  "website": "https://saranromthai.com/",
+  "photo": {
+    "url": "/images/sripraphai/saranrom-storefront.jpg",
+    "alt": "Saranrom Thai storefront",
+    "credit": "Saranrom Thai",
+    "source": {
+      "label": "Saranrom Thai",
+      "url": "https://saranromthai.com/",
+      "checkedOn": "2026-12-03"
+    }
+  },
+  "hours": null,
+  "reservation": {
+    "type": "phone",
+    "phone": "347-808-0545",
+    "source": {
+      "label": "Saranrom Thai reservation policy",
+      "url": "https://saranromthai.com/contact/",
+      "checkedOn": "2026-12-03"
+    }
+  },
+  "meals": [
+    {
+      "id": "dinner",
+      "label": "Dinner",
+      "format": "a_la_carte",
+      "hours": null,
+      "menu": {
+        "label": "Saranrom Thai location-specific menu",
+        "url": "https://order.online/store/-24784487/",
+        "checkedOn": "2026-12-03"
+      },
+      "priceChannel": "online_ordering",
+      "highlights": [
+        {
+          "name": "Pad Thai",
+          "price": {
+            "amount": 16.95
+          },
+          "tags": [
+            "pad thai",
+            "rice noodles",
+            "stir fried",
+            "tamarind"
+          ]
+        },
+        {
+          "name": "Pad Se Ew",
+          "price": {
+            "amount": 16.95
+          },
+          "tags": [
+            "pad see ew",
+            "wide rice noodles",
+            "stir fried",
+            "soy sauce"
+          ]
+        },
+        {
+          "name": "Green Curry",
+          "price": {
+            "amount": 16.95
+          },
+          "tags": [
+            "green curry",
+            "coconut curry",
+            "thai eggplant"
+          ]
+        },
+        {
+          "name": "Crabmeat Fried Rice",
+          "price": {
+            "amount": 19.95
+          },
+          "tags": [
+            "crab",
+            "fried rice"
+          ]
+        }
+      ],
+      "sampleOrder": {
+        "items": [
+          {
+            "name": "Pad Thai",
+            "quantity": 1,
+            "unitPrice": 16.95
+          },
+          {
+            "name": "Pad Se Ew",
+            "quantity": 1,
+            "unitPrice": 16.95
+          }
+        ],
+        "partySize": 2,
+        "total": 33.9,
+        "perPerson": 16.95,
+        "includes": "Listed base prices before add-ons, fees, drinks, tax, and tip.",
+        "source": {
+          "label": "Saranrom Thai location-specific menu",
+          "url": "https://order.online/store/-24784487/",
+          "checkedOn": "2026-12-03"
+        },
+        "comparisonKey": "thai-two-noodle-mains"
+      },
+      "tastingMenuPrice": null
+    }
+  ],
+  "ratings": [],
+  "hype": null,
+  "socialPosts": [],
+  "socialMetrics": [],
+  "realityFindings": [],
+  "atmosphere": {
+    "summary": "A small dining room with dishes served family-style. The restaurant welcomes walk-ins and recommends calling ahead at peak dinner times.",
+    "source": {
+      "label": "Saranrom Thai FAQ",
+      "url": "https://saranromthai.com/faq/",
+      "checkedOn": "2026-12-03"
+    }
+  }
+}

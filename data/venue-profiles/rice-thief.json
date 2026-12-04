@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "id": "rice-thief",
+  "camis": "50147625",
+  "name": "Rice Thief",
+  "aliases": [],
+  "neighborhood": "Long Island City",
+  "address": "39-37 30th Street, Long Island City, NY 11101",
+  "cuisine": "Korean",
+  "coordinates": null,
+  "website": null,
+  "photo": null,
+  "hours": null,
+  "reservation": null,
+  "meals": [
+    {
+      "id": "dinner",
+      "label": "Dinner",
+      "format": "a_la_carte",
+      "hours": null,
+      "menu": {
+        "label": "Rice Thief location-specific menu",
+        "url": "https://order.online/store/24612043",
+        "checkedOn": "2026-12-03"
+      },
+      "priceChannel": "online_ordering",
+      "highlights": [
+        {
+          "name": "Soy Set",
+          "price": {
+            "amount": 24.75
+          },
+          "tags": [
+            "ganjang gejang",
+            "raw crab",
+            "soy marinade",
+            "raw shrimp",
+            "set meal"
+          ],
+          "signature": true
+        },
+        {
+          "name": "Gamja Tang",
+          "price": {
+            "amount": 27.75
+          },
+          "tags": [
+            "gamjatang",
+            "pork bone",
+            "stew",
+            "potato"
+          ]
+        },
+        {
+          "name": "Galbi Tang",
+          "price": {
+            "amount": 32
+          },
+          "tags": [
+            "galbitang",
+            "beef short rib",
+            "broth"
+          ]
+        },
+        {
+          "name": "Mushroom DwenJang Jigae",
+          "price": {
+            "amount": 25.75
+          },
+          "tags": [
+            "doenjang jjigae",
+            "mushroom",
+            "soybean paste stew"
+          ]
+        }
+      ],
+      "sampleOrder": {
+        "items": [
+          {
+            "name": "Soy Set",
+            "quantity": 1,
+            "unitPrice": 24.75
+          },
+          {
+            "name": "Gamja Tang",
+            "quantity": 1,
+            "unitPrice": 27.75
+          }
+        ],
+        "partySize": 2,
+        "total": 52.5,
+        "perPerson": 26.25,
+        "includes": "Listed base prices before add-ons, fees, drinks, tax, and tip.",
+        "source": {
+          "label": "Rice Thief location-specific menu",
+          "url": "https://order.online/store/24612043",
+          "checkedOn": "2026-12-03"
+        }
+      },
+      "tastingMenuPrice": null
+    }
+  ],
+  "ratings": [],
+  "hype": null,
+  "socialPosts": [],
+  "socialMetrics": [],
+  "realityFindings": []
+}

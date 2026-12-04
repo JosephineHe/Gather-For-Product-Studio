@@ -1,0 +1,853 @@
+{
+  "rubricVersion": "nyc-attention-pilot-v1",
+  "assessedOn": "2026-12-03",
+  "kind": "manual_pilot_estimates",
+  "rubric": {
+    "review_activity": "Use one address-matched review count without pooling platforms. 10 points below 100, 20 for 100–499, 30 for 500–1,499, 40 for 1,500 or more. A missing count stays unknown. Capture recency when available, with no separate points in this pilot.",
+    "coverage": "10 for limited, niche or older coverage, 20 for one substantial feature within three years, 30 for two independent features with at least one within three years, 35 for three independent features with at least two current. Count a publication once.",
+    "demand": "10 for a single or limited indication of busyness or bookings, 20 for recurring waits supported by multiple sources, 25 for corroborated hard-to-get reservations or an equivalent sustained demand pattern. Missing demand evidence stays unknown.",
+    "release": "Require at least two scored signal types. Use the sum of supported points as the conservative estimate. A missing signal contributes zero to the lower bound and its full weight to the upper bound. Withhold a public score when the range straddles the above-50 threshold."
+  },
+  "calibration": {
+    "assessedOn": "2026-12-03",
+    "status": "active_two_anchor",
+    "method": "Piecewise linear interpolation. Store raw scores and ranges unchanged and round only for display. Compare unrounded values against 50. A range crossing 50 remains unpublished.",
+    "referenceVenues": [
+      {
+        "name": "IRION",
+        "existingRating": 85,
+        "fit": false,
+        "rawRange": [
+          40,
+          65
+        ],
+        "signals": [
+          {
+            "type": "review_activity",
+            "points": 10,
+            "evidence": "48 Resy reviews on the address-matched snapshot.",
+            "sources": [
+              "https://www.amex-dining-explorer.com/restaurant/irion-new-york/"
+            ]
+          },
+          {
+            "type": "coverage",
+            "points": 30,
+            "evidence": "A recent Infatuation review and independent Eater opening coverage.",
+            "sources": [
+              "https://www.theinfatuation.com/new-york/reviews/irion",
+              "https://ny.eater.com/restaurant-openings/414196/nyc-new-restaurant-openings-october-2026"
+            ]
+          },
+          {
+            "type": "demand",
+            "points": null,
+            "evidence": "A limited daily bo ssam quantity describes supply. The sources did not establish recurring sellouts or reservation scarcity.",
+            "sources": [
+              "https://ny.eater.com/restaurant-openings/414196/nyc-new-restaurant-openings-october-2026",
+              "https://resy.com/cities/new-york-ny/venues/irion"
+            ]
+          }
+        ],
+        "id": "irion",
+        "ratingPolicy": "retained"
+      },
+      {
+        "name": "Rule of Thirds",
+        "existingRating": 88,
+        "fit": true,
+        "rawRange": [
+          80,
+          80
+        ],
+        "signals": [
+          {
+            "type": "review_activity",
+            "points": 40,
+            "evidence": "An address-matched listing reports 1,601 Google reviews.",
+            "sources": [
+              "https://www.eatrealfoodnyc.com/restaurants/rule-of-thirds"
+            ]
+          },
+          {
+            "type": "coverage",
+            "points": 30,
+            "evidence": "A 2026 Resy editorial guide and a standalone Infatuation review.",
+            "sources": [
+              "https://blog.resy.com/2026/02/best-restaurants-greenpoint-brooklyn-nyc/",
+              "https://www.theinfatuation.com/new-york/reviews/rule-of-thirds"
+            ]
+          },
+          {
+            "type": "demand",
+            "points": 10,
+            "evidence": "A dining guide reports that peak weekend dinner seats are harder to obtain than other times, with mixed reports on walk-in waits.",
+            "sources": [
+              "https://joinpearl.co/restaurants/new-york-city/rule-of-thirds",
+              "https://www.reddit.com/r/NYCbitcheswithtaste/comments/1qtzho4/where_can_i_get_a_giant_pancake_and_a_reservation/"
+            ]
+          }
+        ],
+        "id": "rule-of-thirds",
+        "ratingPolicy": "calibrated"
+      },
+      {
+        "name": "Atomix",
+        "existingRating": 95,
+        "fit": true,
+        "rawRange": [
+          90,
+          90
+        ],
+        "signals": [
+          {
+            "type": "review_activity",
+            "points": 30,
+            "evidence": "An address-matched listing reports roughly 530 Google reviews.",
+            "sources": [
+              "https://outlas.ai/venue/atomix-new-york/"
+            ]
+          },
+          {
+            "type": "coverage",
+            "points": 35,
+            "evidence": "Recent coverage from Michelin, The Infatuation, and the 2026 50 Best rankings.",
+            "sources": [
+              "https://guide.michelin.com/us/en/new-york-state/new-york/restaurant/atomix",
+              "https://www.theinfatuation.com/new-york/reviews/atomix",
+              "https://www.the50.com/restaurants/best-in-the-world/the-list/atomix.html"
+            ]
+          },
+          {
+            "type": "demand",
+            "points": 25,
+            "evidence": "The Infatuation reports scarce reservations and a separate tracker observed a fully booked window.",
+            "sources": [
+              "https://www.theinfatuation.com/new-york/guides/toughest-restaurant-reservations-nyc",
+              "https://snagres.com/guides/hardest-reservations-nyc"
+            ]
+          }
+        ],
+        "id": "atomix",
+        "ratingPolicy": "calibrated"
+      }
+    ],
+    "knots": [
+      [
+        0,
+        0
+      ],
+      [
+        50,
+        50
+      ],
+      [
+        80,
+        88
+      ],
+      [
+        90,
+        95
+      ],
+      [
+        100,
+        100
+      ]
+    ],
+    "version": "nyc-attention-calibrated-v1",
+    "completedProfileAssessments": [
+      {
+        "id": "katz",
+        "name": "Katz’s Delicatessen",
+        "existingRating": 96,
+        "fit": false,
+        "rawRange": [
+          95,
+          95
+        ],
+        "signals": [
+          {
+            "type": "review_activity",
+            "points": 40,
+            "evidence": "The address-matched Tripadvisor listing has more than 18,000 reviews.",
+            "sources": [
+              "https://www.tripadvisor.com/Restaurant_Review-g60763-d425787-Reviews-Katz_s_Deli-New_York_City_New_York.html"
+            ]
+          },
+          {
+            "type": "coverage",
+            "points": 35,
+            "evidence": "Three independent publications cover the East Houston Street deli, including recent features in Time Out and The Infatuation.",
+            "sources": [
+              "https://www.timeout.com/newyork/restaurants/katzs-delicatessen",
+              "https://www.theinfatuation.com/new-york/reviews/katzs-deli",
+              "https://guide.michelin.com/us/en/new-york-state/new-york/restaurant/katz-s?millesime=2025"
+            ]
+          },
+          {
+            "type": "demand",
+            "points": 20,
+            "evidence": "Time Out reports recurring lines down the block, corroborated by Tripadvisor diners.",
+            "sources": [
+              "https://www.timeout.com/newyork/restaurants/katzs-delicatessen",
+              "https://www.tripadvisor.co.uk/Restaurant_Review-g60763-d425787-Reviews-Katz_s_Deli-New_York_City_New_York.html"
+            ]
+          }
+        ],
+        "ratingPolicy": "calibrated"
+      }
+    ]
+  },
+  "venues": [
+    {
+      "camis": "50008918",
+      "name": "Hahm Ji Bach",
+      "location": "Flushing",
+      "estimatedScore": 50,
+      "plausibleRange": [
+        50,
+        50
+      ],
+      "reviewStatus": "ready_for_review",
+      "signals": [
+        {
+          "type": "review_activity",
+          "points": 30,
+          "finding": "Roadtrippers lists 1,431 Yelp reviews for this address. Restaurantji separately shows 344 ratings, and the counts were not pooled.",
+          "sources": [
+            {
+              "label": "Yelp count via Roadtrippers",
+              "url": "https://maps.roadtrippers.com/us/flushing-ny/food-drink/hahm-ji-bach",
+              "checkedOn": "2026-12-03"
+            },
+            {
+              "label": "Restaurantji",
+              "url": "https://www.restaurantji.com/ny/flushing/hahm-ji-bach-/",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "coverage",
+          "points": 10,
+          "finding": "A dedicated Infatuation review and an Asian American Federation feature provide older coverage.",
+          "sources": [
+            {
+              "label": "The Infatuation",
+              "url": "https://www.theinfatuation.com/new-york/reviews/hahm-ji-bach",
+              "checkedOn": "2026-12-03"
+            },
+            {
+              "label": "Asian American Federation",
+              "url": "https://www.youtube.com/watch?v=sfiZg6lnDdI",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "demand",
+          "points": 10,
+          "finding": "The Infatuation describes busy Saturday service, and Restaurantji mentions a line. Current recurring waits were not independently measured.",
+          "sources": [
+            {
+              "label": "The Infatuation",
+              "url": "https://www.theinfatuation.com/new-york/reviews/hahm-ji-bach",
+              "checkedOn": "2026-12-03"
+            },
+            {
+              "label": "Restaurantji",
+              "url": "https://www.restaurantji.com/ny/flushing/hahm-ji-bach-/",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        }
+      ],
+      "calibration": {
+        "displayRange": [
+          50,
+          50
+        ],
+        "displayedRating": 50,
+        "twinsEligibility": "below_or_at_cutoff"
+      }
+    },
+    {
+      "camis": "50133311",
+      "name": "Softbite",
+      "location": "Long Island City",
+      "estimatedScore": 30,
+      "plausibleRange": [
+        30,
+        55
+      ],
+      "reviewStatus": "needs_evidence",
+      "signals": [
+        {
+          "type": "review_activity",
+          "points": 20,
+          "finding": "Restaurantji lists 277 reviews at the Crescent Street location.",
+          "sources": [
+            {
+              "label": "Restaurantji",
+              "url": "https://www.restaurantji.com/ny/queens/softbite-brunch-and-souffl-pancakes-/",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "coverage",
+          "points": 10,
+          "finding": "Local discovery and creator listings cover the soufflé pancakes. The material found is limited in depth and dating.",
+          "sources": [
+            {
+              "label": "Nooklyn",
+              "url": "https://nooklyn.com/locations/EC4EieTOwtdGjSIXqRyy",
+              "checkedOn": "2026-12-03"
+            },
+            {
+              "label": "Tabi creator listings",
+              "url": "https://tabi.place/place/HAGGWDMDwhPXOy8ZQtn0",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "demand",
+          "points": null,
+          "finding": "The reported wait for made-to-order pancakes does not establish a wait for a table.",
+          "sources": [
+            {
+              "label": "Atly",
+              "url": "https://www.atly.com/location/Softbite-Souffl%C3%A9-Pancakes",
+              "checkedOn": "2026-12-03"
+            },
+            {
+              "label": "Softbite preparation notes",
+              "url": "https://www.softbite.us/about",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        }
+      ],
+      "calibration": {
+        "displayRange": [
+          30,
+          56
+        ],
+        "displayedRating": null,
+        "twinsEligibility": "withheld_pending_evidence"
+      }
+    },
+    {
+      "camis": "50147625",
+      "name": "Rice Thief",
+      "location": "Long Island City",
+      "estimatedScore": 50,
+      "plausibleRange": [
+        50,
+        50
+      ],
+      "reviewStatus": "ready_for_review",
+      "signals": [
+        {
+          "type": "review_activity",
+          "points": 20,
+          "finding": "Restaurant Voyage reports 447 Google reviews for the 30th Street location.",
+          "sources": [
+            {
+              "label": "Google count via Restaurant Voyage",
+              "url": "https://restaurant.voyage/business/rice-thief-long-island-city",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "coverage",
+          "points": 20,
+          "finding": "A dedicated Infatuation review from 2024 covers the restaurant's raw marinated crab.",
+          "sources": [
+            {
+              "label": "The Infatuation",
+              "url": "https://www.theinfatuation.com/new-york/reviews/rice-thief",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "demand",
+          "points": 10,
+          "finding": "A recent location-specific diner tip reports that walk-in seating fills around 7 PM.",
+          "sources": [
+            {
+              "label": "Corner diner tip",
+              "url": "https://www.corner.inc/place/pm4C6QPRjfe8?listId=13060b35-43b7-42e0-952d-2cdfbc5cc4dd",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        }
+      ],
+      "calibration": {
+        "displayRange": [
+          50,
+          50
+        ],
+        "displayedRating": 50,
+        "twinsEligibility": "below_or_at_cutoff"
+      }
+    },
+    {
+      "camis": "41461099",
+      "name": "SriPraPhai",
+      "location": "Woodside",
+      "estimatedScore": 70,
+      "plausibleRange": [
+        70,
+        70
+      ],
+      "reviewStatus": "ready_for_review",
+      "signals": [
+        {
+          "type": "review_activity",
+          "points": 40,
+          "finding": "Restaurant Voyage reports about 2,300 Google reviews for the Woodside location.",
+          "sources": [
+            {
+              "label": "Google count via Restaurant Voyage",
+              "url": "https://restaurant.voyage/business/sripraphai-woodside",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "coverage",
+          "points": 20,
+          "finding": "A recent standalone Infatuation review covers the Woodside restaurant.",
+          "sources": [
+            {
+              "label": "The Infatuation",
+              "url": "https://www.theinfatuation.com/new-york/reviews/sripraphai",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "demand",
+          "points": 10,
+          "finding": "A location-specific guide reports weekend dinner waits.",
+          "sources": [
+            {
+              "label": "LovelyNYC",
+              "url": "https://lovelynyc.com/eat-drink/sripraphai/",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        }
+      ],
+      "calibration": {
+        "displayRange": [
+          75,
+          75
+        ],
+        "displayedRating": 75,
+        "twinsEligibility": "passes_hype_cutoff"
+      }
+    },
+    {
+      "camis": "40575863",
+      "name": "Joe’s Pizza",
+      "location": "Carmine Street",
+      "estimatedScore": 90,
+      "plausibleRange": [
+        90,
+        90
+      ],
+      "reviewStatus": "ready_for_review",
+      "signals": [
+        {
+          "type": "review_activity",
+          "points": 40,
+          "finding": "Tripadvisor displays 1,724 reviews for 7 Carmine Street.",
+          "sources": [
+            {
+              "label": "Tripadvisor",
+              "url": "https://www.tripadvisor.com/Restaurant_Review-g60763-d457157-Reviews-Joe_s_Pizza_Carmine_St-New_York_City_New_York.html",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "coverage",
+          "points": 30,
+          "finding": "Time Out and The Infatuation both cover the original Carmine Street shop.",
+          "sources": [
+            {
+              "label": "Time Out",
+              "url": "https://www.timeout.com/newyork/restaurants/joes-pizza-1",
+              "checkedOn": "2026-12-03"
+            },
+            {
+              "label": "The Infatuation",
+              "url": "https://www.theinfatuation.com/new-york/reviews/joes-pizza",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "demand",
+          "points": 20,
+          "finding": "The Infatuation reports routine lines, and Tripadvisor diners corroborate queues.",
+          "sources": [
+            {
+              "label": "The Infatuation",
+              "url": "https://www.theinfatuation.com/new-york/reviews/joes-pizza",
+              "checkedOn": "2026-12-03"
+            },
+            {
+              "label": "Tripadvisor",
+              "url": "https://www.tripadvisor.com/Restaurant_Review-g60763-d457157-Reviews-Joe_s_Pizza_Carmine_St-New_York_City_New_York.html",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        }
+      ],
+      "calibration": {
+        "displayRange": [
+          95,
+          95
+        ],
+        "displayedRating": 95,
+        "twinsEligibility": "passes_hype_cutoff"
+      }
+    },
+    {
+      "camis": "50096557",
+      "name": "Los Tacos No. 1",
+      "location": "Chelsea Market",
+      "estimatedScore": 90,
+      "plausibleRange": [
+        90,
+        90
+      ],
+      "reviewStatus": "ready_for_review",
+      "signals": [
+        {
+          "type": "review_activity",
+          "points": 40,
+          "finding": "Tripadvisor displays more than 1,800 reviews for the Chelsea Market location.",
+          "sources": [
+            {
+              "label": "Tripadvisor",
+              "url": "https://www.tripadvisor.com/Restaurant_Review-g60763-d4578404-Reviews-Los_Tacos_No_1-New_York_City_New_York.html",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "coverage",
+          "points": 30,
+          "finding": "A dedicated Infatuation review and a 2025 Chelsea Market creator feature cover this location.",
+          "sources": [
+            {
+              "label": "The Infatuation",
+              "url": "https://www.theinfatuation.com/new-york/reviews/los-tacos-no-1",
+              "checkedOn": "2026-12-03"
+            },
+            {
+              "label": "Chelsea Market video",
+              "url": "https://www.youtube.com/watch?v=c_MsvOqDXR4",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "demand",
+          "points": 20,
+          "finding": "A storefront guide describes queues at Chelsea Market, and Tripadvisor diners corroborate them.",
+          "sources": [
+            {
+              "label": "NYC Storefronts",
+              "url": "https://prestelpublishing.penguinrandomhouse.de/leseprobe/NYC-Storefronts/leseprobe_9783791388304.pdf#page=23",
+              "checkedOn": "2026-12-03"
+            },
+            {
+              "label": "Tripadvisor",
+              "url": "https://www.tripadvisor.com/Restaurant_Review-g60763-d4578404-Reviews-Los_Tacos_No_1-New_York_City_New_York.html",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        }
+      ],
+      "calibration": {
+        "displayRange": [
+          95,
+          95
+        ],
+        "displayedRating": 95,
+        "twinsEligibility": "passes_hype_cutoff"
+      }
+    },
+    {
+      "camis": "50163415",
+      "name": "Nan Xiang Xiao Long Bao",
+      "location": "Flushing",
+      "estimatedScore": 85,
+      "plausibleRange": [
+        85,
+        85
+      ],
+      "reviewStatus": "ready_for_review",
+      "signals": [
+        {
+          "type": "review_activity",
+          "points": 30,
+          "finding": "Restaurantji lists 1,319 reviews at the Prince Street location.",
+          "sources": [
+            {
+              "label": "Restaurantji",
+              "url": "https://www.restaurantji.com/ny/queens/nan-xiang-xiao-long-bao-/",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "coverage",
+          "points": 35,
+          "finding": "Two 2026 guides and a standalone Infatuation review cover the Flushing flagship.",
+          "sources": [
+            {
+              "label": "East Table",
+              "url": "https://www.easttable.com/eat-out/flushing-asian-dining-guide",
+              "checkedOn": "2026-12-03"
+            },
+            {
+              "label": "KLM travel guide",
+              "url": "https://irp.cdn-website.com/69126951/files/uploaded/KLM-HHD2026-11.pdf#page=38",
+              "checkedOn": "2026-12-03"
+            },
+            {
+              "label": "The Infatuation",
+              "url": "https://www.theinfatuation.com/new-york/reviews/nan-xiang-xiao-long-bao",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "demand",
+          "points": 20,
+          "finding": "Two independent guides describe queues at lunchtime or on weekends.",
+          "sources": [
+            {
+              "label": "PlateDiary",
+              "url": "https://platediary.app/guides/flushing-food-guide",
+              "checkedOn": "2026-12-03"
+            },
+            {
+              "label": "The Infatuation",
+              "url": "https://www.theinfatuation.com/new-york/reviews/nan-xiang-xiao-long-bao",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        }
+      ],
+      "calibration": {
+        "displayRange": [
+          92,
+          92
+        ],
+        "displayedRating": 92,
+        "twinsEligibility": "passes_hype_cutoff"
+      }
+    },
+    {
+      "camis": "40729439",
+      "name": "Cositas Ricas",
+      "location": "Jackson Heights",
+      "estimatedScore": 50,
+      "plausibleRange": [
+        50,
+        50
+      ],
+      "reviewStatus": "ready_for_review",
+      "signals": [
+        {
+          "type": "review_activity",
+          "points": 20,
+          "finding": "Restaurantji lists 343 reviews for the Roosevelt Avenue diner.",
+          "sources": [
+            {
+              "label": "Restaurantji",
+              "url": "https://www.restaurantji.com/ny/jackson-heights/cositas-ricas-/",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "coverage",
+          "points": 20,
+          "finding": "The Infatuation published a standalone Jackson Heights review within the past three years.",
+          "sources": [
+            {
+              "label": "The Infatuation",
+              "url": "https://www.theinfatuation.com/new-york/reviews/cositas-ricas",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "demand",
+          "points": 10,
+          "finding": "Diner accounts mention weekend crowding. Sustained waits were not independently verified.",
+          "sources": [
+            {
+              "label": "Diner review listing",
+              "url": "https://a-better-place.com/US/cositas-ricas-i784637.html",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        }
+      ],
+      "calibration": {
+        "displayRange": [
+          50,
+          50
+        ],
+        "displayedRating": 50,
+        "twinsEligibility": "below_or_at_cutoff"
+      }
+    },
+    {
+      "camis": "50050375",
+      "name": "Semma",
+      "location": "West Village",
+      "estimatedScore": 90,
+      "plausibleRange": [
+        90,
+        90
+      ],
+      "reviewStatus": "ready_for_review",
+      "signals": [
+        {
+          "type": "review_activity",
+          "points": 30,
+          "finding": "One address-matched Birdeye snapshot lists 1,493 reviews. This is close to the next review-volume band.",
+          "sources": [
+            {
+              "label": "Birdeye",
+              "url": "https://reviews.birdeye.com/semma-177316067322797",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "coverage",
+          "points": 35,
+          "finding": "Michelin, The Infatuation, and the 2026 North America’s 50 Best list provide independent coverage.",
+          "sources": [
+            {
+              "label": "MICHELIN Guide",
+              "url": "https://guide.michelin.com/us/en/new-york-state/new-york/restaurant/semma",
+              "checkedOn": "2026-12-03"
+            },
+            {
+              "label": "The Infatuation",
+              "url": "https://www.theinfatuation.com/new-york/reviews/semma",
+              "checkedOn": "2026-12-03"
+            },
+            {
+              "label": "North America’s 50 Best",
+              "url": "https://www.the50.com/restaurants/best-in-north-america/the-list/Semma.html",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "demand",
+          "points": 25,
+          "finding": "The Infatuation’s current hard-reservations guide and North America’s 50 Best both describe booking difficulty.",
+          "sources": [
+            {
+              "label": "The Infatuation reservation guide",
+              "url": "https://www.theinfatuation.com/new-york/guides/toughest-restaurant-reservations-nyc",
+              "checkedOn": "2026-12-03"
+            },
+            {
+              "label": "North America’s 50 Best",
+              "url": "https://www.the50.com/restaurants/best-in-north-america/the-list/Semma.html",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        }
+      ],
+      "calibration": {
+        "displayRange": [
+          95,
+          95
+        ],
+        "displayedRating": 95,
+        "twinsEligibility": "passes_hype_cutoff"
+      }
+    },
+    {
+      "camis": "50099805",
+      "name": "Kochi",
+      "location": "Hell’s Kitchen",
+      "estimatedScore": 60,
+      "plausibleRange": [
+        60,
+        60
+      ],
+      "reviewStatus": "ready_for_review",
+      "signals": [
+        {
+          "type": "review_activity",
+          "points": 20,
+          "finding": "One OpenTable snapshot lists 459 verified diner reviews.",
+          "sources": [
+            {
+              "label": "OpenTable",
+              "url": "https://www.opentable.com/r/kochi-new-york",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "coverage",
+          "points": 30,
+          "finding": "The MICHELIN Guide and Time Out feature the 10th Avenue restaurant.",
+          "sources": [
+            {
+              "label": "MICHELIN Guide",
+              "url": "https://guide.michelin.com/us/en/best-of/best-korean-restaurants-in-new-york-city",
+              "checkedOn": "2026-12-03"
+            },
+            {
+              "label": "Time Out",
+              "url": "https://www.timeout.com/newyork/restaurants/kochi",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "type": "demand",
+          "points": 10,
+          "finding": "One OpenTable snapshot showed 18 bookings that day. This establishes booking activity without establishing scarcity.",
+          "sources": [
+            {
+              "label": "OpenTable",
+              "url": "https://www.opentable.com/r/kochi-new-york",
+              "checkedOn": "2026-12-03"
+            }
+          ]
+        }
+      ],
+      "calibration": {
+        "displayRange": [
+          63,
+          63
+        ],
+        "displayedRating": 63,
+        "twinsEligibility": "passes_hype_cutoff"
+      }
+    }
+  ]
+}

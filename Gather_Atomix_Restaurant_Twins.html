@@ -248,7 +248,7 @@ function cardFood(id) {
   return '<span class="photo card-food"><img src="'+url.replaceAll('&','&amp;')+'" alt="'+caption+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>'+caption+'</span></span>';
 }
 function overview() {
-  const cards = Object.entries(twins).map(([id,twin],index) =>
+  const cards = Object.entries(twins).sort(([,a], [,b]) => b.match - a.match).map(([id,twin],index) =>
     '<button type="button" class="card" data-tone="'+twin.tone+'" data-go="'+id+'"><div class="card-top"><span class="card-icon">'+icon('plate')+'</span><div><span class="label">Twin '+(index+1)+'</span><h2>'+twin.name+'</h2></div>'+ring(twin.match)+'</div>'+cardFood(id)+'<div class="stats twin-facts">'+tastingMenuStat(twin)+stat('Earliest opening observed',twin.opening,'Dinner for two · ET')+'</div><span class="card-more">View match details '+icon('arrow')+'</span></button>'
   ).join('');
   return '<main id="content" tabindex="-1"><div class="intro"><span class="eyebrow">Alternatives to Atomix</span><h1>Restaurant Twins</h1><p>Compare the dinner menus, match estimates, and openings for two.</p></div><div class="cards">'+cards+'</div>'+choiceSummary(true)+'<p class="footnote">Availability checked Nov. 10, 2026 · Party of two · ET.</p></main>';

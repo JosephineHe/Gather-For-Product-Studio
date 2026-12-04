@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "khao-kang",
+  "camis": "50007431",
+  "name": "Khao Kang",
+  "aliases": [],
+  "neighborhood": "Elmhurst",
+  "address": "76-20 Woodside Avenue, Elmhurst, NY 11373",
+  "cuisine": "Thai",
+  "coordinates": null,
+  "website": null,
+  "photo": null,
+  "hours": null,
+  "reservation": null,
+  "meals": [
+    {
+      "id": "dinner",
+      "label": "Dinner",
+      "format": "counter_service",
+      "hours": null,
+      "menu": {
+        "label": "Khao Kang location-specific menu",
+        "url": "https://order.online/en-US/store/khao-kang-elmhurst-1633270",
+        "checkedOn": "2026-12-03"
+      },
+      "priceChannel": "online_ordering",
+      "highlights": [
+        {
+          "name": "2-Choice Combo with Jasmine White Rice",
+          "price": {
+            "amount": 18
+          },
+          "tags": [
+            "rice",
+            "counter combo"
+          ]
+        },
+        {
+          "name": "Yellow Sour Curry",
+          "price": {
+            "amount": 19
+          },
+          "tags": [
+            "sour curry",
+            "southern thai curry"
+          ]
+        },
+        {
+          "name": "Southern Jungle Curry",
+          "price": {
+            "amount": 19
+          },
+          "tags": [
+            "jungle curry",
+            "southern thai curry"
+          ]
+        },
+        {
+          "name": "Spicy Herbal Fish",
+          "price": {
+            "amount": 19
+          },
+          "tags": [
+            "fish",
+            "stir fried",
+            "curry paste"
+          ]
+        }
+      ],
+      "sampleOrder": {
+        "items": [
+          {
+            "name": "2-Choice Combo with Jasmine White Rice",
+            "quantity": 1,
+            "unitPrice": 18
+          }
+        ],
+        "partySize": 1,
+        "total": 18,
+        "perPerson": 18,
+        "includes": "Listed base prices before add-ons, fees, drinks, tax, and tip.",
+        "source": {
+          "label": "Khao Kang location-specific menu",
+          "url": "https://order.online/en-US/store/khao-kang-elmhurst-1633270",
+          "checkedOn": "2026-12-03"
+        }
+      },
+      "tastingMenuPrice": null
+    }
+  ],
+  "ratings": [],
+  "hype": null,
+  "socialPosts": [],
+  "socialMetrics": [],
+  "realityFindings": []
+}

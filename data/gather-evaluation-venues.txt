@@ -1,0 +1,28 @@
+Gather Restaurant Twins — Reserved Evaluation Searches
+
+One venue per group. Use the listed meal or format for each search.
+
+1. S&P Lunch — Flatiron
+   Jewish deli and appetizing | Deli lunch | CAMIS 50125513
+2. Hi-Collar — East Village
+   Japanese cafés and izakayas | Daytime café menu | CAMIS 50115872
+3. Haejang — Murray Hill, Queens
+   Korean soups, stews, and seafood | Dinner | CAMIS 50163543
+4. Soothr LIC — Long Island City
+   Regional Thai | Dinner | CAMIS 50175871
+5. Scarr’s Pizza — Lower East Side
+   New York pizza | Slices | CAMIS 50130050
+6. Taqueria Ramírez — Greenpoint
+   Mexican taquerias and mariscos | Taco order | CAMIS 50110456
+7. Shu Jiao Fu Zhou — Chinatown
+   Chinese noodles and dumplings | Casual noodle-and-dumpling meal | CAMIS 50130406
+8. Arepa Lady — Jackson Heights
+   Colombian and neighboring Latin American casual food | Casual arepa meal | CAMIS 50084337
+9. Dhamaka — Lower East Side
+   Regional Indian | Dinner | CAMIS 50108497
+10. Jua — Flatiron
+    Korean and comparable chef-led menus | Tasting-menu dinner | CAMIS 50099412
+
+Keep these search results out of tuning until the recommendation weights are frozen.
+The venues can still appear as candidates. Record any search that cannot show Twins
+under the Hype Rating rule and keep it in the evaluation.

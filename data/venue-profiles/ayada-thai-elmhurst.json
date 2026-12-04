@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "id": "ayada-thai-elmhurst",
+  "camis": "50044343",
+  "name": "Ayada Thai",
+  "aliases": [
+    "Ayada Elmhurst"
+  ],
+  "neighborhood": "Elmhurst",
+  "address": "77-08 Woodside Avenue, Elmhurst, NY 11373",
+  "cuisine": "Thai",
+  "coordinates": null,
+  "website": null,
+  "photo": {
+    "url": "/images/sripraphai/ayada-pad-thai.jpeg",
+    "alt": "Ayada Thai Pad Thai",
+    "credit": "Ayada Thai Elmhurst ordering-menu photo via Uber Eats",
+    "source": {
+      "label": "Ayada Thai Elmhurst ordering-menu photo via Uber Eats",
+      "url": "https://www.ubereats.com/store/ayada-thai/6hHRhMpLQE2STL9QOCqZ6Q",
+      "checkedOn": "2026-12-03"
+    }
+  },
+  "hours": null,
+  "reservation": {
+    "type": "walk_in",
+    "source": {
+      "label": "Morel venue listing",
+      "url": "https://morel.app/restaurant/ayada-queens-county",
+      "checkedOn": "2026-12-03"
+    }
+  },
+  "meals": [
+    {
+      "id": "dinner",
+      "label": "Dinner",
+      "format": "a_la_carte",
+      "hours": null,
+      "menu": {
+        "label": "Ayada Thai ordering menu",
+        "url": "https://www.ubereats.com/store/ayada-thai/6hHRhMpLQE2STL9QOCqZ6Q",
+        "checkedOn": "2026-12-03"
+      },
+      "priceChannel": "online_ordering",
+      "highlights": [
+        {
+          "name": "Pad Thai",
+          "price": {
+            "amount": 19
+          },
+          "tags": [
+            "pad thai",
+            "rice noodles",
+            "stir fried",
+            "tamarind"
+          ],
+          "photo": {
+            "url": "/images/sripraphai/ayada-pad-thai.jpeg",
+            "alt": "Ayada Thai Pad Thai",
+            "credit": "Ayada Thai Elmhurst ordering-menu photo via Uber Eats",
+            "source": {
+              "label": "Ayada Thai Elmhurst ordering-menu photo via Uber Eats",
+              "url": "https://www.ubereats.com/store/ayada-thai/6hHRhMpLQE2STL9QOCqZ6Q",
+              "checkedOn": "2026-12-03"
+            }
+          }
+        },
+        {
+          "name": "Pad See Ewe",
+          "price": {
+            "amount": 19
+          },
+          "tags": [
+            "pad see ew",
+            "wide rice noodles",
+            "stir fried",
+            "soy sauce"
+          ],
+          "photo": {
+            "url": "/images/sripraphai/ayada-pad-see-ew.jpeg",
+            "alt": "Pad See Ewe at Ayada Thai",
+            "credit": "Ayada Thai on Uber Eats",
+            "source": {
+              "label": "Ayada Thai on Uber Eats",
+              "url": "https://www.ubereats.com/store/ayada-thai/6hHRhMpLQE2STL9QOCqZ6Q",
+              "checkedOn": "2026-12-03"
+            }
+          }
+        },
+        {
+          "name": "Drunken Noodle",
+          "price": {
+            "amount": 19
+          },
+          "tags": [
+            "pad kee mao",
+            "wide rice noodles",
+            "stir fried",
+            "thai basil"
+          ]
+        },
+        {
+          "name": "Crispy Duck Panang Curry",
+          "price": {
+            "amount": 31
+          },
+          "tags": [
+            "panang curry",
+            "duck",
+            "coconut curry"
+          ]
+        },
+        {
+          "name": "Green Curry",
+          "price": {
+            "amount": 19
+          },
+          "tags": [
+            "green curry",
+            "coconut curry",
+            "thai eggplant"
+          ],
+          "photo": {
+            "url": "/images/sripraphai/ayada-green-curry.jpeg",
+            "alt": "Green Curry at Ayada Thai",
+            "credit": "Ayada Thai on Uber Eats",
+            "source": {
+              "label": "Ayada Thai on Uber Eats",
+              "url": "https://www.ubereats.com/store/ayada-thai/6hHRhMpLQE2STL9QOCqZ6Q",
+              "checkedOn": "2026-12-03"
+            }
+          }
+        }
+      ],
+      "sampleOrder": {
+        "items": [
+          {
+            "name": "Pad Thai",
+            "quantity": 1,
+            "unitPrice": 19
+          },
+          {
+            "name": "Pad See Ewe",
+            "quantity": 1,
+            "unitPrice": 19
+          }
+        ],
+        "partySize": 2,
+        "total": 38,
+        "perPerson": 19,
+        "includes": "Listed base prices before add-ons, fees, drinks, tax, and tip.",
+        "source": {
+          "label": "Ayada Thai location-specific menu",
+          "url": "https://www.doordash.com/en/store/ayada-thai-elmhurst-flushing-65400/",
+          "checkedOn": "2026-12-03"
+        },
+        "comparisonKey": "thai-two-noodle-mains"
+      },
+      "tastingMenuPrice": null
+    }
+  ],
+  "ratings": [],
+  "hype": null,
+  "socialPosts": [],
+  "socialMetrics": [],
+  "realityFindings": [],
+  "atmosphere": {
+    "summary": "The Infatuation describes two casual dining rooms suited to sharing dishes with a group.",
+    "source": {
+      "label": "The Infatuation",
+      "url": "https://www.theinfatuation.com/new-york/reviews/ayada-thai",
+      "checkedOn": "2026-12-03"
+    }
+  }
+}

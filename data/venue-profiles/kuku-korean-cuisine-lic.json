@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "kuku-korean-cuisine-lic",
+  "camis": "50109967",
+  "name": "Kuku Korean Cuisine LIC",
+  "aliases": [
+    "Kuku Chicken LIC"
+  ],
+  "neighborhood": "Long Island City",
+  "address": "12-09 Jackson Avenue, Long Island City, NY 11101",
+  "cuisine": "Korean",
+  "coordinates": null,
+  "website": null,
+  "photo": null,
+  "hours": null,
+  "reservation": null,
+  "meals": [
+    {
+      "id": "dinner",
+      "label": "Dinner",
+      "format": "a_la_carte",
+      "hours": null,
+      "menu": {
+        "label": "Kuku Korean Cuisine LIC location-specific menu",
+        "url": "https://toast.app/r/kuku-chicken/order",
+        "checkedOn": "2026-12-03"
+      },
+      "priceChannel": "online_ordering",
+      "highlights": [
+        {
+          "name": "Pork & Kimchi Soon Dubu",
+          "price": {
+            "amount": 20.99
+          },
+          "tags": [
+            "soondubu",
+            "silken tofu",
+            "stew",
+            "kimchi",
+            "pork"
+          ]
+        },
+        {
+          "name": "Seafood Soon Dubu",
+          "price": {
+            "amount": 20.99
+          },
+          "tags": [
+            "soondubu",
+            "silken tofu",
+            "stew",
+            "seafood"
+          ]
+        },
+        {
+          "name": "Crispy Pork Potstickers (8 pieces)",
+          "price": {
+            "amount": 17.99
+          },
+          "tags": [
+            "dumplings",
+            "fried",
+            "pork"
+          ]
+        }
+      ],
+      "sampleOrder": {
+        "items": [
+          {
+            "name": "Pork & Kimchi Soon Dubu",
+            "quantity": 1,
+            "unitPrice": 20.99
+          },
+          {
+            "name": "Seafood Soon Dubu",
+            "quantity": 1,
+            "unitPrice": 20.99
+          }
+        ],
+        "partySize": 2,
+        "total": 41.98,
+        "perPerson": 20.99,
+        "includes": "Listed base prices before add-ons, fees, drinks, tax, and tip.",
+        "source": {
+          "label": "Kuku Korean Cuisine LIC location-specific menu",
+          "url": "https://toast.app/r/kuku-chicken/order",
+          "checkedOn": "2026-12-03"
+        }
+      },
+      "tastingMenuPrice": null
+    }
+  ],
+  "ratings": [],
+  "hype": null,
+  "socialPosts": [],
+  "socialMetrics": [],
+  "realityFindings": []
+}

@@ -1,4 +1,5 @@
 import { restaurantPhotos, ruleDishPhotos } from './photos';
+import { relativePricePoints } from './twin-score';
 
 export interface Photo {
   url: string;
@@ -222,8 +223,7 @@ export function matchPoints(twin: Twin) {
   const dishes = Math.round(twin.dishes.reduce(
     (total, dish, index) => total + dish.score / 100 * meal.weights[index], 0,
   ));
-  const priceGap = Math.abs(twin.price - meal.price) / meal.price;
-  const price = Math.round(25 * Math.max(0, 1 - priceGap));
+  const price = Math.round(relativePricePoints(meal.price, twin.price, 25));
 
   return { dishes, price, atmosphere: twin.atmosphere, total: dishes + price + twin.atmosphere };
 }

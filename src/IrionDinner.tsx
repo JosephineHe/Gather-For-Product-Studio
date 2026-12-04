@@ -182,7 +182,7 @@ export function IrionDinner() {
     (dishes ? Number(Boolean(b.crab)) - Number(Boolean(a.crab)) || dishScore(b) - dishScore(a) : 0) ||
     (price ? Number(Boolean(b.korean)) - Number(Boolean(a.korean)) ||
       Number(Boolean(b.nearby)) - Number(Boolean(a.nearby)) : 0)
-  ).slice(0, 3);
+  ).slice(0, 3).sort((a, b) => matchPercent(b, selected) - matchPercent(a, selected));
 
   return (
     <div className="frame irion-guide">

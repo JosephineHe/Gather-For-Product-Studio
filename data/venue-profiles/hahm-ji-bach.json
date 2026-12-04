@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "id": "hahm-ji-bach",
+  "camis": "50008918",
+  "name": "Hahm Ji Bach",
+  "aliases": [
+    "Hahmjibach"
+  ],
+  "neighborhood": "Flushing",
+  "address": "40-11 149th Place, Queens, NY 11354",
+  "cuisine": "Korean",
+  "coordinates": null,
+  "website": "https://www.hahmjibach.com/",
+  "photo": {
+    "url": "/images/hahm-ji-bach/marinated-crab.jpg",
+    "alt": "Hahm Ji Bach’s soy-marinated raw crab set",
+    "credit": "Soy-marinated raw crab · Hahm Ji Bach menu",
+    "source": {
+      "label": "Hahm Ji Bach menu",
+      "url": "https://www.hahmjibach.com/menu/",
+      "checkedOn": "2026-12-03"
+    }
+  },
+  "hours": {
+    "timeZone": "America/New_York",
+    "periods": [
+      {
+        "days": [
+          "mon"
+        ],
+        "opens": "10:00",
+        "closes": "00:00",
+        "closesNextDay": true
+      },
+      {
+        "days": [
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat"
+        ],
+        "opens": "00:00",
+        "closes": "00:00",
+        "closesNextDay": true
+      },
+      {
+        "days": [
+          "sun"
+        ],
+        "opens": "00:00",
+        "closes": "23:00"
+      }
+    ],
+    "source": {
+      "label": "Restaurant hours and reservations",
+      "url": "https://www.hahmjibach.com/reservation/",
+      "checkedOn": "2026-12-03"
+    }
+  },
+  "reservation": {
+    "type": "direct",
+    "url": "https://www.hahmjibach.com/reservation/",
+    "phone": "(718) 460-9289",
+    "source": {
+      "label": "Restaurant hours and reservations",
+      "url": "https://www.hahmjibach.com/reservation/",
+      "checkedOn": "2026-12-03"
+    }
+  },
+  "meals": [
+    {
+      "id": "dinner",
+      "label": "Dinner",
+      "format": "a_la_carte",
+      "hours": null,
+      "menu": {
+        "label": "Hahm Ji Bach menu",
+        "url": "https://www.hahmjibach.com/menu/",
+        "checkedOn": "2026-12-03"
+      },
+      "priceChannel": "unknown",
+      "highlights": [
+        {
+          "name": "Ganjang gejang baekban",
+          "description": "Soy-marinated raw blue crab served as a set.",
+          "tags": [
+            "raw crab",
+            "soy marinade",
+            "set meal"
+          ],
+          "signature": true,
+          "price": {
+            "amount": 25.99
+          },
+          "category": "House specials",
+          "photo": {
+            "url": "/images/hahm-ji-bach/marinated-crab.jpg",
+            "alt": "Ganjang gejang baekban at Hahm Ji Bach",
+            "credit": "Hahm Ji Bach menu",
+            "source": {
+              "label": "Hahm Ji Bach menu",
+              "url": "https://www.hahmjibach.com/menu/",
+              "checkedOn": "2026-12-03"
+            }
+          }
+        },
+        {
+          "name": "Gamjatang",
+          "description": "Spicy pork backbone stew with potatoes.",
+          "tags": [
+            "pork bone",
+            "stew"
+          ],
+          "price": {
+            "amount": 20.99
+          },
+          "category": "Soups and stews",
+          "photo": {
+            "url": "/images/hahm-ji-bach/gamjatang.jpg",
+            "alt": "Gamjatang at Hahm Ji Bach",
+            "credit": "Hahm Ji Bach menu",
+            "source": {
+              "label": "Hahm Ji Bach menu",
+              "url": "https://www.hahmjibach.com/product/m-35-%EA%B0%90%EC%9E%90%ED%83%95-gamjatang/",
+              "checkedOn": "2026-12-03"
+            }
+          }
+        },
+        {
+          "name": "LA galbi with doenjang jjigae",
+          "tags": [
+            "short ribs",
+            "grilled",
+            "soybean paste stew"
+          ],
+          "price": {
+            "amount": 32.99
+          },
+          "category": "House specials",
+          "description": "Grilled short ribs with fermented soybean paste stew.",
+          "photo": {
+            "url": "/images/hahm-ji-bach/la-galbi.jpg",
+            "alt": "LA galbi with doenjang jjigae at Hahm Ji Bach",
+            "credit": "Hahm Ji Bach menu",
+            "source": {
+              "label": "Hahm Ji Bach menu",
+              "url": "https://www.hahmjibach.com/product/s-9-la%EA%B0%88%EB%B9%84%EB%90%9C%EC%9E%A5%EC%B0%8C%EA%B0%9C-la-galbi-doenjang-jigae/",
+              "checkedOn": "2026-12-03"
+            }
+          }
+        },
+        {
+          "name": "Gamja jeongol",
+          "tags": [
+            "pork bone",
+            "potato",
+            "hot pot"
+          ],
+          "price": {
+            "minAmount": 38.99,
+            "maxAmount": 48.99
+          },
+          "category": "Soups and stews",
+          "description": "A shareable pork bone and potato hot pot.",
+          "photo": {
+            "url": "/images/hahm-ji-bach/gamja-jeongol.jpg",
+            "alt": "Gamja jeongol at Hahm Ji Bach",
+            "credit": "Hahm Ji Bach menu",
+            "source": {
+              "label": "Hahm Ji Bach menu",
+              "url": "https://www.hahmjibach.com/menu/",
+              "checkedOn": "2026-12-03"
+            }
+          }
+        }
+      ],
+      "sampleOrder": {
+        "items": [
+          {
+            "name": "Ganjang gejang baekban",
+            "quantity": 1,
+            "unitPrice": 25.99
+          },
+          {
+            "name": "Gamjatang",
+            "quantity": 1,
+            "unitPrice": 20.99
+          }
+        ],
+        "partySize": 2,
+        "total": 46.98,
+        "perPerson": 23.49,
+        "includes": "Published menu prices before drinks, tax, and tip.",
+        "source": {
+          "label": "Hahm Ji Bach menu",
+          "url": "https://www.hahmjibach.com/menu/",
+          "checkedOn": "2026-12-03"
+        }
+      },
+      "tastingMenuPrice": null
+    }
+  ],
+  "ratings": [
+    {
+      "score": 4,
+      "scale": 5,
+      "reviewCount": 1427,
+      "source": {
+        "label": "Yelp via Overlook Maps",
+        "url": "https://overlookmaps.com/places/hahm-ji-bach-flushing-5500913350817105",
+        "checkedOn": "2026-12-03"
+      }
+    },
+    {
+      "score": 4.2,
+      "scale": 5,
+      "reviewCount": 56,
+      "source": {
+        "label": "Tripadvisor",
+        "url": "https://www.tripadvisor.com/Restaurant_Review-g47729-d1226975-Reviews-Hahm_Ji_Bach-Flushing_Queens_New_York.html",
+        "checkedOn": "2026-12-03"
+      }
+    },
+    {
+      "score": 4,
+      "scale": 5,
+      "reviewCount": 344,
+      "source": {
+        "label": "Restaurantji",
+        "url": "https://www.restaurantji.com/ny/flushing/hahm-ji-bach-/",
+        "checkedOn": "2026-12-03"
+      }
+    }
+  ],
+  "hype": null,
+  "socialPosts": [
+    {
+      "platform": "YouTube",
+      "creator": "Asian American Federation",
+      "publishedOn": "2023-09-06",
+      "url": "https://www.youtube.com/watch?v=sfiZg6lnDdI",
+      "note": "A neighborhood video features Hahm Ji Bach and its Korean barbecue.",
+      "title": "Find Your Seoul: Hahm Ji Bach",
+      "thumbnail": "/images/hahm-ji-bach/find-your-seoul.jpg"
+    },
+    {
+      "platform": "YouTube",
+      "creator": "A Fine Happy Life",
+      "publishedOn": null,
+      "url": "https://www.youtube.com/watch?v=DT9Bm8BzAQs",
+      "title": "Korean barbecue at Hahm Ji Bach",
+      "note": "A creator’s visit to the Flushing dining room for Korean barbecue.",
+      "thumbnail": "/images/hahm-ji-bach/korean-bbq-video.jpg"
+    }
+  ],
+  "socialMetrics": [
+    {
+      "label": "Views on the featured video",
+      "value": 122,
+      "unit": "views",
+      "scope": "observed",
+      "window": "One video, cumulative count in the indexed snapshot",
+      "source": {
+        "label": "Asian American Federation on YouTube",
+        "url": "https://www.youtube.com/watch?v=sfiZg6lnDdI",
+        "checkedOn": "2026-12-03"
+      }
+    }
+  ],
+  "realityFindings": [
+    {
+      "finding": "Expect a tableful of banchan. The Infatuation describes quick refills even during busy Saturday service.",
+      "reviewPeriod": "2021 editorial review",
+      "sources": [
+        {
+          "label": "The Infatuation",
+          "url": "https://www.theinfatuation.com/new-york/reviews/hahm-ji-bach",
+          "checkedOn": "2026-12-03"
+        }
+      ],
+      "title": "A table full of banchan"
+    },
+    {
+      "finding": "Diners mention generous portions and call out the soups and stews alongside the barbecue.",
+      "reviewPeriod": "Restaurantji review summary accessed December 3, 2026",
+      "sources": [
+        {
+          "label": "Restaurantji",
+          "url": "https://www.restaurantji.com/ny/flushing/hahm-ji-bach-/",
+          "checkedOn": "2026-12-03"
+        }
+      ],
+      "title": "Generous portions and standout stews"
+    }
+  ],
+  "illustrativeSocialMetrics": {
+    "weeks": [
+      5,
+      7,
+      8,
+      10
+    ],
+    "previousPosts": 24,
+    "topics": [
+      [
+        "Korean barbecue",
+        45
+      ],
+      [
+        "Soups and stews",
+        35
+      ],
+      [
+        "Banchan and service",
+        20
+      ]
+    ]
+  }
+}

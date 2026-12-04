@@ -1,0 +1,5 @@
+.catalog-restaurant .cover-heading h1 { overflow-wrap: anywhere; }
+.catalog-restaurant .catalog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-block: .65rem; }
+.catalog-restaurant .catalog-actions .primary { width: fit-content; margin: 0; }
+.catalog-pairs small { display: block; }
+.catalog-meal-select { display: inline-flex; align-items: center; gap: .5rem; }

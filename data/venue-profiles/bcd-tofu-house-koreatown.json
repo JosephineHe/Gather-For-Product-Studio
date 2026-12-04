@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "bcd-tofu-house-koreatown",
+  "camis": "41718710",
+  "name": "BCD Tofu House",
+  "aliases": [
+    "BCD Koreatown"
+  ],
+  "neighborhood": "Koreatown",
+  "address": "5 West 32nd Street, New York, NY 10001",
+  "cuisine": "Korean",
+  "coordinates": null,
+  "website": "https://www.bcdtofuhouse.com/",
+  "photo": null,
+  "hours": null,
+  "reservation": null,
+  "meals": [
+    {
+      "id": "dinner",
+      "label": "Dinner",
+      "format": "a_la_carte",
+      "hours": null,
+      "menu": {
+        "label": "BCD Tofu House location-specific menu",
+        "url": "https://order.online/en-US/store/BcdTofuHouse-24139",
+        "checkedOn": "2026-12-03"
+      },
+      "priceChannel": "online_ordering",
+      "highlights": [
+        {
+          "name": "Kimchi Tofu Soup",
+          "price": {
+            "amount": 19.99
+          },
+          "tags": [
+            "soondubu",
+            "silken tofu",
+            "stew",
+            "kimchi"
+          ]
+        },
+        {
+          "name": "Seafood Tofu Soup",
+          "price": {
+            "amount": 19.99
+          },
+          "tags": [
+            "soondubu",
+            "silken tofu",
+            "stew",
+            "seafood"
+          ]
+        },
+        {
+          "name": "Dumpling Tofu Soup",
+          "price": {
+            "amount": 19.99
+          },
+          "tags": [
+            "soondubu",
+            "silken tofu",
+            "stew",
+            "dumplings"
+          ]
+        }
+      ],
+      "sampleOrder": {
+        "items": [
+          {
+            "name": "Kimchi Tofu Soup",
+            "quantity": 1,
+            "unitPrice": 19.99
+          },
+          {
+            "name": "Seafood Tofu Soup",
+            "quantity": 1,
+            "unitPrice": 19.99
+          }
+        ],
+        "partySize": 2,
+        "total": 39.98,
+        "perPerson": 19.99,
+        "includes": "Listed base prices before add-ons, fees, drinks, tax, and tip.",
+        "source": {
+          "label": "BCD Tofu House location-specific menu",
+          "url": "https://order.online/en-US/store/BcdTofuHouse-24139",
+          "checkedOn": "2026-12-03"
+        }
+      },
+      "tastingMenuPrice": null
+    }
+  ],
+  "ratings": [],
+  "hype": null,
+  "socialPosts": [],
+  "socialMetrics": [],
+  "realityFindings": []
+}

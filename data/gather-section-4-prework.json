@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-03",
+  "status": "development_catalog",
+  "notes": [
+    "The ranking records are in data/venue-profiles. These profiles contain the menu, pricing, and location evidence needed for development. Ratings, social, and review enrichment are separate work.",
+    "SriPraPhai's website lists 64-13 39th Avenue. The inspection row for the same Woodside business lists 64-15. Use the restaurant's published address for display and the inspection coordinates for first-pass distance.",
+    "Online baseline estimates use listed base prices. Protein and store-specific modifiers may change the total. The matched Thai basket contains one Pad Thai and one Pad See Ew (two people). Compare only offers with a comparable order basis and channel.",
+    "Khao Kang's published counter combination is a separate format. Soothr LIC is a cross-cuisine dish comparison and has a different basket and price channel. Haejang's official menu does not label its price channel."
+  ],
+  "existingProfileReferences": [
+    {
+      "id": "hahm-ji-bach",
+      "camis": "50008918",
+      "path": "/restaurants/hahm-ji-bach",
+      "group": "Korean comfort food",
+      "role": "50% eligibility boundary and Korean seafood candidate"
+    }
+  ],
+  "expectedChecks": [
+    {
+      "query": "sripraphai",
+      "service": "dinner",
+      "hype": 75,
+      "credibleCandidates": [
+        "saranrom-thai",
+        "chao-thai",
+        "ayada-thai-elmhurst",
+        "zaab-zaab-elmhurst"
+      ],
+      "comparison": "Four acceptable Thai noodle peers for three slots. Do not treat the list order as an expected rank. Zaab Zaab's Pad See Ew has pork collar and bacon, so check preparation and protein separately.",
+      "weaker": [
+        "khao-kang",
+        "soothr-lic"
+      ],
+      "rejectAsOverallTwin": [
+        "bcd-tofu-house-koreatown",
+        "kuku-korean-cuisine-lic"
+      ]
+    },
+    {
+      "query": "sripraphai",
+      "service": "dinner",
+      "availableCandidates": [
+        "ayada-thai-elmhurst",
+        "khao-kang",
+        "bcd-tofu-house-koreatown"
+      ],
+      "expectedFullMatchCount": 1,
+      "description": "Restricted development fixture. Only Ayada has the same meal format, tagged dishes and comparable basket."
+    },
+    {
+      "query": "hahm-ji-bach",
+      "service": "dinner",
+      "hype": 50,
+      "expectedTwinsVisible": false,
+      "description": "A 50% profile remains valid as an incoming candidate."
+    },
+    {
+      "candidatePair": [
+        "rice-thief",
+        "soothr-lic"
+      ],
+      "description": "Cross-cuisine partial match on raw marinated crab and shrimp. Different seasoning and price basis prevent an exact overall match from this evidence alone."
+    }
+  ],
+  "reservedCandidateOnly": [
+    "soothr-lic",
+    "haejang"
+  ],
+  "profileIds": [
+    "sripraphai",
+    "ayada-thai-elmhurst",
+    "saranrom-thai",
+    "chao-thai",
+    "zaab-zaab-elmhurst",
+    "khao-kang",
+    "soothr-lic",
+    "rice-thief",
+    "haejang",
+    "kuku-korean-cuisine-lic",
+    "bcd-tofu-house-koreatown"
+  ]
+}

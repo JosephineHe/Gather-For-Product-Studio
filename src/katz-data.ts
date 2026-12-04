@@ -3,7 +3,6 @@ export const katzStorefront = '/images/katz/storefront.jpg';
 export const katzPastrami = '/images/katz/pastrami.jpg';
 export const katzMenu = 'https://katzsdelicatessen.com/store-menu';
 export const katzPrice = 48.40;
-export const katzHype = 96;
 
 export const directions = (address: string) =>
   'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(address + ', New York, NY');

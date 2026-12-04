@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "currency": "USD",
+  "venueIndex": "nyc-inspection-venues.json",
+  "assembledOn": "2026-12-03",
+  "notes": [
+    "Selected dishes for recommendations. Every menu is partial.",
+    "Join venue identity and coordinates using the string CAMIS ID. A null CAMIS requires manual resolution.",
+    "Null means no amount has been captured. Item prices and reference prices use different bases; compare like with like.",
+    "Source-file references identify earlier Gather research. itemPricesCheckedOn applies to populated amounts or ranges from the linked web menu.",
+    "Establishment entries in the NYC inspection snapshot do not establish current operating status."
+  ],
+  "coverage": {
+    "linkedVenues": 23,
+    "linkedVenuesWithAnyPrice": 21,
+    "linkedVenuesWithItemPrices": 10,
+    "linkedVenuesWithReferencePriceOnly": 11,
+    "unlinkedVenues": 1
+  },
+  "venues": [
+    {
+      "id": "50090692",
+      "camis": "50090692",
+      "name": "Rule of Thirds",
+      "menus": [
+        {
+          "service": "brunch",
+          "url": "https://www.thirdsbk.com/menus/",
+          "coverage": "selected_items",
+          "sourceFile": "src/restaurants.ts",
+          "items": [
+            {
+              "name": "Hottokeki",
+              "amount": 20,
+              "description": "Japanese soufflé pancake with honey maple butter and sesame."
+            },
+            {
+              "name": "Karaage",
+              "amount": 17,
+              "description": "Fried chicken with ginger soy and tartar sauce."
+            },
+            {
+              "name": "Chicken katsu sando",
+              "amount": 18,
+              "description": "Panko-fried chicken thigh with pickled daikon, katsu sauce and mustard."
+            },
+            {
+              "name": "Gyudon",
+              "amount": 24,
+              "description": "Thinly sliced wagyu and onion over rice, with almond miso soup."
+            },
+            {
+              "name": "Japanese breakfast set",
+              "amount": null,
+              "description": "Roasted market fish, short-grain rice, vegetables and almond miso soup."
+            }
+          ],
+          "referencePrice": {
+            "amount": 31,
+            "basis": "sample_order_per_person",
+            "description": "Hottokeki, chicken katsu sando and gyudon. One shared pancake or hotcake and two savory mains for two."
+          }
+        },
+        {
+          "service": "dinner",
+          "url": "https://www.thirdsbk.com/menus/",
+          "coverage": "selected_items",
+          "sourceFile": "src/restaurants.ts",
+          "items": [
+            {
+              "name": "Karaage",
+              "amount": 17,
+              "description": "Fried chicken with ginger soy and tartar sauce."
+            },
+            {
+              "name": "House silken tofu",
+              "amount": 16,
+              "description": "Housemade silken tofu with seasonal accompaniments."
+            },
+            {
+              "name": "Yaki onigiri",
+              "amount": 5,
+              "description": "Crisp grilled rice ball with chicken fat. Vegan option available."
+            },
+            {
+              "name": "Binchotan chicken meatball",
+              "amount": 5,
+              "description": "Charcoal-grilled chicken meatball with Worcestershire yolk jam."
+            },
+            {
+              "name": "Tonkatsu",
+              "amount": 37,
+              "description": "Breaded bone-in pork loin with cabbage and hatcho miso."
+            }
+          ],
+          "referencePrice": {
+            "amount": 57.5,
+            "basis": "sample_order_per_person",
+            "description": "Karaage, silken tofu, hamachi collar, tonkatsu and two yaki onigiri. Two starters, two mains and a shared rice side for two."
+          }
+        }
+      ],
+      "displayAddress": "171 Banker St, Brooklyn",
+      "identityNote": "Exact DBA and ZIP match. NYC file lists 29 Norman Avenue; venue publishes 171 Banker Street."
+    },
+    {
+      "id": "50133311",
+      "camis": "50133311",
+      "name": "Softbite",
+      "menus": [
+        {
+          "service": "brunch",
+          "url": "https://pos.chowbus.com/online-ordering/store/Softbite/23960",
+          "coverage": "selected_items",
+          "sourceFile": "src/restaurants.ts",
+          "items": [
+            {
+              "name": "Softbite crème soufflé pancakes",
+              "amount": null
+            },
+            {
+              "name": "Chicken karaage",
+              "amount": null
+            },
+            {
+              "name": "Tonkatsu sando",
+              "amount": null
+            },
+            {
+              "name": "Gyudon",
+              "amount": null
+            },
+            {
+              "name": "Miso salmon",
+              "amount": null
+            }
+          ],
+          "referencePrice": {
+            "amount": 31,
+            "basis": "sample_order_per_person",
+            "description": "Softbite crème pancakes, tonkatsu sando and gyudon. Existing Gather estimate for a shared order for two."
+          }
+        }
+      ]
+    },
+    {
+      "id": "50129486",
+      "camis": "50129486",
+      "name": "Vert Frais",
+      "menus": [
+        {
+          "service": "brunch",
+          "url": "https://vertfrais.squarespace.com/food",
+          "coverage": "selected_items",
+          "sourceFile": "src/restaurants.ts",
+          "items": [
+            {
+              "name": "Matcha soufflé pancake",
+              "amount": 16
+            },
+            {
+              "name": "Chicken karaage",
+              "amount": null,
+              "minAmount": 9,
+              "maxAmount": 16
+            },
+            {
+              "name": "Katsu don",
+              "amount": null
+            },
+            {
+              "name": "Salmon and ikura bowl",
+              "amount": null
+            },
+            {
+              "name": "Vert Frais matcha soufflé pancake",
+              "amount": 20
+            }
+          ],
+          "referencePrice": {
+            "amount": 32.5,
+            "basis": "sample_order_per_person",
+            "description": "Vert Frais matcha soufflé pancake, katsu don and salmon and ikura bowl. Existing Gather estimate for a shared order for two."
+          },
+          "itemPricesCheckedOn": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "50115872",
+      "camis": "50115872",
+      "name": "Hi-Collar",
+      "menus": [
+        {
+          "service": "brunch",
+          "url": "https://www.hi-collar.com/menu",
+          "coverage": "selected_items",
+          "sourceFile": "src/restaurants.ts",
+          "items": [
+            {
+              "name": "Gachi hotcake",
+              "amount": 19
+            },
+            {
+              "name": "Pork katsu sandwich",
+              "amount": 22
+            },
+            {
+              "name": "Gachi hayashi rice",
+              "amount": 15
+            }
+          ],
+          "referencePrice": {
+            "amount": 28,
+            "basis": "sample_order_per_person",
+            "description": "Gachi hotcake, katsu sandwich and Gachi hayashi rice. Existing Gather estimate for a shared order for two."
+          },
+          "itemPricesCheckedOn": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "50008955",
+      "camis": "50008955",
+      "name": "Yopparai",
+      "menus": [
+        {
+          "service": "dinner",
+          "url": "https://www.yopparainyc.com/yopparai-menu",
+          "coverage": "selected_items",
+          "sourceFile": "src/restaurants.ts",
+          "items": [
+            {
+              "name": "Karaage",
+              "amount": 17
+            },
+            {
+              "name": "Agedashi tofu",
+              "amount": 16
+            },
+            {
+              "name": "Yaki onigiri",
+              "amount": 25
+            },
+            {
+              "name": "Tsukune",
+              "amount": 17
+            }
+          ],
+          "referencePrice": {
+            "amount": 57,
+            "basis": "sample_order_per_person",
+            "description": "Karaage, agedashi tofu, black cod, wagyu teppanyaki and yaki onigiri. Existing Gather estimate for a shared order for two."
+          },
+          "itemPricesCheckedOn": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "50173099",
+      "camis": "50173099",
+      "name": "Teruko",
+      "menus": [
+        {
+          "service": "dinner",
+          "url": "https://hotelchelsea.com/dining-and-bar/teruko",
+          "coverage": "selected_items",
+          "sourceFile": "src/restaurants.ts",
+          "items": [
+            {
+              "name": "Chicken nanban",
+              "amount": null
+            },
+            {
+              "name": "Housemade tofu",
+              "amount": null
+            },
+            {
+              "name": "Oyako tsukune",
+              "amount": null
+            },
+            {
+              "name": "Berkshire pork katsu",
+              "amount": null
+            }
+          ],
+          "referencePrice": {
+            "amount": 65,
+            "basis": "sample_order_per_person",
+            "description": "Housemade tofu, chicken nanban, black cod, pork katsu and shiso rice. Existing Gather estimate for a shared order for two."
+          }
+        }
+      ]
+    },
+    {
+      "id": "50100043",
+      "camis": "50100043",
+      "name": "WakuWaku",
+      "menus": [
+        {
+          "service": "dinner",
+          "url": "https://www.wakuwakuny.com/info-menu",
+          "coverage": "selected_items",
+          "sourceFile": "src/restaurants.ts",
+          "items": [
+            {
+              "name": "Karaage",
+              "amount": null
+            },
+            {
+              "name": "Agedashi tofu",
+              "amount": null
+            },
+            {
+              "name": "Miso yaki onigiri",
+              "amount": null
+            },
+            {
+              "name": "Tsukune skewer",
+              "amount": null
+            }
+          ],
+          "referencePrice": {
+            "amount": 35,
+            "basis": "sample_order_per_person",
+            "description": "Karaage, agedashi tofu, kalbi beef, unagi and rice, and miso yaki onigiri. Existing Gather estimate for a shared order for two."
+          },
+          "referencePriceSourceUrl": "https://asobiusa.com/en-ny-wakuwaku/"
+        }
+      ]
+    },
+    {
+      "id": "40732665",
+      "camis": "40732665",
+      "name": "Katz’s Delicatessen",
+      "menus": [
+        {
+          "service": "deli",
+          "url": "https://katzsdelicatessen.com/store-menu",
+          "coverage": "selected_items",
+          "sourceFile": "src/katz-data.ts",
+          "items": [
+            {
+              "name": "Matzo ball soup",
+              "amount": 10.95,
+              "description": "Classic deli soup with a matzo ball."
+            },
+            {
+              "name": "Potato latkes",
+              "amount": 17.45,
+              "description": "Three potato pancakes with sour cream and applesauce. Photo shows Katz’s mini latkes."
+            },
+            {
+              "name": "Katz’s Pastrami",
+              "amount": 30.95,
+              "description": "Hand-carved smoked pastrami. The featured dish in the prototype’s diner sample."
+            },
+            {
+              "name": "Corned beef Reuben",
+              "amount": 31.95,
+              "description": "Corned beef, Swiss, sauerkraut, and Russian dressing."
+            },
+            {
+              "name": "New York cheesecake",
+              "amount": 7.95,
+              "description": "Creamy New York cheesecake. Fruit topping is available for an extra dollar."
+            },
+            {
+              "name": "New York egg cream",
+              "amount": 6.95,
+              "description": "Milk and seltzer with chocolate or vanilla syrup."
+            }
+          ],
+          "referencePrice": {
+            "amount": 48.4,
+            "basis": "sample_order_total",
+            "description": "Pastrami sandwich and three potato latkes."
+          }
+        }
+      ]
+    },
+    {
+      "id": "41521807",
+      "camis": "41521807",
+      "name": "Sarge’s Delicatessen & Diner",
+      "menus": [
+        {
+          "service": "deli",
+          "url": "https://sargesdeli.com/assets/uploads_general/Sarges_MainMenu.pdf",
+          "coverage": "selected_items",
+          "sourceFile": "src/katz-data.ts",
+          "items": [
+            {
+              "name": "Pastrami sandwich",
+              "amount": null
+            },
+            {
+              "name": "Potato pancakes",
+              "amount": null
+            },
+            {
+              "name": "Corned beef Reuben",
+              "amount": null
+            }
+          ],
+          "referencePrice": {
+            "amount": 46.9,
+            "basis": "sample_order_total",
+            "description": "Pastrami sandwich and three potato pancakes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "50125513",
+      "camis": "50125513",
+      "name": "S&P Lunch",
+      "menus": [
+        {
+          "service": "deli",
+          "url": "https://sandwich.place/src/spmenu.pdf",
+          "coverage": "selected_items",
+          "sourceFile": "src/katz-data.ts",
+          "items": [
+            {
+              "name": "Pastrami on rye",
+              "amount": null
+            },
+            {
+              "name": "Potato latkes",
+              "amount": null
+            },
+            {
+              "name": "The S&P Regular",
+              "amount": null
+            }
+          ],
+          "referencePrice": {
+            "amount": 32,
+            "basis": "sample_order_total",
+            "description": "Pastrami on rye with mustard and potato latkes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "50162490",
+      "camis": "50162490",
+      "name": "REX Rivington",
+      "menus": [
+        {
+          "service": "deli",
+          "url": "https://rex-nyc.com/rivington/",
+          "coverage": "selected_items",
+          "sourceFile": "src/katz-data.ts",
+          "items": [
+            {
+              "name": "Pastrami sandwich",
+              "amount": 16
+            },
+            {
+              "name": "Cuban sandwich",
+              "amount": null
+            },
+            {
+              "name": "Chopped cheese",
+              "amount": null
+            }
+          ],
+          "referencePrice": {
+            "amount": 16,
+            "basis": "sample_order_total",
+            "description": "Pastrami sandwich only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "40376718",
+      "camis": "40376718",
+      "name": "P.J. Bernstein",
+      "menus": [
+        {
+          "service": "deli",
+          "url": "https://pjbernstein.com/InHouseMenu3.pdf",
+          "coverage": "selected_items",
+          "sourceFile": "src/katz-data.ts",
+          "items": [
+            {
+              "name": "Lucky Latke",
+              "amount": null
+            },
+            {
+              "name": "Matzo ball soup",
+              "amount": null
+            },
+            {
+              "name": "Classic Reuben",
+              "amount": null
+            }
+          ],
+          "referencePrice": {
+            "amount": 43.64,
+            "basis": "sample_order_total",
+            "description": "Pastrami sandwich and three potato latkes · October 2024 posted menu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "41288201",
+      "camis": "41288201",
+      "name": "2nd Ave Deli",
+      "menus": [
+        {
+          "service": "deli",
+          "url": "https://2ndavedeli.com/menus/dine-in-take-out/",
+          "coverage": "selected_items",
+          "sourceFile": "src/katz-data.ts",
+          "items": [
+            {
+              "name": "Hot pastrami",
+              "amount": null
+            },
+            {
+              "name": "Potato pancakes",
+              "amount": null
+            },
+            {
+              "name": "Hot corned beef",
+              "amount": null
+            }
+          ],
+          "referencePrice": {
+            "amount": 37.45,
+            "basis": "sample_order_total",
+            "description": "Hot pastrami sandwich and one potato pancake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "50009513",
+      "camis": "50009513",
+      "name": "Russ & Daughters Cafe",
+      "menus": [
+        {
+          "service": "deli",
+          "url": "https://www.russanddaughterscafe.com/",
+          "coverage": "selected_items",
+          "sourceFile": "src/katz-data.ts",
+          "items": [
+            {
+              "name": "Pastrami Russ",
+              "amount": null
+            },
+            {
+              "name": "Bagel and lox",
+              "amount": null
+            },
+            {
+              "name": "Potato latkes",
+              "amount": null
+            }
+          ],
+          "referencePrice": {
+            "amount": 41,
+            "basis": "sample_order_total",
+            "description": "Pastrami-cured salmon on a pretzel bagel and potato latkes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "50078532",
+      "camis": "50078532",
+      "name": "Kossar’s Bagels & Bialys",
+      "menus": [
+        {
+          "service": "deli",
+          "url": "https://kossars.com/-food-menu",
+          "coverage": "selected_items",
+          "sourceFile": "src/katz-data.ts",
+          "items": [
+            {
+              "name": "Eastern Nova sandwich",
+              "amount": 16.75
+            },
+            {
+              "name": "Kossar’s Classic Sandwich",
+              "amount": 19.25
+            },
+            {
+              "name": "Hot Pastrami Reuben",
+              "amount": 20.75
+            }
+          ],
+          "referencePrice": null,
+          "itemPricesCheckedOn": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "50147625",
+      "camis": "50147625",
+      "name": "Rice Thief",
+      "menus": [
+        {
+          "service": "dinner",
+          "url": "https://order.online/en-US/store/24612043",
+          "coverage": "selected_items",
+          "sourceFile": "src/IrionDinner.tsx",
+          "items": [
+            {
+              "name": "Soy-marinated raw blue crab",
+              "amount": null
+            },
+            {
+              "name": "Gamjatang",
+              "amount": null
+            },
+            {
+              "name": "Galbitang",
+              "amount": null
+            }
+          ],
+          "referencePrice": {
+            "amount": 39,
+            "basis": "median_dinner_per_person",
+            "description": "Median main plus one-half of the median appetizer; before drinks, tax and tip."
+          },
+          "priceChannel": "online_ordering"
+        }
+      ]
+    },
+    {
+      "id": "50163543",
+      "camis": "50163543",
+      "name": "Haejang",
+      "menus": [
+        {
+          "service": "dinner",
+          "url": "https://www.haejang.com/menu?menu=korean-delights",
+          "coverage": "selected_items",
+          "sourceFile": "src/IrionDinner.tsx",
+          "items": [
+            {
+              "name": "Beef bone hangover soup",
+              "amount": 18.95
+            },
+            {
+              "name": "Soup and side combo with soy-marinated raw crab",
+              "amount": 26.95
+            },
+            {
+              "name": "Gamjatang",
+              "amount": null
+            },
+            {
+              "name": "Soy-marinated raw crab",
+              "amount": null
+            }
+          ],
+          "referencePrice": null,
+          "itemPricesCheckedOn": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "50008918",
+      "camis": "50008918",
+      "name": "Hahm Ji Bach",
+      "menus": [
+        {
+          "service": "dinner",
+          "url": "https://www.hahmjibach.com/menu/",
+          "coverage": "selected_items",
+          "sourceFile": "src/IrionDinner.tsx",
+          "items": [
+            {
+              "name": "Ganjang gejang baekban",
+              "amount": 25.99,
+              "description": "Soy-marinated raw blue crab set."
+            },
+            {
+              "name": "Gamjatang",
+              "amount": 20.99,
+              "description": "Pork bone stew."
+            },
+            {
+              "name": "LA galbi with doenjang jjigae",
+              "amount": 32.99
+            },
+            {
+              "name": "Gamja jeongol",
+              "amount": null,
+              "minAmount": 38.99,
+              "maxAmount": 48.99
+            }
+          ],
+          "referencePrice": null,
+          "itemPricesCheckedOn": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "50109967",
+      "camis": "50109967",
+      "name": "Kuku Korean Cuisine LIC",
+      "menus": [
+        {
+          "service": "dinner",
+          "url": "https://toast.app/r/kuku-chicken/order",
+          "coverage": "selected_items",
+          "sourceFile": "src/IrionDinner.tsx",
+          "items": [
+            {
+              "name": "Korean fried chicken",
+              "amount": null
+            },
+            {
+              "name": "Beef bulgogi platter",
+              "amount": null
+            },
+            {
+              "name": "Pork and kimchi soon dubu",
+              "amount": null
+            }
+          ],
+          "referencePrice": {
+            "amount": 29.99,
+            "basis": "median_dinner_per_person",
+            "description": "Median main plus one-half of the median appetizer; before drinks, tax and tip."
+          },
+          "priceChannel": "online_ordering"
+        }
+      ]
+    },
+    {
+      "id": "50011568",
+      "camis": "50011568",
+      "name": "Il Falco",
+      "menus": [
+        {
+          "service": "dinner",
+          "url": "https://www.ilfalcolic.com/contact-us",
+          "coverage": "selected_items",
+          "sourceFile": "src/IrionDinner.tsx",
+          "items": [
+            {
+              "name": "Wild porcini mushroom ravioli",
+              "amount": null
+            },
+            {
+              "name": "Salt-baked branzino",
+              "amount": null
+            },
+            {
+              "name": "Veal chops",
+              "amount": null
+            }
+          ],
+          "referencePrice": null
+        }
+      ]
+    },
+    {
+      "id": "50175871",
+      "camis": "50175871",
+      "name": "Soothr LIC",
+      "menus": [
+        {
+          "service": "dinner",
+          "url": "https://soothrlic.com/food-menu",
+          "coverage": "selected_items",
+          "sourceFile": "src/IrionDinner.tsx",
+          "items": [
+            {
+              "name": "Marinated raw crabs",
+              "amount": 20
+            },
+            {
+              "name": "Marinated raw shrimps",
+              "amount": 14
+            },
+            {
+              "name": "Karee pu noodles",
+              "amount": null
+            },
+            {
+              "name": "Chicken khao soi",
+              "amount": null
+            },
+            {
+              "name": "Jeeb dumplings",
+              "amount": null
+            }
+          ],
+          "referencePrice": {
+            "amount": 32.25,
+            "basis": "median_dinner_per_person",
+            "description": "Median main plus one-half of the median appetizer; before drinks, tax and tip."
+          },
+          "itemPricesCheckedOn": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "50123316",
+      "camis": "50123316",
+      "name": "Ramen Spot LIC",
+      "menus": [
+        {
+          "service": "dinner",
+          "url": "https://ramenspotmadeinny.com/menu/",
+          "coverage": "selected_items",
+          "sourceFile": "src/IrionDinner.tsx",
+          "items": [
+            {
+              "name": "Ramen",
+              "amount": null
+            },
+            {
+              "name": "Gyoza",
+              "amount": null
+            },
+            {
+              "name": "Steamed buns",
+              "amount": null
+            }
+          ],
+          "referencePrice": null
+        }
+      ]
+    },
+    {
+      "id": "50076500",
+      "camis": "50076500",
+      "name": "Atomix",
+      "menus": [
+        {
+          "service": "dinner_tasting",
+          "url": "https://www.atomixnyc.com/current-menu",
+          "coverage": "selected_items",
+          "sourceFile": "src/AtomixProfile.tsx",
+          "items": [
+            {
+              "name": "Honeysuckle sikhye",
+              "amount": null
+            },
+            {
+              "name": "Lamb saddle",
+              "amount": null
+            },
+            {
+              "name": "Dubu mu",
+              "amount": null
+            },
+            {
+              "name": "Gosari rice",
+              "amount": null
+            }
+          ],
+          "referencePrice": {
+            "amount": 495,
+            "basis": "tasting_menu_per_person",
+            "description": "Reported December 2026 Chef’s Counter price, including a 10% administrative fee. November dish selection may rotate."
+          },
+          "dishSnapshotSourceUrl": "https://globehugblog.wordpress.com/2026/11/08/atomix-nyc/"
+        }
+      ]
+    },
+    {
+      "id": "irion-lic-unlinked",
+      "camis": null,
+      "name": "IRION",
+      "menus": [
+        {
+          "service": "dinner",
+          "url": "https://www.ubereats.com/store/irion/A05MBUUDU8q4OT9TmORlAw",
+          "coverage": "selected_items",
+          "sourceFile": "src/irion-data.ts",
+          "items": [
+            {
+              "name": "Raw marinated crab",
+              "amount": 36,
+              "description": "Marinated raw crab served with rice and banchan."
+            },
+            {
+              "name": "Raw marinated shrimp",
+              "amount": 28,
+              "description": "Marinated raw shrimp served with rice and banchan."
+            },
+            {
+              "name": "Gamjatang",
+              "amount": 23,
+              "description": "Korean pork bone stew served with rice and banchan."
+            },
+            {
+              "name": "Beef bone soup",
+              "amount": 23,
+              "description": "Korean beef bone broth served with rice and banchan."
+            },
+            {
+              "name": "Fried pork dumplings",
+              "amount": 10,
+              "description": "A crisp starter filled with pork."
+            }
+          ],
+          "referencePrice": {
+            "amount": 30.5,
+            "basis": "median_dinner_per_person",
+            "description": "Median main plus half the median appetizer from existing ordering-menu research."
+          },
+          "priceChannel": "online_ordering"
+        }
+      ],
+      "displayAddress": "21-59 44th Drive, Long Island City, NY",
+      "identityNote": "Unlinked. The snapshot has FILOS KITCHEN & TABLE at this address; do not join by address alone."
+    }
+  ]
+}
