@@ -30,6 +30,22 @@ export const ruleTwinFood: Partial<Record<TwinId, Photo>> = {
 const yopparaiReview = 'https://www.thebiologist.org/blog/210717-new-york-blog-may';
 
 export const twinDishPhotos: Record<string, Record<string, Photo>> = {
+  acre: {
+    'Chicken karaage bento': { url: '/images/rule-of-thirds/acre-karaage.jpeg', caption: 'Chicken karaage bento at ACRE',
+      credit: 'ACRE on Uber Eats', source: 'https://www.ubereats.com/store/acre/QRE601d-RherlUX_OiyfYA' },
+  },
+  'five-leaves': {
+    'Ricotta pancakes': { url: '/images/rule-of-thirds/five-leaves-pancakes.jpg', caption: 'Ricotta pancakes at Five Leaves',
+      credit: 'The Infatuation', source: 'https://www.theinfatuation.com/new-york/reviews/five-leaves' },
+  },
+  'nami-nori': {
+    'Signature temaki set': { url: '/images/rule-of-thirds/nami-nori-temaki.jpg', caption: 'Temaki at Nami Nori Williamsburg',
+      credit: 'Justin Wu / NYC Tourism', source: 'https://www.nyctourism.com/restaurants/nami-nori-williamsburg/' },
+  },
+  uzuki: {
+    'Duck shio soba': { url: '/images/rule-of-thirds/uzuki-duck-soba.jpg', caption: 'Duck shio soba at Uzuki',
+      credit: 'Forbes', source: 'https://imageio.forbes.com/specials-images/imageserve/65b82f867b84bd2c10049169/Duck-Shio-Soba-at-Uzuki-in-Kotani-s-handmade-ceramic-bowl-/0x0.jpg' },
+  },
   'vert-frais': {
     'Matcha soufflé pancake': ruleTwinFood['vert-frais']!,
   },

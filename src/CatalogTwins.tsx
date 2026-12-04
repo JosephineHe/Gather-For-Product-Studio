@@ -3,7 +3,9 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router';
 import { BookingStat, Masthead, MatchRing, RestaurantPhoto, ScoreColumn, Stat } from './components';
 import { TwinDishHighlights } from './TwinDishHighlights';
-import { atmosphereMaximum } from './twin-score';
+import { atmosphereMaximum, maxTwinPriceDifference, walkingDirections, walkingLabel } from './twin-score';
+import { WeightedMatchBadge, WeightedMatchBreakdown } from './WeightedTwinMatch';
+import { dinnerAmount, sriDishPhoto, sriEvidence, sriNearbyVenues, sriPraPhaiAddress, sriPraPhaiPrice } from './sripraphai-pilot';
 import { displayedTwinMatch, rankRestaurantTwins, twinFactors, twinWeights, type RankedTwin, type TwinFactor } from './rank-restaurant-twins';
 import { isTwinsEligible, loadRankingVenues, loadVenueProfile, venueProfilePath, type RankingVenue, type VenueMeal, type VenueProfile } from './venue-data';
 
@@ -23,9 +25,11 @@ function TwinPhoto({ twin }: { twin: RankedTwin }) {
 function TwinFacts({ twin }: { twin: RankedTwin }) {
   const { referencePrice } = twin.meal;
   const { reservation } = twin.venue;
+  const evidence = twin.pilot ? sriEvidence.get(twin.venue.id) : undefined;
   return <div className="stats twin-facts">
-    <Stat label={referencePrice?.basis === 'sample_order_total' ? 'Estimated order price' : 'Estimated per person'}
-      value={referencePrice ? money.format(referencePrice.amount) : 'Unavailable'} />
+    <Stat label={!evidence?.price && referencePrice?.basis === 'sample_order_total' ? 'Estimated order price' : 'Estimated per person'}
+      value={evidence?.price ? money.format(dinnerAmount(evidence.price)) : referencePrice ? money.format(referencePrice.amount) : 'Unavailable'}
+      detail={evidence?.price ? 'Two online menu mains for two' : evidence && referencePrice ? 'Existing sample order · separate basis' : undefined} />
     {reservation?.type === 'platform' ? <BookingStat booking={reservation} /> :
       <div className="stat booking-stat">
         <span className="label">Reservations</span>
@@ -39,6 +43,7 @@ function TwinFacts({ twin }: { twin: RankedTwin }) {
 }
 
 function MatchVisual({ twin }: { twin: RankedTwin }) {
+  if (twin.pilot) return <WeightedMatchBreakdown result={twin.pilot} />;
   const dimensions = [
     { label: 'Dishes', value: twin.contributions.dishes, maximum: twinWeights.dishes },
     { label: 'Price', value: twin.contributions.price, maximum: twinWeights.price },
@@ -56,10 +61,42 @@ function MatchVisual({ twin }: { twin: RankedTwin }) {
   </figure>;
 }
 
+function TwinMatchBadge({ twin }: { twin: RankedTwin }) {
+  return twin.pilot ? <WeightedMatchBadge total={twin.pilot.total} /> : <MatchRing score={displayedTwinMatch(twin)} />;
+}
+
+function PilotWalk({ twin, directions = false }: { twin: RankedTwin; directions?: boolean }) {
+  const evidence = twin.pilot && sriEvidence.get(twin.venue.id);
+  if (!evidence) return null;
+  return <p className="footnote">{walkingLabel(evidence.walkSeconds)} from SriPraPhai · estimated.
+    {directions && <> <a href={walkingDirections(sriPraPhaiAddress, twin.venue.address)}>Walking directions</a></>}
+  </p>;
+}
+
 function MatchBreakdown({ twin, factors, profile, meal, candidateMeal }: {
   twin: RankedTwin; factors: readonly TwinFactor[]; profile: VenueProfile;
   meal: VenueMeal; candidateMeal?: VenueMeal;
 }) {
+  const evidence = twin.pilot && sriEvidence.get(twin.venue.id);
+  if (evidence) return <section className="katz-card twin-profile-card">
+    <h2>How the match adds up</h2>
+    <MatchVisual twin={twin} />
+    <PilotWalk twin={twin} directions />
+    {!evidence.price && <p><strong>Price.</strong> Comparable order unavailable on the reviewed ordering channel.
+      {twin.meal.referencePrice && ' The meal estimate above uses a different sample order source.'}</p>}
+    <details className="score-guide"><summary>Scoring notes and sample orders</summary>
+      {factors.includes('dishes') && <p>Signature dishes carry twice the weight of other highlights. Unmatched dishes earn zero points.</p>}
+      <p><strong>Price.</strong> Two individual dinner mains for two diners at listed Uber Eats base prices, before extras, drinks, fees, tax, and tip.</p>
+      {[
+        { name: profile.name, order: sriPraPhaiPrice },
+        { name: twin.venue.name, order: evidence.price },
+      ].map(({ name, order }) => order && <p key={name}><strong>{name}.</strong>{' '}
+        {order.mains.map((main) => main.name + ' (' + money.format(main.price) + ')').join(' + ')}
+        {' · '}{money.format(dinnerAmount(order))} per person. <a href={order.source}>Menu prices</a></p>)}
+      <p><strong>Atmosphere.</strong> {evidence.atmosphere.reason} <a href={evidence.atmosphere.source}>Source</a></p>
+      <p>Selected filters receive more weight. The walking estimate comes from OpenStreetMap pedestrian routing.</p>
+    </details>
+  </section>;
   return <section className="katz-card twin-profile-card">
     <h2>How the match adds up</h2>
     <MatchVisual twin={twin} />
@@ -110,15 +147,23 @@ function TwinDetail({ twin, factors, profile, meal, back }: {
   twin: RankedTwin; factors: readonly TwinFactor[]; profile: VenueProfile; meal: VenueMeal; back: string;
 }) {
   const [candidate, setCandidate] = useState<VenueProfile>();
+  const supplemental = sriNearbyVenues.some(({ id }) => id === twin.venue.id);
   useEffect(() => {
+    if (supplemental) return;
     let active = true;
     loadVenueProfile(twin.venue.id).then((entry) => {
       if (active && entry?.type === 'catalog') setCandidate(entry.profile);
     }, () => {});
     return () => { active = false; };
-  }, [twin.venue.id]);
+  }, [twin.venue.id, supplemental]);
 
   const candidateMeal = candidate?.meals.find(({ id }) => id === twin.meal.id);
+  const signatureOnly = Boolean(twin.pilot && factors.includes('location') && !factors.includes('dishes'));
+  const signatureHighlights = (candidateMeal?.highlights.map(({ name }) => ({ name })) ?? twin.meal.dishes)
+    .slice(0, 3).map(({ name }) => {
+      const picture = candidateMeal?.highlights.find((item) => item.name === name)?.photo ?? sriDishPhoto(twin.venue.id, name);
+      return { name, photo: picture && { url: picture.url, caption: picture.alt, credit: picture.credit, source: picture.source.url } };
+    });
   const highlights = twin.dishPairs.map(({ reference, candidate: name, similarity, sharedTags }) => {
     const dishPhoto = candidateMeal?.highlights.find((highlight) => highlight.name === name)?.photo;
     return {
@@ -134,14 +179,14 @@ function TwinDetail({ twin, factors, profile, meal, back }: {
     <main id="content" tabIndex={-1}>
       <section className="hero twin-hero" data-tone="rose"><div><span className="eyebrow">{meal.label} Twin</span>
         <h1>{twin.venue.name}</h1><p>{twin.venue.neighborhood} · {twin.venue.address}</p></div>
-        <MatchRing score={displayedTwinMatch(twin)} />
+        <TwinMatchBadge twin={twin} />
       </section>
       <TwinPhoto twin={twin} />
       <TwinFacts twin={twin} />
       <MatchBreakdown twin={twin} factors={factors} profile={profile} meal={meal} candidateMeal={candidateMeal} />
-      {highlights.length > 0 && <section className="katz-card twin-profile-card">
-        <h2>How the dishes compare</h2>
-        <TwinDishHighlights restaurant={profile.name} dishes={highlights} />
+      {(signatureOnly || supplemental || highlights.length > 0) && <section className="katz-card twin-profile-card">
+        <h2>{signatureOnly || supplemental ? 'Signature dishes' : 'How the dishes compare'}</h2>
+        <TwinDishHighlights restaurant={profile.name} dishes={signatureOnly || supplemental ? signatureHighlights : highlights} />
       </section>}
       {candidate?.atmosphere && <section className="katz-card twin-profile-card">
         <h2>Atmosphere</h2><p>{candidate.atmosphere.summary}</p>
@@ -150,7 +195,7 @@ function TwinDetail({ twin, factors, profile, meal, back }: {
       <section className="katz-card twin-profile-card">
         <h2>Menu and sources</h2>
         {twin.meal.menuUrl && <a className="primary twin-menu-action" href={twin.meal.menuUrl} target="_blank" rel="noopener noreferrer">Restaurant menu</a>}
-        <Link to={venueProfilePath(twin.venue)}>Open restaurant profile</Link>
+        {!supplemental && <Link to={venueProfilePath(twin.venue)}>Open restaurant profile</Link>}
         {candidate?.reservation && <p className="footnote"><a href={candidate.reservation.source.url}>Reservation information</a></p>}
         {twin.venue.camis && <p className="footnote twin-inspection-credit">NYC inspection database · CAMIS {twin.venue.camis}</p>}
       </section>
@@ -239,11 +284,14 @@ export function CatalogTwins() {
             onClick={() => toggleFactor(factor)}><Icon aria-hidden="true" />{labels[factor]}</button>;
         })}
       </fieldset>
+      {id === 'sripraphai' && selected.includes('location') && <p>Within a 20-minute estimated walk from SriPraPhai.</p>}
       {selected.includes('price') && <details className="irion-note">
         <summary>How we compare prices</summary>
+        {id === 'sripraphai' ? <p>Within {money.format(maxTwinPriceDifference)} of SriPraPhai’s {money.format(dinnerAmount(sriPraPhaiPrice))} per-person estimate. Both orders use two individual mains at Uber Eats base menu prices.</p> : <>
         {meal.sampleOrder && <p>{profile.name} sample {meal.label.toLowerCase()} · {money.format(meal.sampleOrder.perPerson)} per person.
           {' '}{meal.sampleOrder.items.map(({ name }) => name).join(' and ')} for {meal.sampleOrder.partySize}.</p>}
         <p>Price compares orders on the same basis and channel. {meal.sampleOrder?.includes}</p>
+        </>}
       </details>}
       <p role="status">{matches.length} {matches.length === 1 ? 'match' : 'matches'}</p>
       {matches.length < 3 && <p>There is limited evidence for these factors. Try changing the selection to see more options.</p>}
@@ -253,10 +301,11 @@ export function CatalogTwins() {
           return <article className="card" data-tone={['rose', 'sage', 'honey'][index]} key={twin.venue.id}>
             <Link className="card-top" to={target}>
               <div><span className="label">Twin {index + 1}</span><h2>{twin.venue.name}</h2></div>
-              <MatchRing score={displayedTwinMatch(twin)} />
+              <TwinMatchBadge twin={twin} />
             </Link>
             <TwinPhoto twin={twin} />
             <TwinFacts twin={twin} />
+            <PilotWalk twin={twin} />
             <details className="card-breakdown"><summary>Match breakdown</summary>
               <MatchVisual twin={twin} />
             </details>

@@ -1,6 +1,7 @@
 import type { RankingVenue } from './venue-data';
 import { twinAtmosphere } from './twin-atmosphere';
-import { distanceBetween, locationPoints, relativePricePoints } from './twin-score';
+import { compareTwin, distanceBetween, locationPoints, relativePricePoints, type SelectableMatchFactor } from './twin-score';
+import { dinnerAmount, sriEvidence, sriNearbyVenues, sriPraPhaiPrice, sriSupplementalVenues } from './sripraphai-pilot';
 
 type Meal = RankingVenue['meals'][number];
 type Dish = Meal['dishes'][number];
@@ -28,6 +29,7 @@ export interface RankedTwin {
   atmosphere: ReturnType<typeof twinAtmosphere>;
   overallMatch: number | null;
   score: number;
+  pilot?: ReturnType<typeof compareTwin>;
 }
 
 export function displayedTwinMatch(twin: RankedTwin): number {
@@ -80,6 +82,7 @@ function matchDishes(reference: Meal, candidate: Meal) {
   const ratio = totalWeight ? matches.reduce((sum, pair) => sum + pair.similarity * pair.weight, 0) / totalWeight : 0;
   return {
     credible: credible && ratio >= .3,
+    ratio,
     points: Math.round(ratio * twinWeights.dishes),
     pairs: matches.map(({ reference, candidate, similarity, sharedTags, weight }) => ({
       reference, candidate, similarity, sharedTags, maximumPoints: weight / totalWeight * twinWeights.dishes,
@@ -109,6 +112,7 @@ export function rankRestaurantTwins(
   const meal = source?.meals.find(({ id }) => id === mealId);
   const active = twinFactors.filter((factor) => selected.includes(factor));
   if (!source || !meal || !active.length) return [];
+  if (source.id === 'sripraphai' && meal.id === 'dinner') return rankSriPraPhai(catalog, source.id, meal, active);
   const maximum = active.reduce((sum, factor) => sum + twinWeights[factor], 0);
 
   const results: RankedTwin[] = [];
@@ -140,4 +144,39 @@ export function rankRestaurantTwins(
     a.venue.name.localeCompare(b.venue.name) ||
     a.venue.id.localeCompare(b.venue.id)
   ).slice(0, maxTwins).sort((a, b) => displayedTwinMatch(b) - displayedTwinMatch(a));
+}
+
+const pilotFactors: Record<TwinFactor, SelectableMatchFactor> = { dishes: 'Dishes', price: 'Price', location: 'Location' };
+const supplementalIds = new Set(sriNearbyVenues.map(({ id }) => id));
+
+function rankSriPraPhai(catalog: readonly RankingVenue[], sourceId: string, meal: Meal, active: readonly TwinFactor[]): RankedTwin[] {
+  const results: RankedTwin[] = [];
+  const baseline = dinnerAmount(sriPraPhaiPrice);
+  const reviewedCatalog = new Map(catalog.map((venue) => [venue.id, venue]));
+  for (const venue of sriSupplementalVenues()) reviewedCatalog.set(venue.id, venue);
+
+  for (const venue of reviewedCatalog.values()) {
+    if (venue.id === sourceId) continue;
+    const evidence = sriEvidence.get(venue.id);
+    const candidate = venue.meals.find(({ id, format }) => id === meal.id && format === meal.format);
+    if (!evidence || !candidate) continue;
+    const { credible, ratio, pairs, points } = matchDishes(meal, candidate);
+    const price = evidence.price ? dinnerAmount(evidence.price) : null;
+    const pilot = compareTwin(active.map((factor) => pilotFactors[factor]), {
+      dishes: supplementalIds.has(venue.id) ? 0 : ratio,
+      dishEligible: !supplementalIds.has(venue.id) && credible,
+      price, baseline, walkSeconds: evidence.walkSeconds, atmosphere: evidence.atmosphere.points / 15,
+    });
+    if (!pilot.eligible) continue;
+    results.push({
+      venue, meal: candidate, dishPairs: pairs, pilot, atmosphere: evidence.atmosphere,
+      price: price === null ? null : { referenceAmount: baseline, candidateAmount: price, perPerson: true },
+      distanceKm: null, contributions: { dishes: points, price: null, location: null },
+      overallMatch: pilot.total, score: pilot.total ?? 0,
+    });
+  }
+  return results.sort((a, b) =>
+    (b.pilot?.total ?? -1) - (a.pilot?.total ?? -1) ||
+    (sriEvidence.get(a.venue.id)?.walkSeconds ?? Infinity) - (sriEvidence.get(b.venue.id)?.walkSeconds ?? Infinity)
+  ).slice(0, maxTwins);
 }

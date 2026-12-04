@@ -1,5 +1,4 @@
 import { restaurantPhotos, ruleDishPhotos } from './photos';
-import { relativePricePoints } from './twin-score';
 
 export interface Photo {
   url: string;
@@ -35,17 +34,19 @@ export interface Twin {
   name: string;
   area: string;
   address: string;
-  camis: string;
+  camis?: string;
   tone: 'rose' | 'sage' | 'honey';
-  price: number;
+  price: number | null;
   order: string;
   atmosphere: number;
   atmosphereReason: string;
   menu: string;
-  booking: Booking;
+  booking?: Booking;
   affiliation?: string;
-  photo: Photo;
+  photo?: Photo;
   dishes: DishMatches;
+  addedForFactors?: true;
+  signatureDishes?: string[];
 }
 
 export const restaurant = {
@@ -106,7 +107,9 @@ export const meals = {
       { name: 'House silken tofu', description: 'Housemade silken tofu with seasonal accompaniments.', price: 16, photo: ruleDishPhotos.tofu },
       { name: 'Yaki onigiri', description: 'Crisp grilled rice ball with chicken fat. Vegan option available.', price: 5, photo: ruleDishPhotos.onigiri },
       { name: 'Binchotan chicken meatball', description: 'Charcoal-grilled chicken meatball with Worcestershire yolk jam.', price: 5, photo: ruleDishPhotos.meatball },
-      { name: 'Tonkatsu', description: 'Breaded bone-in pork loin with cabbage and hatcho miso.', price: 37 },
+      { name: 'Tonkatsu', description: 'Breaded bone-in pork loin with cabbage and hatcho miso.', price: 37,
+        photo: { url: '/images/rule-of-thirds/rule-tonkatsu.jpg', caption: 'Tonkatsu at Rule of Thirds',
+          credit: 'Rule of Thirds', source: 'https://www.thirdsbk.com/dinner/' } },
     ],
   },
 } satisfies Record<string, Meal>;
@@ -114,7 +117,50 @@ export const meals = {
 export type MealId = keyof typeof meals;
 export { availabilityDate };
 
+const unmatchedDish: DishMatch = { name: '', score: 0, reason: 'No comparable dish identified on the reviewed menu.' };
+
 export const twins = {
+  acre: {
+    meal: 'brunch', name: 'ACRE', area: 'Greenpoint, Brooklyn', address: '64 Meserole Ave', tone: 'sage',
+    photo: { url: '/images/rule-of-thirds/acre-bento.jpg', caption: 'A bento at ACRE', credit: 'The Infatuation', source: 'https://www.theinfatuation.com/new-york/reviews/acre' },
+    price: null, order: 'Comparable shared pancake and two-main brunch price unavailable',
+    atmosphere: 9, atmosphereReason: 'A casual Japanese café and bento counter, with a different service format.',
+    menu: 'https://www.acrenyc.com/menu', addedForFactors: true,
+    signatureDishes: ['Chicken karaage bento', 'Pork katsu bento', 'Grilled salmon saikyo-miso'],
+    dishes: [unmatchedDish, { name: 'Chicken karaage bento', score: 75, reason: 'Both serve Japanese fried chicken with different accompaniments.' },
+      unmatchedDish, unmatchedDish, unmatchedDish],
+  },
+  'five-leaves': {
+    meal: 'brunch', name: 'Five Leaves', area: 'Greenpoint, Brooklyn', address: '18 Bedford Ave', tone: 'rose',
+    photo: { url: '/images/rule-of-thirds/five-leaves-pancakes.jpg', caption: 'Ricotta pancakes at Five Leaves', credit: 'The Infatuation', source: 'https://www.theinfatuation.com/new-york/reviews/five-leaves' },
+    price: 35.5, order: 'Ricotta pancakes ($24), Big Brekky ($22) and Five Leaves burger ($25) for two',
+    atmosphere: 11, atmosphereReason: 'Both serve a sit-down weekend brunch. Five Leaves is a neighborhood bistro.',
+    menu: 'https://fiveleavesny.com/brunch', addedForFactors: true,
+    signatureDishes: ['Ricotta pancakes', 'Moroccan scramble', 'Five Leaves burger'],
+    dishes: [{ name: 'Ricotta pancakes', score: 50, reason: 'Both offer a sweet pancake, with distinct batters and preparations.' },
+      unmatchedDish, { name: 'Crispy spicy chicken sandwich', score: 50, reason: 'Both offer a fried chicken sandwich with different breading and accompaniments.' },
+      unmatchedDish, unmatchedDish],
+  },
+  'nami-nori': {
+    meal: 'dinner', name: 'Nami Nori Williamsburg', area: 'Williamsburg, Brooklyn', address: '236 N 12th St', tone: 'honey',
+    photo: { url: '/images/rule-of-thirds/nami-nori-temaki.jpg', caption: 'Temaki at Nami Nori Williamsburg', credit: 'Justin Wu / NYC Tourism', source: 'https://www.naminori.us/williamsburg' },
+    price: 54, order: 'Karaage ($15), Nami Nori salad ($12), two signature temaki sets ($36 each), and a shared potato side ($9)',
+    atmosphere: 11, atmosphereReason: 'Both offer casual sit-down Japanese dining. Nami Nori centers the meal on temaki.',
+    menu: 'https://www.toasttab.com/local/order/nami-nori-2-236-n-12th-st/item-japanese-potato-salad_f673aed8-db9a-4776-924b-09a7d81af880',
+    booking: { platform: 'Nami Nori', url: 'https://www.naminori.us/reservations' },
+    addedForFactors: true, signatureDishes: ['Signature temaki set', 'Chicken karaage', 'Japanese potato salad'],
+    dishes: [{ name: 'Chicken karaage', score: 75, reason: 'Both serve Japanese fried chicken with different sauces.' },
+      unmatchedDish, unmatchedDish, unmatchedDish, unmatchedDish],
+  },
+  uzuki: {
+    meal: 'dinner', name: 'Uzuki', area: 'Greenpoint, Brooklyn', address: '95 Guernsey St', tone: 'sage',
+    photo: { url: '/images/rule-of-thirds/uzuki-soba.jpg', caption: 'Soba at Uzuki', credit: 'Brooklyn Magazine', source: 'https://www.bkmag.com/wp-content/uploads/2023/09/uzuki-28-1024x683.jpg' },
+    price: null, order: 'Comparable two-starter, two-main and shared-side dinner price unavailable',
+    atmosphere: 11, atmosphereReason: 'Both have casual sit-down Japanese dining. Uzuki specializes in soba and uses a more compact dining room.',
+    menu: 'https://www.uzuki-ny.com/copy-of-menu', addedForFactors: true,
+    signatureDishes: ['Towari soba', 'Duck shio soba', 'Salmon ikura soba'],
+    dishes: [unmatchedDish, unmatchedDish, unmatchedDish, unmatchedDish, unmatchedDish],
+  },
   softbite: {
     photo: restaurantPhotos.softbite,
     meal: 'brunch', name: 'Softbite', area: 'Long Island City, Queens', address: '42-60 Crescent St', camis: '50133311', tone: 'rose',
@@ -216,16 +262,6 @@ export function isTwinId(value: unknown): value is TwinId {
 
 export function isMealId(value: unknown): value is MealId {
   return typeof value === 'string' && Object.hasOwn(meals, value);
-}
-
-export function matchPoints(twin: Twin) {
-  const meal = meals[twin.meal];
-  const dishes = Math.round(twin.dishes.reduce(
-    (total, dish, index) => total + dish.score / 100 * meal.weights[index], 0,
-  ));
-  const price = Math.round(relativePricePoints(meal.price, twin.price, 25));
-
-  return { dishes, price, atmosphere: twin.atmosphere, total: dishes + price + twin.atmosphere };
 }
 
 const dollars = new Intl.NumberFormat('en-US', {
