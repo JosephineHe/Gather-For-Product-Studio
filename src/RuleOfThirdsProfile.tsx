@@ -1,17 +1,21 @@
 import { Layers2, MapPin, Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { BookingAction, Footer, Masthead, RestaurantPhoto } from './components';
+import { BookingAction, Footer, Masthead, RestaurantPhoto, RestaurantWebsite } from './components';
+import { ProfilePriceBreakdown } from './ProfilePriceBreakdown';
 import { ProfileTabs } from './ProfileTabs';
 import { DishDialog } from './DishDialog';
 import { SocialMetrics } from './SocialMetrics';
-import { twinsHypeThreshold } from './hype';
+import { CompletedHypeRating } from './CompletedHypeRating';
 import { formatPrice, isMealId, meals, restaurant, type Meal, type MealId } from './restaurants';
 
 const mealKey = 'gather.rule-of-thirds.meal';
-const hypeRating = 88;
 const faq = 'https://www.thirdsbk.com/faq/';
 const dinnerReviews = 'https://www.opentable.com/r/rule-of-thirds-brooklyn#reviews';
+const orderPrices = {
+  brunch: [['Hottokeki', 20], ['Chicken katsu sando', 18], ['Gyudon', 24]],
+  dinner: [['Karaage', 17], ['House silken tofu', 16], ['Hamachi collar', 35], ['Tonkatsu', 37], ['Yaki onigiri (2)', 10]],
+} satisfies Record<MealId, [string, number][]>;
 const brunchReviews = 'https://www.eatrealfoodnyc.com/restaurants/rule-of-thirds#reviews';
 const weekday = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' });
 
@@ -117,20 +121,13 @@ function Overview({ meal, goTo }: { meal: MealId; goTo: (name: string) => void }
       </dl>
       <p className="footnote">Ratings snapshot · Google count rounded from <a href="https://www.amex-dining-explorer.com/restaurant/rule-of-thirds-new-york/">Amex Dining Explorer</a>.</p>
     </section>
-    <section className="katz-card katz-hype" aria-labelledby="rule-hype-title">
-      <h2 id="rule-hype-title">Hype Rating</h2>
-      <strong className="katz-number">{hypeRating}%</strong>
-      <progress max={100} value={hypeRating} aria-label="Illustrative Hype Rating" />
-      <p className="footnote">Illustrative score</p>
-      <p>Hype Rating estimates demand from recent posts and engagement compared with similar restaurants.</p>
-      {hypeRating >= twinsHypeThreshold && <Link className="primary" to={'/twins/' + meal}><Layers2 aria-hidden="true" /> Explore Restaurant Twins</Link>}
-      <details><summary>How Hype Rating works</summary><p>Gather would look at recent diner posts, distinct creators, and engagement. The example score is for the demo.</p></details>
-    </section>
+    <CompletedHypeRating venue="rule-of-thirds" twins={<Link className="primary" to={'/twins/' + meal}><Layers2 aria-hidden="true" /> Explore Restaurant Twins</Link>} />
     <section className="katz-card">
       <h2>What to order</h2>
       <p><strong>{mealContent[meal].picks.join(' · ')}</strong></p>
       <p><strong>{formatPrice(selection.price)}</strong> sample {selection.label.toLowerCase()} per person</p>
-      <details><summary>See the sample order</summary><p>{selection.order}. Shared between two people, before drinks, tax, and tip.</p></details>
+      <ProfilePriceBreakdown rows={orderPrices[meal]} total={selection.price * 2} />
+      <p className="footnote">Shared between two people, before drinks, tax, and tip. <a href={restaurant.menu}>Price source</a></p>
       <button className="katz-text-button" type="button" onClick={() => goTo('Menu')}>See menu highlights</button>
     </section>
     <section className="katz-card">
@@ -225,6 +222,7 @@ export function RuleOfThirdsProfile() {
           <figcaption className="cover-credit"><a href={restaurant.photo.source}>{restaurant.photo.credit}</a></figcaption>
         </figure>
         <p className="cover-address"><MapPin aria-hidden="true" />{restaurant.address}</p>
+        <RestaurantWebsite url="https://www.thirdsbk.com/" />
       </section>
       <label className="katz-window rule-meal-select"><strong>Meal</strong>
         <select value={meal} onChange={(event) => selectMeal(event.currentTarget.value)}>

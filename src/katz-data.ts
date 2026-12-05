@@ -3,7 +3,6 @@ export const katzStorefront = '/images/katz/storefront.jpg';
 export const katzPastrami = '/images/katz/pastrami.jpg';
 export const katzMenu = 'https://katzsdelicatessen.com/store-menu';
 export const katzPrice = 48.40;
-export const katzHype = 96;
 
 export const directions = (address: string) =>
   'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(address + ', New York, NY');
@@ -75,14 +74,17 @@ export const twins: Record<string, Twin> = {
   '2nd-ave-deli': {
     name: '2nd Ave Deli', area: 'Murray Hill', address: '162 E 33rd St', camis: '41288201',
     menu: 'https://2ndavedeli.com/menus/dine-in-take-out/',
-    order: 'Hot pastrami sandwich and one potato pancake', price: 37.45,
+    order: 'Hot pastrami sandwich and three potato pancakes', price: 51.90,
     highlights: ['Hot pastrami', 'Potato pancakes', 'Hot corned beef'],
     dishMatches: {
       'Hot pastrami': { reference: 'Katz’s Pastrami', score: 100, reason: 'Both serve a hot deli pastrami sandwich.' },
       'Potato pancakes': { reference: 'Potato latkes', score: 100, reason: 'Both serve fried potato pancakes.' },
       'Hot corned beef': { reference: 'Katz’s Corned Beef', score: 100, reason: 'Both serve a classic hot corned beef sandwich.' },
     },
-    reasons: { Price: 'A classic deli lunch $10.95 below the Katz’s sample order, with one potato pancake.' },
+    reasons: {
+      Dishes: 'The hot pastrami sandwich and classic potato pancakes match both parts of the Katz’s order.',
+      Price: 'The same sandwich and three pancakes cost $3.50 more than the Katz’s sample order.',
+    },
   },
   'russ-and-daughters': {
     name: 'Russ & Daughters Cafe', area: 'Lower East Side', address: '127 Orchard St', camis: '50009513',
@@ -149,6 +151,21 @@ export const katzTwinFood: Partial<Record<string, TwinPhoto[]>> = {
   ],
   'sp-lunch': [
     { url: '/images/sp-lunch/pastrami.jpg', alt: 'Pastrami sandwich at S&P Lunch', source: 'https://ny.eater.com/2022/10/26/23422337/best-pastrami-sandwiches-prices-review-s-p-nyc-restaurants', credit: 'Eater NY' },
+  ],
+  'russ-and-daughters': [
+    {
+      url: '/images/russ-and-daughters/pastrami-russ.jpg', alt: 'Pastrami Russ photographed for Russ & Daughters’ 34th Street shop',
+      source: 'https://russdaughters.toast.site/menu/russanddaughters34th/group_b2b4f007-10be-4de8-b87a-a40c6846f6a4/item-pastrami-russ_53820611-d86f-4979-9dd0-c0fe2aeb31a7',
+      credit: 'Russ & Daughters on Toast',
+    },
+    {
+      url: '/images/russ-and-daughters/bagel-and-lox.jpg', alt: 'Russ & Daughters bagel and lox',
+      source: 'https://www.russanddaughters.com/', credit: 'Russ & Daughters',
+    },
+    {
+      url: '/images/russ-and-daughters/latkes.jpg', alt: 'Potato latkes at Russ & Daughters Cafe',
+      source: 'https://www.russanddaughterscafe.com/', credit: 'Russ & Daughters Cafe',
+    },
   ],
   kossars: [
     { url: '/images/kossars/lox-bagel.jpg', alt: 'Nova lox bagel from Kossar’s', source: 'https://www.goldbelly.com/restaurants/kossars-bagels-and-bialys/bialy-bagel-nova-dozen', credit: 'Goldbelly' },

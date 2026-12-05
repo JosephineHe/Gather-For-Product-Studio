@@ -1,0 +1,65 @@
+[
+  {
+    "id": "katz",
+    "path": "/katz",
+    "catalogId": "40732665",
+    "aliases": ["Katz's", "Katzs Deli"],
+    "neighborhood": "Lower East Side",
+    "cuisine": "Jewish deli",
+    "menuPriceChannel": "dine_in",
+    "dishTags": {
+      "Katz’s Pastrami": ["pastrami sandwich", "pastrami", "rye bread"],
+      "Potato latkes": ["potato latkes", "potato", "fried"],
+      "Matzo ball soup": ["matzo ball soup", "matzo", "broth"],
+      "Corned beef Reuben": ["reuben", "corned beef", "rye bread"]
+    }
+  },
+  {
+    "id": "rule-of-thirds",
+    "path": "/rule-of-thirds",
+    "catalogId": "50090692",
+    "aliases": [],
+    "neighborhood": "Greenpoint",
+    "cuisine": "Japanese",
+    "menuPriceChannel": "dine_in",
+    "dishTags": {
+      "Hottokeki": ["souffle pancakes", "hotcake"],
+      "Karaage": ["karaage", "chicken", "fried"],
+      "Chicken katsu sando": ["katsu sandwich", "breaded cutlet", "chicken"],
+      "Gyudon": ["gyudon", "beef", "rice"],
+      "House silken tofu": ["chilled tofu", "silken tofu"],
+      "Yaki onigiri": ["yaki onigiri", "grilled rice ball"],
+      "Tonkatsu": ["tonkatsu", "breaded cutlet", "pork"]
+    }
+  },
+  {
+    "id": "irion",
+    "path": "/irion",
+    "catalogId": "irion-lic-unlinked",
+    "aliases": [],
+    "neighborhood": "Long Island City",
+    "cuisine": "Korean",
+    "dishTags": {
+      "Raw marinated crab": ["ganjang gejang", "raw crab", "soy marinade", "set meal"],
+      "Raw marinated shrimp": ["saeujang", "raw shrimp", "soy marinade", "set meal"],
+      "Gamjatang": ["gamjatang", "pork bone", "stew", "potato"],
+      "Beef bone soup": ["beef bone soup", "beef bone", "broth"],
+      "Fried pork dumplings": ["fried pork dumplings", "dumplings", "fried", "pork"]
+    }
+  },
+  {
+    "id": "atomix",
+    "path": "/atomix",
+    "catalogId": "50076500",
+    "aliases": [],
+    "neighborhood": "NoMad",
+    "cuisine": "Korean",
+    "menuPriceChannel": "dine_in",
+    "dishTags": {
+      "Honeysuckle sikhye": ["sikhye", "rice drink", "honeysuckle"],
+      "Lamb saddle": ["lamb saddle", "lamb", "mushroom"],
+      "Dubu mu": ["tofu and radish", "tofu", "radish"],
+      "Gosari rice": ["gosari rice", "bracken fern", "rice"]
+    }
+  }
+]

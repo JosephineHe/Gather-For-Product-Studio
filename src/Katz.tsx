@@ -1,16 +1,19 @@
 import { Banknote, Layers2, MapPin, Utensils } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router';
-import { Footer, Masthead, Stat } from './components';
+import { Footer, Masthead, RestaurantWebsite, Stat } from './components';
+import { compareTwin, readMatchFactors, walkingDirections, walkingLabel } from './twin-score';
+import { WeightedMatchBadge, WeightedMatchBreakdown } from './WeightedTwinMatch';
+import { ProfilePriceBreakdown } from './ProfilePriceBreakdown';
 import {
-  directions, dishGroups, factors, katzHype, katzMenu, katzName, katzPrice,
+  directions, dishGroups, factors, katzMenu, katzName, katzPrice,
   katzStorefront, katzTwinFood, money, reviewLinks, twinPhotos, twins, type Factor, type TwinPhoto,
 } from './katz-data';
 import { ProfileTabs } from './ProfileTabs';
 import { DishDialog } from './DishDialog';
 import { TwinDishHighlights } from './TwinDishHighlights';
 import { SocialMetrics } from './SocialMetrics';
-import { twinsHypeThreshold } from './hype';
+import { CompletedHypeRating } from './CompletedHypeRating';
 import './katz.css';
 
 const address = '205 E Houston St';
@@ -96,20 +99,13 @@ function Overview({ goTo }: { goTo: (tab: string) => void }) {
       </dl>
       <p className="footnote">Ratings snapshot · Google count rounded as reported by <a href="https://onestar.sh/r/vv4sn-katzs-delicatessen-worth-price-pastrami-sandwich">OneStar</a>.</p>
     </section>
-    <section className="katz-card katz-hype" aria-labelledby="hype-title">
-      <h2 id="hype-title">Hype Rating</h2>
-      <strong className="katz-number">{katzHype}%</strong>
-      <progress max={100} value={katzHype} aria-label="Illustrative Hype Rating" />
-      <p className="footnote">Illustrative score</p>
-      <p>Hype Rating estimates demand from recent posts and engagement compared with similar restaurants.</p>
-      {katzHype >= twinsHypeThreshold && <Link className="primary" to="/katz/twins"><Layers2 aria-hidden="true" /> Explore Restaurant Twins</Link>}
-      <details><summary>How Hype Rating works</summary><p>Gather would look at recent diner posts, distinct creators, and engagement. The current sample is too small to calculate a measured score.</p></details>
-    </section>
+    <CompletedHypeRating venue="katz" twins={<Link className="primary" to="/katz/twins"><Layers2 aria-hidden="true" /> Explore Restaurant Twins</Link>} />
     <section className="katz-card">
       <h2>What to order</h2>
       <p><strong>Katz’s Pastrami · Potato latkes · Matzo ball soup</strong></p>
       <p><strong>{money(katzPrice)}</strong> sample meal per person</p>
-      <details><summary>See the sample order</summary><p>Pastrami sandwich $30.95 and three potato latkes $17.45, before drinks, tax, and tip.</p></details>
+      <ProfilePriceBreakdown rows={[['Pastrami sandwich', 30.95], ['Potato latkes (3)', 17.45]]} total={katzPrice} />
+      <p className="footnote">Before drinks, tax, and tip. <a href={katzMenu}>Price source</a></p>
       <button className="katz-text-button" type="button" onClick={() => goTo('Menu')}>See menu highlights</button>
     </section>
     <section className="katz-card">
@@ -214,6 +210,7 @@ export function KatzProfile() {
         <figcaption className="cover-credit">Photo by <a href="https://commons.wikimedia.org/wiki/File:Katz%27s_Delicatessen.jpg">Beyond My Ken</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped</figcaption>
       </figure>
       <p className="cover-address"><MapPin aria-hidden="true" />{address}</p>
+      <RestaurantWebsite url="https://katzsdelicatessen.com/" />
     </section>
     <ProfileTabs panels={[
       { name: 'Overview', render: (goTo) => <Overview goTo={goTo} /> },
@@ -225,19 +222,41 @@ export function KatzProfile() {
 }
 
 const icons = { Dishes: Utensils, Price: Banknote, Location: MapPin };
-const filterDescriptions: Record<Factor, string> = {
-  Dishes: 'Pastrami and classic deli dishes similar to Katz’s.',
-  Price: 'Comparable deli meals closest to Katz’s $48.40 sample order.',
-  Location: 'Lunch options in Katz’s Lower East Side neighborhood.',
-};
-
 function selectedFactors(params: URLSearchParams): readonly Factor[] {
-  const active = factors.filter((factor) => params.getAll('match').includes(factor));
-  return active.length ? active : ['Dishes'];
+  return readMatchFactors(params);
 }
 
-function TwinImage({ photo, lazy = false }: { photo: TwinPhoto; lazy?: boolean }) {
-  return <figure className="katz-twin-photo">
+// Pedestrian routes from NYC address points via FOSSGIS/OpenStreetMap, checked Dec. 3, 2026.
+const katzWalks: Record<string, number> = {
+  sarges: 2715.1, 'sp-lunch': 2028.2, rex: 281.1, 'pj-bernstein': 4884.1,
+  '2nd-ave-deli': 2515.2, 'russ-and-daughters': 310, kossars: 604,
+};
+const katzAtmosphere: Record<string, [number, string]> = {
+  sarges: [.9, 'A casual, classic deli and diner with sit-down service.'],
+  'sp-lunch': [.8, 'An informal historic lunch counter with a smaller dining setup.'],
+  rex: [.55, 'A neighborhood sandwich shop with a more casual counter-service setup.'],
+  'pj-bernstein': [.85, 'A traditional New York deli with a sit-down dining room.'],
+  '2nd-ave-deli': [.9, 'A traditional sit-down deli with a classic New York lunch menu.'],
+  'russ-and-daughters': [.75, 'A sit-down appetizing café with a different service and dining setup.'],
+  kossars: [.5, 'A bagel and bialy counter oriented toward quick orders.'],
+};
+
+function katzMatch(id: string, active: readonly Factor[]) {
+  const twin = twins[id];
+  const dishes = Object.values(twin.dishMatches);
+  const walk = katzWalks[id] ?? null;
+  const atmosphere = katzAtmosphere[id];
+  return { walk, atmosphere, ...compareTwin(active, {
+    dishes: dishes.length ? dishes.reduce((sum, dish) => sum + dish.score, 0) / (dishes.length * 100) : null,
+    dishEligible: Boolean(twin.reasons.Dishes),
+    price: twin.reasons.Price ? twin.price ?? null : null,
+    atmosphere: atmosphere?.[0] ?? null,
+    baseline: katzPrice, walkSeconds: walk,
+  }) };
+}
+
+function TwinImage({ photo, lazy = false, hero = false }: { photo: TwinPhoto; lazy?: boolean; hero?: boolean }) {
+  return <figure className={hero ? 'katz-twin-photo photo hero-photo' : 'katz-twin-photo'}>
     <img src={photo.url} alt={photo.alt} loading={lazy ? 'lazy' : 'eager'} />
     <figcaption>{photo.alt} · <a href={photo.source}>{photo.credit}</a>
       {photo.license && <> · <a href={'https://creativecommons.org/licenses/by-sa/' + photo.license + '/'}>CC BY-SA {photo.license}</a></>}
@@ -249,7 +268,9 @@ function TwinImage({ photo, lazy = false }: { photo: TwinPhoto; lazy?: boolean }
 export function KatzTwins() {
   const [params, setParams] = useSearchParams();
   const active = selectedFactors(params);
-  const matches = Object.entries(twins).filter(([, twin]) => active.every((factor) => twin.reasons[factor]));
+  const matches = Object.entries(twins).map(([id, twin]) => ({ id, twin, result: katzMatch(id, active) }))
+    .filter(({ result }) => result.eligible)
+    .sort((a, b) => (b.result.total ?? -1) - (a.result.total ?? -1)).slice(0, 3);
   return <KatzPage title="Katz’s Restaurant Twins" style="irion-guide" step="Compare" back="/katz" backLabel="Katz’s">
     <div className="intro"><span className="eyebrow">Alternatives to Katz’s</span><h1>Restaurant Twins</h1></div>
     <fieldset className="irion-filters"><legend>Match on</legend>
@@ -261,22 +282,23 @@ export function KatzTwins() {
         }}><Icon aria-hidden="true" />{factor}</button>;
       })}
     </fieldset>
-    <p className="katz-filter-note">Select one or more filters. {active.length === 1 && filterDescriptions[active[0]]}</p>
+    <p className="katz-filter-note">Select one or more filters. {active.includes('Location') && 'Location matches are within a 20-minute walk.'} {active.includes('Price') && 'Price matches are within $10 for an equivalent sample order.'}</p>
     <p role="status">{matches.length} {matches.length === 1 ? 'match' : 'matches'}</p>
     {!matches.length && <p>Try one filter at a time to see more options.</p>}
     <div className="cards">
-      {matches.map(([id, twin], index) => {
+      {matches.map(({ id, twin, result }, index) => {
         const target = { pathname: '/katz/twins/' + id, search: params.toString() };
         return <article className="card katz-twin" data-tone={['rose', 'sage', 'honey'][index]} key={id}>
-          <Link className="card-top" to={target}><div><span className="label">{twin.area}</span><h2>{twin.name}</h2></div></Link>
+          <Link className="card-top" to={target}><div><span className="label">{twin.area}</span><h2>{twin.name}</h2></div><WeightedMatchBadge total={result.total} /></Link>
           <TwinImage photo={katzTwinFood[id]?.[0] ?? twinPhotos[id]} lazy />
           <div className="katz-twin-body">
             <p>{twin.address}</p>
+            {result.walk !== null && <p>{walkingLabel(result.walk)} from Katz’s · estimated</p>}
             {twin.price !== undefined && <div className="stats twin-facts">
               <Stat label="Sample order" value={money(twin.price)} detail={twin.order} />
             </div>}
-            <details className="card-breakdown"><summary>Why it matches</summary>
-              {active.map((factor) => <p key={factor}><strong>{factor}</strong> · {twin.reasons[factor]}</p>)}
+            <details className="card-breakdown"><summary>Match breakdown</summary>
+              <WeightedMatchBreakdown result={result} />
             </details>
             <Link className="card-more" to={target}>View match details</Link>
           </div>
@@ -294,32 +316,50 @@ export function KatzTwinProfile() {
   const search = params.toString();
   const back = '/katz/twins' + (search ? '?' + search : '');
   if (!id || !twin) return <Navigate to={back} replace />;
-  const signaturePhotos: Record<string, Array<TwinPhoto | undefined>> = {
-    sarges: katzTwinFood.sarges ?? [],
-    'sp-lunch': katzTwinFood['sp-lunch'] ?? [],
-    rex: [twinPhotos.rex],
-  };
-  return <KatzPage title={twin.name} style="irion-detail" step="Restaurant Twin" back={back} backLabel="All twins"
+  const active = selectedFactors(params);
+  const result = katzMatch(id, active);
+  const signatureOnly = active.includes('Location') && !active.includes('Dishes');
+  const activeFactors = active.filter((factor) => twin.reasons[factor]);
+  const dishPhotos = katzTwinFood[id] ?? (id === 'rex' ? [twinPhotos.rex] : []);
+  const highlightedDishes = twin.highlights.flatMap((name, index) => {
+    const match = twin.dishMatches[name];
+    if (!match) return [];
+    const photo = id === 'kossars' ? (name === 'Eastern Nova sandwich' ? dishPhotos[0] : undefined) : dishPhotos[index];
+    return [{ name, ...match, photo: photo && { ...photo, caption: photo.alt } }];
+  });
+  return <KatzPage title={twin.name} style="irion-detail" step="Twin details" back={back} backLabel="All twins"
     footer={<a className="primary" href={directions(twin.address)}>Get directions</a>}>
     <section className="hero twin-hero" data-tone="sage">
       <div><span className="eyebrow">Alternative to Katz’s</span><h1>{twin.name}</h1><p>{twin.area} · {twin.address}</p></div>
+      <WeightedMatchBadge total={result.total} />
     </section>
-    {katzTwinFood[id] && <TwinImage photo={twinPhotos[id]} />}
-    <section className="katz-card twin-profile-card"><h2>Why it matches</h2>
-      {selectedFactors(params).filter((factor) => twin.reasons[factor]).map((factor) =>
+    {twinPhotos[id] && <TwinImage photo={twinPhotos[id]} hero />}
+    <div className="stats twin-facts">
+      <Stat label="Sample order estimate" value={twin.price === undefined ? 'Unavailable' : money(twin.price)} detail={twin.order} />
+      <Stat label="Reservations" value="Unconfirmed" />
+    </div>
+    <section className="katz-card twin-profile-card"><h2>How the match adds up</h2>
+      <WeightedMatchBreakdown result={result} />
+      {result.walk !== null && <p>{walkingLabel(result.walk)} from Katz’s · estimated. <a href={walkingDirections(address + ', New York', twin.address + ', New York')}>Walking directions</a></p>}
+      {result.atmosphere && <p><strong>Atmosphere.</strong> {result.atmosphere[1]}</p>}
+      {activeFactors.map((factor) =>
         <p key={factor}><strong>{factor}</strong> · {twin.reasons[factor]}</p>)}
+      <details className="score-guide"><summary>Scoring notes and sample orders</summary>
+        <p>The dish match is the average of the dish comparisons below. Price similarity is scored for equivalent sample orders.</p>
+        <p><strong>{twin.name}</strong> · {twin.order}{twin.price === undefined ? '.' : ' · ' + money(twin.price)}</p>
+        <p><strong>Katz’s</strong> · Pastrami sandwich and three potato latkes · {money(katzPrice)}</p>
+        <p className="footnote">Sample prices are before drinks, tax, and tip.</p>
+      </details>
     </section>
-    <section className="katz-card twin-profile-card"><h2>Sample order</h2><p>{twin.order}</p>
-      {twin.price !== undefined && <><strong className="katz-number">{money(twin.price)}</strong><p className="footnote">Before drinks, tax, and tip</p></>}
+    <section className="katz-card twin-profile-card"><h2>{signatureOnly ? 'Signature dishes' : 'How the dishes compare'}</h2>
+      {signatureOnly ? <TwinDishHighlights dishes={twin.highlights.map((name) => ({
+        name, photo: highlightedDishes.find((dish) => dish.name === name)?.photo,
+      }))} /> : <>
+        <TwinDishHighlights restaurant="Katz’s" dishes={highlightedDishes} />
+        <p className="footnote">Dish match percentages are Gather’s estimates based on the core dish.</p>
+      </>}
     </section>
-    <section className="katz-card twin-profile-card"><h2>How the dishes compare</h2>
-      <TwinDishHighlights restaurant="Katz’s" dishes={twin.highlights.flatMap((name, index) => {
-        const match = twin.dishMatches[name];
-        if (!match) return [];
-        const photo = signaturePhotos[id]?.[index];
-        return [{ name, ...match, photo: photo && { ...photo, caption: photo.alt } }];
-      })} />
-      <p className="footnote">Dish match percentages are Gather’s estimates based on the core dish.</p>
+    <section className="katz-card twin-profile-card"><h2>Menu and sources</h2>
       <a className="primary twin-menu-action" href={twin.menu}>Restaurant menu</a>
       <p className="footnote twin-inspection-credit">NYC inspection database · CAMIS {twin.camis}</p>
     </section>

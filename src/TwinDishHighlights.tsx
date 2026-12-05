@@ -17,6 +17,9 @@ export function TwinDishHighlights({ dishes, restaurant }: { dishes: Highlight[]
   return <>
     <div className="katz-bubbles twin-dish-bubbles" role="group" aria-label="Dish highlights">
       {dishes.filter((dish) => dish.score !== 0).map((dish) => {
+        if (!dish.photo && !dish.reference && !dish.reason) return <span className="katz-bubble" key={dish.name}>
+          <span className="dish-bubble-label"><strong>{dish.name}</strong></span>
+        </span>;
         const preview = dish.photo?.url;
         return <button type="button" key={dish.name + '|' + (dish.reference ?? '')}
           className="katz-bubble" aria-haspopup="dialog" onClick={() => setSelected(dish)}>

@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { Masthead } from './components';
 import { restaurant } from './restaurants';
 import { katzName, katzStorefront } from './katz-data';
+import { loadVenueSearch, venueProfilePath, type VenueSearchEntry } from './venue-data';
 import './home.css';
 
 const featured = {
@@ -28,12 +29,31 @@ function normalizeSearch(text: string) {
 export function Home() {
   const [query, setQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
+  const [catalog, setCatalog] = useState<readonly VenueSearchEntry[] | null>(null);
+  const [catalogError, setCatalogError] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const results = useRef<HTMLUListElement>(null);
   const searchTerm = normalizeSearch(query);
-  const matches = searchHistory.filter(({ name }) => normalizeSearch(name).includes(searchTerm));
+  const matches = searchTerm && catalog ? catalog
+    .filter(({ name, aliases }) => [name, ...aliases].some((label) => normalizeSearch(label).includes(searchTerm)))
+    .map((venue) => ({
+      name: venue.name, area: venue.neighborhood, path: venueProfilePath(venue),
+    })) : searchHistory.filter(({ name }) => normalizeSearch(name).includes(searchTerm));
 
   useEffect(() => { document.title = 'Gather'; }, []);
+  useEffect(() => {
+    if (!searchOpen || catalog) return;
+    let active = true;
+    loadVenueSearch().then((entries) => {
+      if (active) {
+        setCatalog(entries);
+        setCatalogError(false);
+      }
+    }, () => {
+      if (active) setCatalogError(true);
+    });
+    return () => { active = false; };
+  }, [searchOpen, catalog]);
 
   return (
     <div className="frame irion-cover gather-home">
@@ -77,13 +97,15 @@ export function Home() {
             />
           </label>
           <div className="home-search-results" id="home-search-results" hidden={!searchOpen}>
-            <p role="status">{!searchTerm ? 'Search history' : matches.length ? 'Matching profiles' : 'No matching restaurants'}</p>
+            <p role="status">{!searchTerm ? 'Search history' : matches.length ? 'Matching profiles' :
+              catalogError ? 'Restaurant catalog unavailable' : !catalog ? 'Searching restaurants…' : 'No matching restaurants'}</p>
             <ul ref={results}>
               {matches.map((profile) => (
                 <li key={profile.path}>
                   <Link to={profile.path} className="home-result">
                     {searchTerm ? <Search aria-hidden="true" /> : <History aria-hidden="true" />}
                     {profile.name}
+                    {searchTerm && <small className="home-result-area">{profile.area}</small>}
                   </Link>
                 </li>
               ))}

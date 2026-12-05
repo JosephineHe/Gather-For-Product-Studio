@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "id": "chao-thai",
+  "camis": "50145146",
+  "name": "Chao Thai",
+  "aliases": [],
+  "neighborhood": "Elmhurst",
+  "address": "85-03 Whitney Avenue, Elmhurst, NY 11373",
+  "cuisine": "Thai",
+  "coordinates": null,
+  "website": null,
+  "photo": {
+    "url": "/images/sripraphai/chao-pad-thai.jpeg",
+    "alt": "Chao Thai Pad Thai",
+    "credit": "Chao Thai ordering-menu photo via Uber Eats",
+    "source": {
+      "label": "Chao Thai ordering-menu photo via Uber Eats",
+      "url": "https://www.ubereats.com/store/chao-thai/yG2CJNglUMycQPRUztZsQQ",
+      "checkedOn": "2026-12-03"
+    }
+  },
+  "hours": null,
+  "reservation": null,
+  "meals": [
+    {
+      "id": "dinner",
+      "label": "Dinner",
+      "format": "a_la_carte",
+      "hours": null,
+      "menu": {
+        "label": "Chao Thai ordering menu",
+        "url": "https://www.ubereats.com/store/chao-thai/yG2CJNglUMycQPRUztZsQQ",
+        "checkedOn": "2026-12-03"
+      },
+      "priceChannel": "online_ordering",
+      "highlights": [
+        {
+          "name": "Pad Thai",
+          "price": {
+            "amount": 15.95
+          },
+          "tags": [
+            "pad thai",
+            "rice noodles",
+            "stir fried",
+            "tamarind"
+          ],
+          "photo": {
+            "url": "/images/sripraphai/chao-pad-thai.jpeg",
+            "alt": "Chao Thai Pad Thai",
+            "credit": "Chao Thai ordering-menu photo via Uber Eats",
+            "source": {
+              "label": "Chao Thai ordering-menu photo via Uber Eats",
+              "url": "https://www.ubereats.com/store/chao-thai/yG2CJNglUMycQPRUztZsQQ",
+              "checkedOn": "2026-12-03"
+            }
+          }
+        },
+        {
+          "name": "Pad See Ew",
+          "price": {
+            "amount": 15.95
+          },
+          "tags": [
+            "pad see ew",
+            "wide rice noodles",
+            "stir fried",
+            "soy sauce"
+          ],
+          "photo": {
+            "url": "/images/sripraphai/chao-pad-see-ew.jpeg",
+            "alt": "Pad See Ew at Chao Thai",
+            "credit": "Chao Thai on Uber Eats",
+            "source": {
+              "label": "Chao Thai on Uber Eats",
+              "url": "https://www.ubereats.com/store/chao-thai/yG2CJNglUMycQPRUztZsQQ",
+              "checkedOn": "2026-12-03"
+            }
+          }
+        },
+        {
+          "name": "Pad Kee Mao",
+          "price": {
+            "amount": 15.95
+          },
+          "tags": [
+            "pad kee mao",
+            "wide rice noodles",
+            "stir fried",
+            "thai basil"
+          ]
+        },
+        {
+          "name": "Pad Kra Prao Over Rice",
+          "price": {
+            "amount": 15.95
+          },
+          "tags": [
+            "pad kra pao",
+            "thai basil",
+            "stir fried",
+            "rice"
+          ]
+        },
+        {
+          "name": "Green Curry",
+          "price": {
+            "amount": 16.95
+          },
+          "tags": [
+            "green curry",
+            "coconut curry",
+            "thai eggplant"
+          ],
+          "photo": {
+            "url": "/images/sripraphai/chao-green-curry.jpg",
+            "alt": "Green Curry at Chao Thai",
+            "credit": "Bridge and Tunnel Club",
+            "source": {
+              "label": "Bridge and Tunnel Club",
+              "url": "https://www.bridgeandtunnelclub.com/bigmap/queens/menus/chaothai.htm",
+              "checkedOn": "2026-12-03"
+            }
+          }
+        }
+      ],
+      "sampleOrder": {
+        "items": [
+          {
+            "name": "Pad Thai",
+            "quantity": 1,
+            "unitPrice": 15.95
+          },
+          {
+            "name": "Pad See Ew",
+            "quantity": 1,
+            "unitPrice": 15.95
+          }
+        ],
+        "partySize": 2,
+        "total": 31.9,
+        "perPerson": 15.95,
+        "includes": "Listed base prices before add-ons, fees, drinks, tax, and tip.",
+        "source": {
+          "label": "Chao Thai location-specific menu",
+          "url": "https://www.doordash.com/store/27486494?pickup=true",
+          "checkedOn": "2026-12-03"
+        },
+        "comparisonKey": "thai-two-noodle-mains"
+      },
+      "tastingMenuPrice": null
+    }
+  ],
+  "ratings": [],
+  "hype": null,
+  "socialPosts": [],
+  "socialMetrics": [],
+  "realityFindings": [],
+  "atmosphere": {
+    "summary": "The Infatuation describes a tiny, casual dining room with seashell-decorated tables.",
+    "source": {
+      "label": "The Infatuation",
+      "url": "https://www.theinfatuation.com/new-york/reviews/chao-thai",
+      "checkedOn": "2026-12-03"
+    }
+  }
+}

@@ -938,6 +938,9 @@ body:has(.irion-cover, .irion-guide, .irion-detail) { background: #eeeae4; }
 
 .score-panel { margin:12px 0; padding:15px; background:#2e1928; color:#fff1dd; border-radius:3px 22px 3px 3px; }
 .score-panel figcaption { font:600 17px/1.2 Georgia,serif; }
+.irion-score-panel .score-column[data-factor="Atmosphere"] { --fill: #a697ff; }
+.irion-score-panel .score-caption { font-size: clamp(.65rem, 2.7vw, .875rem); }
+.twin-profile-card .irion-score-panel .score-method summary { color: inherit; }
 .score-columns { display:flex; align-items:stretch; margin-top:8px; }
 .score-column { --fill:#ffa632; display:flex; flex-direction:column; align-items:stretch; flex:1 1 0; max-width:100px; min-width:0; text-align:center; padding:0; border:0; background:transparent; color:inherit; font:inherit; }
 .score-column[data-factor=Price],.dish-scores .score-column:nth-child(2) { --fill:#ed9ade; }

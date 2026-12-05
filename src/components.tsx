@@ -1,4 +1,4 @@
-import { ArrowLeft, Asterisk, CalendarDays, Check } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Asterisk, CalendarDays, Check } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { availabilityDate, restaurant, twins, type Booking, type MealId, type Photo, type TwinId } from './restaurants';
@@ -47,6 +47,12 @@ export function Stat({ label, value, detail }: { label: string; value: ReactNode
       {detail && <small>{detail}</small>}
     </div>
   );
+}
+
+export function RestaurantWebsite({ url }: { url: string }) {
+  return <a className="primary cover-website" href={url} target="_blank" rel="noopener noreferrer">
+    Visit restaurant website <ArrowUpRight aria-hidden="true" />
+  </a>;
 }
 
 export function BookingAction({ booking }: { booking: Booking }) {
@@ -130,9 +136,9 @@ export function SelectButton({ id }: { id: TwinId }) {
   );
 }
 
-export function MatchRing({ score }: { score: number }) {
+export function MatchRing({ score, label = 'match' }: { score: number; label?: string }) {
   return <span className="match-ring" style={{ backgroundImage: `conic-gradient(#771646 ${score}%, #dfcbbd 0)` }}>
-    <span><strong>{score}%</strong><small>match</small></span>
+    <span><strong>{score}%</strong><small>{label}</small></span>
   </span>;
 }
 

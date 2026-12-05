@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "haejang",
+  "camis": "50163543",
+  "name": "Haejang",
+  "aliases": [
+    "Haejang NY"
+  ],
+  "neighborhood": "Murray Hill, Queens",
+  "address": "162-10 Crocheron Avenue, Flushing, NY 11358",
+  "cuisine": "Korean",
+  "coordinates": null,
+  "website": "https://www.haejang.com/",
+  "photo": null,
+  "hours": null,
+  "reservation": null,
+  "meals": [
+    {
+      "id": "dinner",
+      "label": "Dinner",
+      "format": "a_la_carte",
+      "hours": null,
+      "menu": {
+        "label": "Haejang location-specific menu",
+        "url": "https://www.haejang.com/menu?menu=korean-delights",
+        "checkedOn": "2026-12-03"
+      },
+      "priceChannel": "unknown",
+      "highlights": [
+        {
+          "name": "Soy Marinated Raw Crab (3 pieces)",
+          "price": {
+            "amount": 19.95
+          },
+          "tags": [
+            "ganjang gejang",
+            "raw crab",
+            "soy marinade"
+          ]
+        },
+        {
+          "name": "Pork Bone Stew (Gamjatang)",
+          "price": {
+            "amount": 17.95
+          },
+          "tags": [
+            "gamjatang",
+            "pork bone",
+            "stew",
+            "potato"
+          ]
+        },
+        {
+          "name": "Beef Bone Hangover Soup",
+          "price": {
+            "amount": 18.95
+          },
+          "tags": [
+            "beef bone",
+            "broth"
+          ]
+        }
+      ],
+      "sampleOrder": {
+        "items": [
+          {
+            "name": "Soy Marinated Raw Crab (3 pieces)",
+            "quantity": 1,
+            "unitPrice": 19.95
+          },
+          {
+            "name": "Pork Bone Stew (Gamjatang)",
+            "quantity": 1,
+            "unitPrice": 17.95
+          }
+        ],
+        "partySize": 2,
+        "total": 37.9,
+        "perPerson": 18.95,
+        "includes": "Listed base prices before add-ons, fees, drinks, tax, and tip.",
+        "source": {
+          "label": "Haejang location-specific menu",
+          "url": "https://www.haejang.com/menu?menu=korean-delights",
+          "checkedOn": "2026-12-03"
+        }
+      },
+      "tastingMenuPrice": null
+    }
+  ],
+  "ratings": [],
+  "hype": null,
+  "socialPosts": [],
+  "socialMetrics": [],
+  "realityFindings": []
+}

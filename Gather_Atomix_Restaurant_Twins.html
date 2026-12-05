@@ -43,6 +43,17 @@ body{background:#eeeae4}.hero{background:#ffedcd;border-radius:4px 34px 4px 4px}
 .hero .ring{width:clamp(114px,28vw,144px);height:clamp(114px,28vw,144px)}.hero .ring strong{font-size:clamp(44px,10vw,60px);letter-spacing:-.04em}
 .hero .ring small{font-size:13px}.hero>div,.card-top>div{min-width:0;overflow-wrap:anywhere}
 .card-food{display:block;margin:12px 0}.card-food span{display:block;margin-top:5px;font-size:.75rem;line-height:1.4}
+.atomix-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:8px 0;border:0}
+.atomix-filters legend{font-weight:800}
+.atomix-filters button{min-height:44px;border:1px solid #6e4f62;border-radius:99px;padding:6px 14px;background:#fff2d7}
+.atomix-filters [aria-pressed=true]{background:#462138;color:#fff}
+.atomix-match-panel{margin:12px 0;padding:12px;background:#2e1928;color:#fff1dd;border-radius:3px 20px 3px 3px}
+.atomix-match-panel .dish-chart{margin:0;padding:0;gap:4px;color:inherit}
+.atomix-match-column{display:flex;flex:1;min-width:0;flex-direction:column;text-align:center;font-size:12px}
+.atomix-match-column .track{margin-inline:2px}
+.atomix-match-column small{font-size:10px}
+.atomix-card-open{display:block;width:100%;padding:0;border:0;background:transparent;text-align:left}
+.card-walk{display:block;padding:0 12px;font-size:12px}
 </style>
 <link rel="stylesheet" href="./src/restaurant-cover.css">
 <link rel="stylesheet" href="./src/katz.css">
@@ -51,21 +62,38 @@ body{background:#eeeae4}.hero{background:#ffedcd;border-radius:4px 34px 4px 4px}
 <div class="frame" id="app"></div>
 <script>
 'use strict';
+/* ATOMIX_SHARED_SCORING */
 const twins = {
-  jungsik: {name:'Jungsik',area:'Tribeca',tone:'rose',price:335,match:68,opening:'Nov. 13 · 9:30 p.m.',format:'Signature tasting menu',note:'The earliest opening shown was for the main dining room.',dishes:[
+  jungsik: {name:'Jungsik',area:'Tribeca',tone:'rose',price:335,walkSeconds:3149.9,atmosphere:.85,dishEligible:true,cuisine:'Korean',opening:'Nov. 13 · 9:30 p.m.',format:'Signature tasting menu',note:'The earliest opening shown was for the main dining room.',dishes:[
     ['Galbi','Lamb saddle with neungi mushrooms',75,'Both are centerpiece meat courses with Korean accompaniments. Jungsik serves beef with white kimchi.'],
     ['Yellowtail kimbap','Gosari rice',75,'Both highlight seasoned rice. Jungsik uses truffle rice and crispy seaweed in a roll.'],
     ['Yun-dubu','Dubu mu',70,'Both feature tofu as a Korean side dish. Jungsik lists its version in the bar menu’s banchan selection.']
   ]},
-  naro: {name:'NARO',area:'Rockefeller Center',tone:'sage',price:125,match:48,opening:'Nov. 10 · 5:00 p.m.',format:'Five-course dinner tasting',note:'The matched dishes are à la carte. The five-course tasting menu rotates.',dishes:[
+  naro: {name:'NARO',area:'Rockefeller Center',tone:'sage',price:125,walkSeconds:1662.2,atmosphere:.65,dishEligible:true,cuisine:'Korean',opening:'Nov. 10 · 5:00 p.m.',format:'Five-course dinner tasting',note:'The matched dishes are à la carte. The five-course tasting menu rotates.',dishes:[
     ['Oyster mushroom bowl','Gosari rice',80,'Both offer earthy flavors over rice. NARO uses oyster mushrooms and black truffle, while Atomix uses bracken fern.'],
     ['Galbi beef patty bowl','Lamb saddle with neungi mushrooms',65,'Both pair a savory meat preparation with rice. NARO uses a sweet-soy beef patty.'],
     ['Fried eggplant with smoked tofu','Dubu mu',60,'Both pair tofu with vegetables. NARO uses smoked tofu and eggplant for a different flavor and texture.']
   ]},
-  jua: {name:'Jua',area:'Flatiron',tone:'honey',price:150,match:41,opening:'Nov. 17 · 8:30 p.m.',format:'Seven-course tasting menu',note:'Jua releases tables three weeks ahead. Some later dates in the research window were still unreleased.',dishes:[
+  jua: {name:'Jua',area:'Flatiron',tone:'honey',price:150,walkSeconds:608.7,atmosphere:.75,dishEligible:true,cuisine:'Korean',opening:'Nov. 17 · 8:30 p.m.',format:'Seven-course tasting menu',note:'Jua releases tables three weeks ahead. Some later dates in the research window were still unreleased.',dishes:[
     ['Duck & Chan','Lamb saddle with neungi mushrooms',65,'Both center a protein course around Korean accompaniments. Jua serves duck.'],
     ['Jook','Gosari rice',60,'Both feature rice in a Korean tasting menu. Jua serves it as porridge.']
-  ]}
+  ]},
+  'sushi-sho': {name:'Sushi Sho',area:'Midtown',tone:'sage',price:495,walkSeconds:987.6,atmosphere:.9,dishEligible:false,
+    cuisine:'Japanese',format:'Shorter dinner omakase · includes 10% admin fee',source:'https://www.thetravault.com/new-york/eat/sushi-sho',
+    booking:'https://www.exploretock.com/sushisho-nyc/',note:'A formal sushi counter with a multi-course omakase and optional à la carte additions.',
+    signature:['Seasonal Edomae nigiri', 'Otsumami small plates'],dishes:[]},
+  noksu: {name:'Nōksu',area:'Herald Square',tone:'rose',price:255,walkSeconds:595,atmosphere:.95,dishEligible:false,
+    cuisine:'Contemporary Korean',format:'Ten-course seafood tasting',source:'https://noksunyc.com/',
+    booking:'https://noksunyc.com/',note:'A small chef’s counter with a seafood-led tasting menu.',
+    signature:['Anchovy crispy rice bon bon', 'Coconut yuja dongchimi', 'Seasonal seafood courses'],
+    dishes:[['Anchovy crispy rice bon bon','Gosari rice',50,'Both feature rice, but the anchovy bite differs from the bracken-fern course.']]},
+  oiji: {name:'Oiji Mi',area:'Flatiron',tone:'honey',price:155,walkSeconds:963,atmosphere:.75,dishEligible:false,
+    cuisine:'Contemporary Korean',format:'Five-course dining-room prix fixe',source:'https://www.oijimi.com/menu',
+    booking:'https://www.oijimi.com/reservations-1',note:'A formal Korean dining room with a multi-course menu and table service.',
+    signature:['Gyeran-jjim', 'Lobster ramyun', 'Lamb with jjajang'],
+    dishes:[['Lamb','Lamb saddle with neungi mushrooms',75,'Both offer a Korean lamb course with different accompaniments.'],
+      ['Oiji bowl','Gosari rice',50,'Both feature seasoned rice, paired here with seafood.'],
+      ['Sesame dubu with squid','Dubu mu',50,'Both feature tofu, but Oiji Mi pairs it with spicy squid.']]}
 };
 const app = document.getElementById('app');
 const storageKey = 'gather-atomix-study-choice-v1';
@@ -99,8 +127,38 @@ function setChoice(entry) {
   } catch { /* Choice is still available in memory. */ }
 }
 function currentPage() {
-  const page = location.hash.slice(1);
+  const [page] = location.hash.slice(1).split('?');
   return page === 'twins' || Object.hasOwn(twins,page) ? page : 'atomix';
+}
+function selectedFactors() {
+  return twinScoring.readMatchFactors(new URLSearchParams(location.hash.split('?')[1]));
+}
+function pageHash(page, selected = selectedFactors()) {
+  const params = new URLSearchParams();
+  if (selected.length !== 1 || selected[0] !== 'Dishes') {
+    selected.forEach(factor => params.append('match',factor));
+  }
+  return page === 'atomix' ? '' : page + (params.size ? '?' + params : '');
+}
+function scoreTwin(twin, selected = selectedFactors()) {
+  return twinScoring.compareTwin(selected,{
+    dishes:twin.dishes.reduce((sum,dish) => sum + dish[2],0)/400,
+    dishEligible:twin.dishEligible, atmosphere:twin.atmosphere, price:twin.price,
+    baseline:495, walkSeconds:twin.walkSeconds
+  });
+}
+function matchPanel(result) {
+  const colors = {Dishes:'#ffa632',Price:'#ed9ade',Location:'#71d4bd',Atmosphere:'#a697ff'};
+  const format = new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
+  return '<figure class="atomix-match-panel"><figcaption>Match breakdown</figcaption><div class="dish-chart">'+
+    result.dimensions.map(({factor,points,maximum}) => {
+      const share = Math.round(points/maximum*100);
+      return '<div class="atomix-match-column" data-factor="'+factor+'"><span class="track"><span class="bar" style="height:'+share+'%;--fill:'+colors[factor]+'"><strong>'+share+'%</strong></span></span><span class="caption">'+factor+'</span><small>'+format.format(points)+'/'+format.format(maximum)+' pts</small></div>';
+    }).join('')+'</div></figure>';
+}
+function bookingStat(twin) {
+  return twin.opening ? stat('Earliest opening observed',twin.opening,'Nov. 2026 snapshot · Dinner for two')
+    : stat('Reservations','<a href="'+twin.booking+'">Check availability</a>','Dinner tasting menu');
 }
 function header(page) {
   const isHome = page === 'atomix';
@@ -124,6 +182,9 @@ function choiceSummary(allowReset) {
   return '<div class="result" role="status" '+(choice?'':'hidden')+'><span><strong>'+(choice?'Selected '+twins[choice.id].name:'')+'</strong><span>Study choice recorded.</span></span>'+(allowReset?'<button type="button" data-reset>Clear choice</button>':'')+'</div>';
 }
 const photos = {
+  'sushi-sho': { room: ['./images/atomix/sushi-sho-room.jpg','Sushi Sho dining counter','Sushi Sho via Secret NYC','https://secretnyc.co/6-nyc-restaurants-earned-michelin-stars-november-2025/'] },
+  noksu: { room: ['./images/atomix/noksu-room.jpg','Nōksu dining counter','Hilton','https://www.hilton.com/en/hotels/nyccuqq-martinique-new-york-on-broadway/dining/noksu/'] },
+  oiji: { room: ['./images/atomix/oiji-mi-room.jpg','Oiji Mi dining room','Oiji Mi','https://www.oijimi.com/about'] },
   "atomix": {
     "room": [
       "https://images.squarespace-cdn.com/content/v1/5ac3bec4aa49a18caab02bf4/1568266097028-NYA636EEL33OHVSW85N8/Atomix_Lounge-Downstairs_Photo%2BCredit%2BEvan%2BSung.jpg?format=1000w",
@@ -147,19 +208,19 @@ const photos = {
     ],
     "dishes": {
       "Yellowtail kimbap": [
-        "/images/jungsik/yellowtail-kimbap.jpg",
+        "./images/jungsik/yellowtail-kimbap.jpg",
         "Jungsik signature kimbap",
         "The 50 Best",
         "https://www.theworlds50best.com/northamerica/en/the-list/jungsik.html"
       ],
       "Galbi": [
-        "/images/jungsik/galbi.webp",
+        "./images/jungsik/galbi.webp",
         "Galbi at Jungsik, shown with its earlier barley rice presentation",
         "Gourmand Syndrome",
         "https://www.gourmandsyndrome.com/nyc/korean/jungsik/"
       ],
       "Yun-dubu": [
-        "/images/jungsik/yun-dubu.webp",
+        "./images/jungsik/yun-dubu.webp",
         "Jungsik’s banchan platter, which includes yun-dubu",
         "Gourmand Syndrome",
         "https://www.gourmandsyndrome.com/nyc/korean/jungsik/"
@@ -175,13 +236,13 @@ const photos = {
     ],
     "dishes": {
       "Galbi beef patty bowl": [
-        "/images/naro/galbi-beef-patty-bowl.jpg",
+        "./images/naro/galbi-beef-patty-bowl.jpg",
         "Galbi beef patty bowl from NARO’s 2025 lunch menu",
         "NYCultureBeat",
         "https://www.nyculturebeat.com/index.php?document_srl=4159876&mid=FoodDrink2"
       ],
       "Oyster mushroom bowl": [
-        "/images/naro/oyster-mushroom-bowl.jpg",
+        "./images/naro/oyster-mushroom-bowl.jpg",
         "NARO’s oyster mushroom bowl with black truffle and sunchoke chips",
         "NARO’s ordering menu",
         "https://order.toasttab.com/online/naro-nyc/item-oyster-mushroom-bowl_aed83a33-48e8-4372-819b-d4a72b4f92f9"
@@ -197,13 +258,13 @@ const photos = {
     ],
     "dishes": {
       "Jook": [
-        "/images/jua/jook.webp",
+        "./images/jua/jook.webp",
         "Jook from a 2023 visit to Jua",
         "Jenn Pan",
         "https://www.jenn.la/posts/2023/8/4/jua-new-york-city"
       ],
       "Duck & Chan": [
-        "/images/jua/duck-chan.webp",
+        "./images/jua/duck-chan.webp",
         "Duck & Chan from a 2023 visit to Jua",
         "Jenn Pan",
         "https://www.jenn.la/posts/2023/8/4/jua-new-york-city"
@@ -225,7 +286,7 @@ function atomixView() {
     <section class="cover-story">
       <div class="cover-heading"><h1>Atomix</h1><span class="cuisine">Modern<br />Korean</span></div>
       <figure class="cover-photo">
-        <div class="cover-image"><img src="/images/atomix/lounge.webp" alt="Atomix downstairs dining space">
+        <div class="cover-image"><img src="./images/atomix/lounge.webp" alt="Atomix downstairs dining space">
           <span class="area-sticker">${icon('pin')}NoMad</span>
           <span class="seafood-seal" aria-hidden="true">${icon('plate')}</span></div>
         <figcaption class="cover-credit"><a href="${photos.atomix.room[3]}">${photos.atomix.room[2]}</a></figcaption>
@@ -244,31 +305,64 @@ function ring(score) {
   return '<span class="ring" style="--score:'+score+'%"><span><strong>'+score+'%</strong><small>match</small></span></span>';
 }
 function cardFood(id) {
-  const [url, caption] = Object.values(photos[id].dishes)[0];
+  const entry = Object.values(photos[id]?.dishes ?? {})[0] ?? photos[id]?.room;
+  if (!entry) return '';
+  const [url, caption] = entry;
   return '<span class="photo card-food"><img src="'+url.replaceAll('&','&amp;')+'" alt="'+caption+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>'+caption+'</span></span>';
 }
 function overview() {
-  const cards = Object.entries(twins).map(([id,twin],index) =>
-    '<button type="button" class="card" data-tone="'+twin.tone+'" data-go="'+id+'"><div class="card-top"><span class="card-icon">'+icon('plate')+'</span><div><span class="label">Twin '+(index+1)+'</span><h2>'+twin.name+'</h2></div>'+ring(twin.match)+'</div>'+cardFood(id)+'<div class="stats twin-facts">'+tastingMenuStat(twin)+stat('Earliest opening observed',twin.opening,'Dinner for two · ET')+'</div><span class="card-more">View match details '+icon('arrow')+'</span></button>'
+  const selected = selectedFactors();
+  const ranked = Object.entries(twins).map(([id,twin]) => ({id,twin,result:scoreTwin(twin,selected)}))
+    .filter(({result}) => result.eligible).sort((a,b) => b.result.total-a.result.total).slice(0,3);
+  const filters = '<fieldset class="atomix-filters"><legend>Match on</legend>'+
+    twinScoring.selectableMatchFactors.map(factor => '<button type="button" data-factor-toggle="'+factor+
+      '" aria-pressed="'+selected.includes(factor)+'">'+factor+'</button>').join('')+'</fieldset>';
+  const cards = ranked.map(({id,twin,result},index) =>
+    '<article class="card" data-tone="'+twin.tone+'"><button type="button" class="atomix-card-open" data-go="'+id+'"><span class="card-top"><span class="card-icon">'+icon('plate')+'</span><span><span class="label">Twin '+(index+1)+'</span><h2>'+twin.name+'</h2></span>'+ring(Math.round(result.total))+'</span>'+cardFood(id)+'<span class="card-more">View match details '+icon('arrow')+'</span></button><div class="stats twin-facts">'+tastingMenuStat(twin)+bookingStat(twin)+'</div><span class="card-walk">'+twinScoring.walkingLabel(twin.walkSeconds)+' from Atomix · estimated</span><details class="twin-profile-card"><summary>Match breakdown</summary>'+matchPanel(result)+'</details></article>'
   ).join('');
-  return '<main id="content" tabindex="-1"><div class="intro"><span class="eyebrow">Alternatives to Atomix</span><h1>Restaurant Twins</h1><p>Compare the dinner menus, match estimates, and openings for two.</p></div><div class="cards">'+cards+'</div>'+choiceSummary(true)+'<p class="footnote">Availability checked Nov. 10, 2026 · Party of two · ET.</p></main>';
+  return '<main id="content" tabindex="-1"><div class="intro"><span class="eyebrow">Alternatives to Atomix</span><h1>Restaurant Twins</h1><p>Compare dinner tasting menus and estimated walking times.</p></div>'+filters+
+    (selected.includes('Price')?'<p>Within $10 of Atomix’s $495 per-person tasting price, including the administrative fee where applicable.</p>':'')+
+    (selected.includes('Location')?'<p>Within a 20-minute estimated walk.</p>':'')+
+    '<p role="status">'+ranked.length+(ranked.length===1?' match':' matches')+'</p>'+
+    (ranked.length<3?'<p class="footnote">Fewer than three reviewed restaurants meet every selected factor.</p>':'')+
+    '<div class="cards">'+cards+'</div>'+choiceSummary(true)+'</main>';
 }
 function twinView(page) {
   const twin = twins[page];
+  const selected = selectedFactors();
+  const result = scoreTwin(twin,selected);
+  const signatureOnly = selected.includes('Location') && !selected.includes('Dishes');
   const matches = twin.dishes.filter(([, , score]) => score !== 0);
+  const signatureCards = (twin.signature ?? matches.map(([name]) => name)).map(name => {
+    const entry = photos[page]?.dishes?.[name];
+    return '<span class="katz-bubble">'+(entry ? '<span class="dish-bubble-preview"><img src="'+entry[0]+'" alt="" loading="lazy"></span>' : '')+
+      '<span class="dish-bubble-label"><strong>'+name+'</strong></span></span>';
+  }).join('');
   const dishes = matches.map(([name,reference,score,reason], i) => {
-    const entry = photos[page].dishes[name];
+    const entry = photos[page]?.dishes?.[name];
     const preview = entry ? '<span class="dish-bubble-preview"><img src="'+entry[0]+'" alt="" loading="lazy"></span>' : '';
     return '<button class="katz-bubble" type="button" data-dish="'+i+'" aria-haspopup="dialog">'+preview+'<span class="dish-bubble-label"><strong>'+name+'</strong><span>'+score+'% match</span></span></button>';
   }).join('');
   const dialogs = matches.map(([name,reference,score,reason], i) =>
-    '<dialog class="dish-dialog" id="dish-'+i+'" aria-labelledby="dish-title-'+i+'"><header class="dish-dialog-heading"><h3 id="dish-title-'+i+'">'+name+'</h3><form method="dialog"><button class="dish-dialog-close" aria-label="Close dish details">×</button></form></header><p>Atomix · '+reference+' · <strong>'+score+'% match</strong></p>'+photo(photos[page].dishes[name],'dish-photo')+'<p>'+reason+'</p></dialog>'
+    '<dialog class="dish-dialog" id="dish-'+i+'" aria-labelledby="dish-title-'+i+'"><header class="dish-dialog-heading"><h3 id="dish-title-'+i+'">'+name+'</h3><form method="dialog"><button class="dish-dialog-close" aria-label="Close dish details">×</button></form></header><p>Atomix · '+reference+' · <strong>'+score+'% match</strong></p>'+photo(photos[page]?.dishes?.[name],'dish-photo')+'<p>'+reason+'</p></dialog>'
   ).join('');
-  return '<main id="content" tabindex="-1"><section class="hero" data-tone="'+twin.tone+'"><div><span class="eyebrow">Restaurant Twin</span><h1>'+twin.name+'</h1><p>'+twin.area+' · Korean</p></div>'+ring(twin.match)+'</section><div class="twin-profile-photo">'+photo(photos[page].room,'hero-photo')+'</div><div class="stats twin-facts">'+
+  return '<main id="content" tabindex="-1"><section class="hero" data-tone="'+twin.tone+'"><div><span class="eyebrow">Restaurant Twin</span><h1>'+twin.name+'</h1><p>'+twin.area+' · '+twin.cuisine+'</p></div>'+ring(Math.round(result.total))+'</section><div class="twin-profile-photo">'+photo(photos[page]?.room,'hero-photo')+'</div><div class="stats twin-facts">'+
     tastingMenuStat(twin)+
-    stat('Earliest opening',twin.opening,'Dinner for two · ET')+
-    '</div><section class="twin-profile-card"><h2>How the dishes compare</h2><p class="lead">'+twin.note+'</p><div class="katz-bubbles twin-dish-bubbles" role="group" aria-label="Dish highlights">'+dishes+'</div>'+dialogs+'<p class="footnote">Match percentages are Gather’s estimates. Availability checked Nov. 10, 2026.</p></section>'+choiceSummary(false)+'</main>'+footer('select',choice?.id===page?'Selected '+twin.name:'Select '+twin.name,'Records your study choice only.');
+    bookingStat(twin)+
+    '</div><section class="twin-profile-card"><h2>How the match adds up</h2>'+matchPanel(result)+
+    '<p>About a '+twinScoring.walkingLabel(twin.walkSeconds)+' from Atomix. <a href="'+twinScoring.walkingDirections('104 East 30th Street, New York',twin.name+', New York')+'">Walking directions</a></p>'+
+    '<p><strong>Atmosphere.</strong> '+(atmosphereNotes[page] ?? twin.note)+'</p></section>'+
+    '<section class="twin-profile-card"><h2>'+(signatureOnly || !matches.length?'Signature dishes':'How the dishes compare')+'</h2><p class="lead">'+twin.note+'</p>'+
+    (signatureOnly || !matches.length ? '<div class="katz-bubbles twin-dish-bubbles" role="group" aria-label="Signature dishes">'+signatureCards+'</div>'
+      : '<div class="katz-bubbles twin-dish-bubbles" role="group" aria-label="Dish highlights">'+dishes+'</div>'+dialogs)+
+    (twin.source ? '<p><a href="'+twin.source+'">Restaurant menu and details</a></p>' : '')+
+    '</section>'+choiceSummary(false)+'</main>'+footer('select',choice?.id===page?'Selected '+twin.name:'Select '+twin.name,'Records your study choice only.');
 }
+const atmosphereNotes = {
+  jungsik:'Both offer formal multi-course Korean dining. Jungsik uses a dining room with table service.',
+  naro:'A polished Korean dining room with table service and a shorter tasting format.',
+  jua:'An intimate Korean tasting restaurant with a different room and service setup.',
+};
 function render(moveFocus = false) {
   const page = currentPage();
   app.innerHTML = header(page) + (page === 'atomix' ? atomixView() : page === 'twins' ? overview() : twinView(page));
@@ -283,9 +377,14 @@ app.addEventListener('click', event => {
   if (!button) return;
   if (button.hasAttribute('data-dish')) {
     document.getElementById('dish-'+button.dataset.dish)?.showModal();
+  } else if (button.dataset.factorToggle) {
+    const factor = button.dataset.factorToggle;
+    const current = selectedFactors();
+    const next = current.includes(factor) ? current.filter(value => value !== factor) : [...current,factor];
+    location.hash = pageHash('twins',next.length ? next : ['Dishes']);
   } else if (button.dataset.go) {
     const destination = button.dataset.go;
-    location.hash = destination === 'atomix' ? '' : destination;
+    location.hash = pageHash(destination);
   } else if (button.hasAttribute('data-select')) {
     const page = currentPage();
     if (!Object.hasOwn(twins,page)) return;

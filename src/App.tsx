@@ -1,7 +1,9 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Banknote, MapPin, Utensils } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router';
+import { Link, Navigate, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router';
 import { Home } from './Home';
+import { CatalogRestaurant } from './CatalogRestaurant';
+import { CatalogTwins } from './CatalogTwins';
 import { AtomixProfile } from './AtomixProfile';
 import { RuleOfThirdsProfile, savedRuleMeal } from './RuleOfThirdsProfile';
 import { KatzProfile, KatzTwins, KatzTwinProfile } from './Katz';
@@ -9,16 +11,35 @@ import { IrionDinner, IrionTwinProfile } from './IrionDinner';
 import { IrionProfile } from './IrionProfile';
 import { ruleTwinFood, twinDishPhotos } from './twin-food';
 import { TwinDishHighlights } from './TwinDishHighlights';
+import { compareTwin, readMatchFactors, selectableMatchFactors, walkingDirections, walkingLabel, type SelectableMatchFactor } from './twin-score';
+import { WeightedMatchBadge, WeightedMatchBreakdown } from './WeightedTwinMatch';
 import {
-  BookingStat, ChoiceSummary, Footer, Masthead, MatchRing, ScoreColumn,
+  BookingStat, ChoiceSummary, Footer, Masthead,
   RestaurantPhoto, SelectButton, Stat,
 } from './components';
 import {
-  formatPrice, isMealId, isTwinId, matchPoints, meals, restaurant, twins,
+  formatPrice, isMealId, isTwinId, meals, restaurant, twins,
   type Meal, type MealId, type Twin, type TwinId,
 } from './restaurants';
 
 const twinIds = Object.keys(twins).filter(isTwinId);
+const ruleFactorIcons = { Dishes: Utensils, Price: Banknote, Location: MapPin };
+// Pedestrian routes from NYC address points via FOSSGIS/OpenStreetMap, checked Dec. 3, 2026.
+const ruleWalks: Record<TwinId, number> = {
+  softbite: 2865.5, 'vert-frais': 2799.6, 'hi-collar': 4565,
+  yopparai: 3357.4, teruko: 3761, wakuwaku: 8293.4,
+  acre: 213.5, 'five-leaves': 305.9, 'nami-nori': 660.6, uzuki: 121.1,
+};
+
+function ruleMatch(id: TwinId, selected: readonly SelectableMatchFactor[]) {
+  const twin: Twin = twins[id];
+  const meal = meals[twin.meal];
+  const dishPoints = twin.dishes.reduce((total, dish, index) => total + dish.score / 100 * meal.weights[index], 0);
+  return compareTwin(selected, {
+    dishes: dishPoints / 60, dishEligible: !twin.addedForFactors, atmosphere: twin.atmosphere / 15,
+    price: twin.price, baseline: meal.price, walkSeconds: ruleWalks[id],
+  });
+}
 
 function Page({ title, step, back, children, footer }: {
   title: string;
@@ -38,31 +59,35 @@ function Page({ title, step, back, children, footer }: {
   );
 }
 
-function TwinCard({ id, rank }: { id: TwinId; rank: number }) {
+function TwinCard({ id, rank, result, search }: {
+  id: TwinId; rank: number; result: ReturnType<typeof ruleMatch>; search: string;
+}) {
   const twin: Twin = twins[id];
-  const { total } = matchPoints(twin);
+  const target = { pathname: '/twins/' + twin.meal + '/' + id, search };
+  const photo = ruleTwinFood[id] ?? twin.photo;
 
   return (
     <article className="card" data-tone={twin.tone}>
-      <Link className="card-top" to={`/twins/${twin.meal}/${id}`}>
+      <Link className="card-top" to={target}>
 
         <div>
           <span className="label">Twin {rank}</span>
           <h2>{twin.name}</h2>
         </div>
-        <MatchRing score={total} />
+        <WeightedMatchBadge total={result.total} />
       </Link>
-      {ruleTwinFood[id] && <RestaurantPhoto photo={ruleTwinFood[id]} kind="hero-photo" />}
+      {photo && <RestaurantPhoto photo={photo} kind="hero-photo" />}
       <div className="stats twin-facts">
-        <Stat label="Estimated per person" value={formatPrice(twin.price)} />
-        <BookingStat booking={twin.booking} />
+        <Stat label="Estimated per person" value={twin.price === null ? 'Unavailable' : formatPrice(twin.price)} />
+        {twin.booking ? <BookingStat booking={twin.booking} /> : <Stat label="Reservations" value="Unconfirmed" />}
       </div>
+      <p className="footnote">{walkingLabel(ruleWalks[id])} from Rule of Thirds · estimated</p>
       {twin.affiliation && <p className="card-affiliation"><span className="label">Same restaurant group</span></p>}
       <details className="card-breakdown">
         <summary>Match breakdown</summary>
-        <MatchVisual twin={twin} />
+        <WeightedMatchBreakdown result={result} />
       </details>
-      <Link className="card-more" to={`/twins/${twin.meal}/${id}`} aria-label={`View ${twin.name} match details`}>
+      <Link className="card-more" to={target} aria-label={`View ${twin.name} match details`}>
         View match details <ArrowRight aria-hidden="true" />
       </Link>
     </article>
@@ -70,20 +95,43 @@ function TwinCard({ id, rank }: { id: TwinId; rank: number }) {
 }
 
 function OverviewPage({ meal }: { meal: MealId }) {
+  const [params, setParams] = useSearchParams();
   const menu = meals[meal];
-  const ranked = twinIds
-    .filter((id) => twins[id].meal === meal)
-    .sort((a, b) => matchPoints(twins[b]).total - matchPoints(twins[a]).total);
+  const selected = readMatchFactors(params);
+  const ranked = twinIds.filter((id) => twins[id].meal === meal)
+    .map((id) => ({ id, result: ruleMatch(id, selected) }))
+    .filter(({ result }) => result.eligible)
+    .sort((a, b) => (b.result.total ?? -1) - (a.result.total ?? -1))
+    .slice(0, 3);
 
   return (
     <Page title={`${menu.label} Twins`} step="Compare" back={"/rule-of-thirds?meal=" + meal}>
       <div className="intro">
         <span className="eyebrow">Alternatives to {restaurant.name}</span>
         <h1>{menu.label} Twins</h1>
-        <p>Compare dishes, estimated prices and atmosphere for the same meal.</p>
+        <p>Compare {menu.label.toLowerCase()} by dishes, price, and walking distance.</p>
       </div>
+      <fieldset className="irion-filters">
+        <legend>Match on</legend>
+        {selectableMatchFactors.map((factor) => {
+          const Icon = ruleFactorIcons[factor];
+          return <button key={factor} type="button" aria-pressed={selected.includes(factor)} onClick={() => {
+            const next = new URLSearchParams(params);
+            next.delete('match');
+            for (const item of selectableMatchFactors) {
+              if (item === factor ? !selected.includes(item) : selected.includes(item)) next.append('match', item);
+            }
+            setParams(next, { replace: true });
+          }}><Icon aria-hidden="true" />{factor}</button>;
+        })}
+      </fieldset>
+      {selected.includes('Price') && <p>Within $10 of the {formatPrice(menu.price)} per-person sample order.</p>}
+      {selected.includes('Location') && <p>Within a 20-minute estimated walk.</p>}
+      <p role="status">{ranked.length} {ranked.length === 1 ? 'match' : 'matches'}</p>
+      {ranked.length < 3 && <p>Fewer than three reviewed restaurants meet every selected factor.</p>}
       <div className="cards">
-        {ranked.map((id, index) => <TwinCard id={id} rank={index + 1} key={id} />)}
+        {ranked.map(({ id, result }, index) => <TwinCard id={id} rank={index + 1} key={id}
+          result={result} search={params.toString()} />)}
       </div>
       <ChoiceSummary meal={meal} allowReset />
       {meal === 'dinner' && <p className="footnote">Dinner times were observed Nov. 10, 2026. Follow the booking links for current availability.</p>}
@@ -91,82 +139,46 @@ function OverviewPage({ meal }: { meal: MealId }) {
   );
 }
 
-function MatchVisual({ twin }: { twin: Twin }) {
-  const points = matchPoints(twin);
-  const factors = [
-    { name: 'Dishes', value: points.dishes, maximum: 60, color: 'dishes' },
-    { name: 'Price', value: points.price, maximum: 25, color: 'price' },
-    { name: 'Atmosphere', value: points.atmosphere, maximum: 15, color: 'atmosphere' },
-  ];
-
-  return (
-    <figure className="score-panel">
-      <figcaption>Match breakdown</figcaption>
-      <div className="score-columns">{factors.map(factor =>
-        <div className="score-column" key={factor.name} data-factor={factor.name === 'Atmosphere' ? 'Location' : factor.name}>
-          <ScoreColumn score={Math.round(factor.value / factor.maximum * 100)} label={factor.name} />
-          <small>{factor.value}/{factor.maximum} pts</small>
-        </div>)}</div>
-    </figure>
-  );
-}
-
-function MatchBreakdown({ twin }: { twin: Twin }) {
-  const menu = meals[twin.meal];
-  const points = matchPoints(twin);
-
-  return (
-    <section className="katz-card twin-profile-card">
-      <h2>How the match adds up</h2>
-      <MatchVisual twin={twin} />
-      <details className="score-guide"><summary>Scoring notes and sample orders</summary><div className="items">
-        <article className="item">
-          <div className="dish-top"><h3>Dishes</h3><span className="dish-score">{points.dishes}/60</span></div>
-          <p>Five dish comparisons.{twin.meal === 'brunch' ? ' The signature pancake is worth twice as much as each savory dish.' : ' Each dish carries the same weight.'}</p>
-          <details className="price-details">
-            <summary>See each dish’s contribution</summary>
-            <ul className="dish-contributions">
-              {twin.dishes.map((dish, index) => dish.score > 0 && (
-                <li key={menu.dishes[index].name}>
-                  <span>{menu.dishes[index].name}</span>
-                  <strong>{dish.score / 100 * menu.weights[index]} of {menu.weights[index]} points</strong>
-                  <small>{dish.score}% dish match</small>
-                </li>
-              ))}
-            </ul>
-            <p>Dish points are added together and rounded to the nearest whole point.</p>
-          </details>
-        </article>
-        <article className="item">
-          <div className="dish-top"><h3>Price</h3><span className="dish-score">{points.price}/25</span></div>
-          <p>{formatPrice(twin.price)} per person here and {formatPrice(menu.price)} at {restaurant.name}. A larger price gap lowers the score.</p>
-          <details className="price-details">
-            <summary>See the sample orders</summary>
-            <p>{menu.priceMethod} Estimates exclude drinks, tax and tip.</p>
-            <p><strong>{twin.name}.</strong> {twin.order}.</p>
-            <p><strong>{restaurant.name}.</strong> {menu.order}.</p>
-          </details>
-        </article>
-        <article className="item">
-          <div className="dish-top"><h3>Atmosphere</h3><span className="dish-score">{points.atmosphere}/15</span></div>
-          <p>{twin.atmosphereReason}</p>
-        </article>
-      </div>
-      </details><p className="footnote">Gather estimates the match from dishes, price and atmosphere.</p>
-      <details className="score-guide">
-        <summary>What do the dish percentages mean?</summary>
-        <p>100% means the same core dish, 75% a close preparation, 50% shared main ingredients with a different preparation, and 0% no comparable dish found on the reviewed menu.</p>
-      </details>
-    </section>
-  );
+function MatchBreakdown({ id, result, showDishNotes }: {
+  id: TwinId; result: ReturnType<typeof ruleMatch>; showDishNotes: boolean;
+}) {
+  const twin: Twin = twins[id];
+  const meal = meals[twin.meal];
+  const dishMaximum = result.dimensions[0].maximum;
+  const pointLabel = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+  return <section className="katz-card twin-profile-card">
+    <h2>How the match adds up</h2>
+    <WeightedMatchBreakdown result={result} />
+    <details className="score-guide"><summary>Scoring notes and sample orders</summary>
+      <p>Selected filters receive more weight. {twin.meal === 'brunch' ? 'The signature pancake carries twice the dish weight.' : 'The five dinner dish comparisons carry equal weight.'}</p>
+      {showDishNotes && <details className="price-details"><summary>See each dish’s contribution</summary>
+        <ul className="dish-contributions">
+          {twin.dishes.map((dish, index) => {
+            const maximum = meal.weights[index] / 60 * dishMaximum;
+            return <li key={meal.dishes[index].name}><span>{meal.dishes[index].name}</span>
+              <strong>{pointLabel.format(dish.score / 100 * maximum)} of {pointLabel.format(maximum)} points</strong></li>;
+          })}
+        </ul>
+      </details>}
+      <p><strong>Price.</strong> {meal.priceMethod} Estimates exclude drinks, tax and tip.</p>
+      <p><strong>{twin.name}.</strong> {twin.order}{twin.price === null ? '.' : ' · ' + formatPrice(twin.price) + ' per person.'}</p>
+      <p><strong>{restaurant.name}.</strong> {meal.order} · {formatPrice(meal.price)} per person.</p>
+      <p><strong>Atmosphere.</strong> {twin.atmosphereReason}</p>
+    </details>
+    <p>{walkingLabel(ruleWalks[id])} from Rule of Thirds · estimated. <a href={walkingDirections(restaurant.address, twin.address + ', ' + twin.area)}>Walking directions</a></p>
+  </section>;
 }
 
 function TwinPage({ id }: { id: TwinId }) {
+  const { search } = useLocation();
   const twin: Twin = twins[id];
   const menu: Meal = meals[twin.meal];
+  const selected = readMatchFactors(new URLSearchParams(search));
+  const result = ruleMatch(id, selected);
+  const signatureOnly = selected.includes('Location') && !selected.includes('Dishes');
 
   return (
-    <Page title={twin.name} step="Twin details" back={`/twins/${twin.meal}`} footer={
+    <Page title={twin.name} step="Twin details" back={`/twins/${twin.meal}${search}`} footer={
       <Footer note={`Records your ${menu.label.toLowerCase()} study choice.`}><SelectButton id={id} /></Footer>
     }>
       <section className="hero twin-hero" data-tone={twin.tone}>
@@ -175,25 +187,27 @@ function TwinPage({ id }: { id: TwinId }) {
           <h1>{twin.name}</h1>
           <p>{twin.area} · {twin.address}</p>
         </div>
-        <MatchRing score={matchPoints(twin).total} />
+        <WeightedMatchBadge total={result.total} />
       </section>
       {twin.affiliation && <p className="katz-card twin-profile-card"><a href={twin.affiliation} target="_blank" rel="noopener noreferrer">Same restaurant group · Sunday Hospitality</a></p>}
-      <RestaurantPhoto photo={twin.photo} kind="hero-photo" />
+      {twin.photo && <RestaurantPhoto photo={twin.photo} kind="hero-photo" />}
       <div className="stats twin-facts">
-        <Stat label="Estimated per person" value={formatPrice(twin.price)} detail={`Sample ${menu.label.toLowerCase()} order for two`} />
-        <BookingStat booking={twin.booking} />
+        <Stat label="Estimated per person" value={twin.price === null ? 'Unavailable' : formatPrice(twin.price)} detail={`Sample ${menu.label.toLowerCase()} order for two`} />
+        {twin.booking ? <BookingStat booking={twin.booking} /> : <Stat label="Reservations" value="Unconfirmed" />}
       </div>
-      <MatchBreakdown twin={twin} />
+      <MatchBreakdown id={id} result={result} showDishNotes={!signatureOnly} />
       <section className="katz-card twin-profile-card">
-        <h2>How the dishes compare</h2>
-        <TwinDishHighlights restaurant="Rule of Thirds" dishes={twin.dishes.map((dish, index) => ({
+        <h2>{signatureOnly ? 'Signature dishes' : 'How the dishes compare'}</h2>
+        {signatureOnly ? <TwinDishHighlights dishes={(twin.signatureDishes ?? twin.dishes
+          .filter((dish) => dish.score > 0).map((dish) => dish.name)).slice(0, 3)
+          .map((name) => ({ name, photo: twinDishPhotos[id]?.[name] }))} /> : <TwinDishHighlights restaurant="Rule of Thirds" dishes={twin.dishes.map((dish, index) => ({
           ...dish, reference: menu.dishes[index].name, photo: twinDishPhotos[id]?.[dish.name],
-        }))} />
+        }))} />}
       </section>
       <section className="katz-card twin-profile-card">
         <h2>Menu and sources</h2>
         <a className="primary twin-menu-action" href={twin.menu} target="_blank" rel="noopener noreferrer">Restaurant menu</a>
-        <p className="footnote twin-inspection-credit">NYC inspection database · CAMIS {twin.camis}</p>
+        {twin.camis && <p className="footnote twin-inspection-credit">NYC inspection database · CAMIS {twin.camis}</p>}
       </section>
       <ChoiceSummary meal={twin.meal} />
     </Page>
@@ -231,6 +245,9 @@ export function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/restaurants/:id" element={<CatalogRestaurant />} />
+      <Route path="/restaurants/:id/twins" element={<CatalogTwins />} />
+      <Route path="/restaurants/:id/twins/:twinId" element={<CatalogTwins />} />
       <Route path="/atomix" element={<AtomixProfile />} />
       <Route path="/katz" element={<KatzProfile />} />
       <Route path="/katz/twins" element={<KatzTwins />} />

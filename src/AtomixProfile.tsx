@@ -1,13 +1,13 @@
 import { Layers2, MapPin, Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { BookingAction, Footer, Masthead, RestaurantPhoto } from './components';
+import { BookingAction, Footer, Masthead, RestaurantPhoto, RestaurantWebsite } from './components';
+import { ProfilePriceBreakdown } from './ProfilePriceBreakdown';
 import { DishDialog } from './DishDialog';
 import { ProfileTabs } from './ProfileTabs';
 import { SocialMetrics } from './SocialMetrics';
-import { twinsHypeThreshold } from './hype';
+import { CompletedHypeRating } from './CompletedHypeRating';
 import type { Photo } from './restaurants';
 
-const hypeRating = 95;
 const counter = 'https://www.atomixnyc.com/counter';
 const menu = 'https://www.atomixnyc.com/current-menu';
 const booking = { platform: 'Tock', url: 'https://www.exploretock.com/atomixnyc' };
@@ -53,20 +53,11 @@ function Overview({ goTo }: { goTo: (name: string) => void }) {
       </dl>
       <p className="footnote">Venue-wide ratings snapshot. Google count from a <a href="https://inksight.us/atomix-new-york/">November 2026 listing</a>.</p>
     </section>
-    <section className="katz-card katz-hype" aria-labelledby="atomix-hype">
-      <h2 id="atomix-hype">Hype Rating</h2>
-      <strong className="katz-number">{hypeRating}%</strong>
-      <progress max={100} value={hypeRating} aria-label="Illustrative Hype Rating" />
-      <p className="footnote">Illustrative score</p>
-      <p>Hype Rating estimates demand from recent posts and engagement compared with similar restaurants.</p>
-      {hypeRating >= twinsHypeThreshold && <a className="primary" href="./Gather_Atomix_Restaurant_Twins.html?profile=unified#twins">
-        <Layers2 aria-hidden="true" /> Explore Restaurant Twins
-      </a>}
-      <details><summary>How Hype Rating works</summary><p>Gather would look at recent diner posts, distinct creators, and engagement. The example score is for the demo.</p></details>
-    </section>
+    <CompletedHypeRating venue="atomix" twins={<a className="primary" href="./Gather_Atomix_Restaurant_Twins.html?profile=unified#twins"><Layers2 aria-hidden="true" /> Explore Restaurant Twins</a>} />
     <section className="katz-card">
       <h2>Chef’s Counter tasting menu</h2>
-      <p><strong>$495 per person</strong> · Reported December 2026 price, including a 10% administrative fee.</p>
+      <ProfilePriceBreakdown rows={[['Chef’s Counter tasting menu per person', 495]]} />
+      <p>Reported December 2026 price, including a 10% administrative fee.</p>
       <p className="footnote">Check current pricing on Tock. <a href="https://www.quenelle.ai/blog/how-to-get-into-atomix-nyc">December pricing source</a></p>
       <button className="katz-text-button" type="button" onClick={() => goTo('Menu')}>See Chef’s Counter highlights</button>
     </section>
@@ -160,6 +151,7 @@ export function AtomixProfile() {
           <figcaption className="cover-credit"><a href={gallery}>Evan Sung / Atomix</a></figcaption>
         </figure>
         <p className="cover-address"><MapPin aria-hidden="true" />104 E 30th St, New York</p>
+        <RestaurantWebsite url="https://www.atomixnyc.com/" />
         <p><strong>Chef’s Counter</strong> · Dinner tasting menu</p>
       </section>
       <ProfileTabs panels={[

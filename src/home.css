@@ -47,6 +47,7 @@
   text-decoration: none;
 }
 .home-result:hover { background: var(--honey); }
+.home-result-area { margin-left: auto; color: var(--muted); text-align: right; }
 .home-intro { margin-bottom: 12px; padding: 0 3px; }
 .home-intro h1 { font-size: clamp(32px, 9vw, 36px); letter-spacing: -.065em; }
 .home-intro p { margin-top: 6px; }

@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "id": "zaab-zaab-elmhurst",
+  "camis": "50114438",
+  "name": "Zaab Zaab",
+  "aliases": [
+    "Zaab Zaab Woodside"
+  ],
+  "neighborhood": "Elmhurst",
+  "address": "76-04 Woodside Avenue, Elmhurst, NY 11373",
+  "cuisine": "Thai / Isan",
+  "coordinates": null,
+  "website": "https://zaabzaabnyc.com/woodside",
+  "photo": {
+    "url": "/images/sripraphai/zaab-spread.webp",
+    "alt": "Zaab Zaab food spread",
+    "credit": "Will Engelmann / The Infatuation",
+    "source": {
+      "label": "Will Engelmann / The Infatuation",
+      "url": "https://www.theinfatuation.com/new-york/reviews/zaab-zaab",
+      "checkedOn": "2026-12-03"
+    }
+  },
+  "hours": null,
+  "reservation": {
+    "type": "phone",
+    "phone": "631-526-1664",
+    "source": {
+      "label": "MICHELIN Guide booking guidance",
+      "url": "https://guide.michelin.com/gb/en/new-york-state/queens/restaurant/zaab-zaab?millesime=km573e",
+      "checkedOn": "2026-12-03"
+    }
+  },
+  "meals": [
+    {
+      "id": "dinner",
+      "label": "Dinner",
+      "format": "a_la_carte",
+      "hours": null,
+      "menu": {
+        "label": "Zaab Zaab ordering menu",
+        "url": "https://zaabzaabnyc.com/menu/woodside",
+        "checkedOn": "2026-12-03"
+      },
+      "priceChannel": "online_ordering",
+      "highlights": [
+        {
+          "name": "Pad Thai",
+          "price": {
+            "amount": 18
+          },
+          "tags": [
+            "pad thai",
+            "rice noodles",
+            "stir fried",
+            "tamarind"
+          ],
+          "photo": {
+            "url": "/images/sripraphai/zaab-pad-thai.jpg",
+            "alt": "Pad Thai at Zaab Zaab Woodside",
+            "credit": "Zaab Zaab Woodside menu",
+            "source": {
+              "label": "Zaab Zaab Woodside menu",
+              "url": "https://zaabzaabnyc.com/menu/woodside",
+              "checkedOn": "2026-12-03"
+            }
+          }
+        },
+        {
+          "name": "Pad See Ew",
+          "price": {
+            "amount": 18
+          },
+          "tags": [
+            "pad see ew",
+            "wide rice noodles",
+            "stir fried",
+            "soy sauce",
+            "pork collar",
+            "bacon"
+          ],
+          "photo": {
+            "url": "/images/sripraphai/zaab-pad-see-ew.jpg",
+            "alt": "Pad See Ew at Zaab Zaab Woodside",
+            "credit": "Zaab Zaab Woodside menu",
+            "source": {
+              "label": "Zaab Zaab Woodside menu",
+              "url": "https://zaabzaabnyc.com/menu/woodside",
+              "checkedOn": "2026-12-03"
+            }
+          }
+        },
+        {
+          "name": "Larb Ped Udon",
+          "price": {
+            "amount": 25
+          },
+          "tags": [
+            "larb",
+            "duck",
+            "lime",
+            "herbs"
+          ],
+          "signature": true
+        },
+        {
+          "name": "Kee Mow",
+          "price": {
+            "amount": 18
+          },
+          "tags": [
+            "pad kee mao",
+            "wide rice noodles",
+            "stir fried",
+            "thai basil"
+          ]
+        },
+        {
+          "name": "Keow Wan Gai (chicken green curry)",
+          "price": {
+            "amount": 18
+          },
+          "tags": [
+            "green curry",
+            "coconut curry",
+            "thai eggplant",
+            "chicken"
+          ],
+          "photo": {
+            "url": "/images/sripraphai/zaab-green-curry.jpg",
+            "alt": "Keow Wan Gai (chicken green curry) at Zaab Zaab Woodside",
+            "credit": "Zaab Zaab Woodside menu",
+            "source": {
+              "label": "Zaab Zaab Woodside menu",
+              "url": "https://zaabzaabnyc.com/menu/woodside",
+              "checkedOn": "2026-12-03"
+            }
+          }
+        }
+      ],
+      "sampleOrder": {
+        "items": [
+          {
+            "name": "Pad Thai",
+            "quantity": 1,
+            "unitPrice": 18
+          },
+          {
+            "name": "Pad See Ew",
+            "quantity": 1,
+            "unitPrice": 18
+          }
+        ],
+        "partySize": 2,
+        "total": 36,
+        "perPerson": 18,
+        "includes": "Listed base prices before add-ons, fees, drinks, tax, and tip.",
+        "source": {
+          "label": "Zaab Zaab location-specific menu",
+          "url": "https://zaabzaabnyc.com/menu/woodside",
+          "checkedOn": "2026-12-03"
+        },
+        "comparisonKey": "thai-two-noodle-mains"
+      },
+      "tastingMenuPrice": null
+    }
+  ],
+  "ratings": [],
+  "hype": null,
+  "socialPosts": [],
+  "socialMetrics": [],
+  "realityFindings": [],
+  "atmosphere": {
+    "summary": "A colorful, casual dining room serving Isan dishes suited to sharing, including hot pots and whole fish.",
+    "source": {
+      "label": "MICHELIN Guide",
+      "url": "https://guide.michelin.com/en/new-york-state/queens/restaurant/zaab-zaab",
+      "checkedOn": "2026-12-03"
+    }
+  }
+}

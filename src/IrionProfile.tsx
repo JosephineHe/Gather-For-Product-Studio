@@ -1,19 +1,21 @@
 import { Layers2, MapPin } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { BookingAction, Footer, Masthead, RestaurantPhoto } from './components';
+import { BookingAction, Footer, Masthead, RestaurantPhoto, RestaurantWebsite } from './components';
+import { ProfilePriceBreakdown } from './ProfilePriceBreakdown';
 import { DishDialog } from './DishDialog';
 import { ProfileTabs } from './ProfileTabs';
 import { SocialMetrics } from './SocialMetrics';
-import { twinsHypeThreshold } from './hype';
+import { CompletedHypeRating } from './CompletedHypeRating';
 import { irionDishes, irionMenu } from './irion-data';
 
-const hypeRating = 85;
 const irionSite = 'https://www.irionlic.com/';
 const booking = { platform: 'Resy', url: 'https://resy.com/cities/new-york-ny/venues/irion' };
 const address = '21-59 44th Drive, Long Island City, NY';
 const coverSource = 'https://www.theinfatuation.com/new-york/reviews/irion';
 const openingCoverage = 'https://ny.eater.com/restaurant-openings/414196/nyc-new-restaurant-openings-october-2026';
+const sampleOrder = [irionDishes[0], irionDishes[2], irionDishes[4]];
+const sampleTotal = sampleOrder.reduce((total, dish) => total + dish.price, 0);
 const ratings = [
   { label: 'Resy', score: '4.5 / 5', count: '48 reviews', source: 'https://www.amex-dining-explorer.com/restaurant/irion-new-york/' },
   { label: 'Uber Eats', score: '4.5 / 5', count: '2 delivery ratings', source: irionMenu },
@@ -43,22 +45,13 @@ function Overview({ goTo }: { goTo: (tab: string) => void }) {
       </dl>
       <p className="footnote">Ratings snapshot. Resy count via Amex Dining Explorer.</p>
     </section>
-    <section className="katz-card katz-hype" aria-labelledby="irion-hype">
-      <h2 id="irion-hype">Hype Rating</h2>
-      <strong className="katz-number">{hypeRating}%</strong>
-      <progress max={100} value={hypeRating} aria-label="Illustrative Hype Rating" />
-      <p className="footnote">Illustrative score</p>
-      <p>Hype Rating estimates demand from recent posts and engagement compared with similar restaurants.</p>
-      {hypeRating >= twinsHypeThreshold && <Link className="primary" to="/irion/twins">
-        <Layers2 aria-hidden="true" /> Explore Restaurant Twins
-      </Link>}
-      <details><summary>How Hype Rating works</summary><p>Gather would look at recent diner posts, distinct creators, and engagement. This score is for the demo.</p></details>
-    </section>
+    <CompletedHypeRating venue="irion" twins={<Link className="primary" to="/irion/twins"><Layers2 aria-hidden="true" /> Explore Restaurant Twins</Link>} />
     <section className="katz-card">
       <h2>What to order</h2>
       <p>Raw marinated crab · Gamjatang · Fried pork dumplings</p>
       <p><strong>$34.50 per person</strong> for a sample dinner for two.</p>
-      <p className="footnote">Based on ordering-menu prices, before drinks, tax, and tip.</p>
+      <ProfilePriceBreakdown rows={sampleOrder.map(({ name, price }) => [name, price])} total={sampleTotal} />
+      <p className="footnote">Based on ordering-menu prices, before drinks, tax, and tip. <a href={irionMenu}>Price source</a></p>
       <button className="katz-text-button" type="button" onClick={() => goTo('Menu')}>See menu highlights</button>
     </section>
     <section className="katz-card">
@@ -142,6 +135,7 @@ export function IrionProfile() {
           <figcaption className="cover-credit"><a href={coverSource}>IRION / The Infatuation</a></figcaption>
         </figure>
         <p className="cover-address"><MapPin aria-hidden="true" />21-59 44th Drive</p>
+        <RestaurantWebsite url={irionSite} />
       </section>
       <ProfileTabs panels={[
         { name: 'Overview', render: (goTo) => <Overview goTo={goTo} /> },

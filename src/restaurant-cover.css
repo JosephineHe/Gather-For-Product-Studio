@@ -12,6 +12,7 @@
 .seafood-seal svg { width: 38px; height: 38px; stroke: #452420; stroke-width: 1.6; }
 .cover-address { display: flex; align-items: center; gap: 6px; font-size: 14px; }
 .cover-address { margin: 15px 0; }
+.cover-story .cover-website { width: fit-content; max-width: 100%; min-height: 44px; padding-inline: 14px; }
 .dinner-facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); background: #c8e1f1; border-radius: 3px; padding: 12px 0; }
 .dinner-facts > * { display: grid; justify-items: center; gap: 3px; color: inherit; text-align: center; }
 .dinner-facts > * + * { border-left: 1px solid #cfc5b3; }

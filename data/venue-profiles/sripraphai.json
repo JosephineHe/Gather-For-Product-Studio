@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "id": "sripraphai",
+  "camis": "41461099",
+  "name": "SriPraPhai",
+  "aliases": [
+    "Sri Praphai",
+    "SriPraPhai Woodside"
+  ],
+  "neighborhood": "Woodside",
+  "address": "64-13 39th Avenue, Woodside, NY 11377",
+  "cuisine": "Thai",
+  "coordinates": null,
+  "website": "https://sripraphai.com/",
+  "photo": {
+    "url": "/images/sripraphai/sri-cover.webp",
+    "alt": "SriPraPhai food spread",
+    "credit": "Kate Previte / The Infatuation",
+    "source": {
+      "label": "Kate Previte / The Infatuation",
+      "url": "https://www.theinfatuation.com/new-york/reviews/sripraphai",
+      "checkedOn": "2026-12-03"
+    }
+  },
+  "hours": {
+    "timeZone": "America/New_York",
+    "periods": [
+      {
+        "days": [
+          "mon",
+          "tue",
+          "thu",
+          "fri",
+          "sat",
+          "sun"
+        ],
+        "opens": "11:30",
+        "closes": "20:30"
+      }
+    ],
+    "closedDays": [
+      "wed"
+    ],
+    "source": {
+      "label": "Official Woodside hours",
+      "url": "https://sripraphai.com/",
+      "checkedOn": "2026-12-03"
+    }
+  },
+  "reservation": {
+    "type": "phone",
+    "phone": "718-899-9599",
+    "source": {
+      "label": "Woodside reservation contact",
+      "url": "https://sripraphai.com/parties-and-groups",
+      "checkedOn": "2026-12-03"
+    }
+  },
+  "meals": [
+    {
+      "id": "dinner",
+      "label": "Dinner",
+      "format": "a_la_carte",
+      "hours": null,
+      "menu": {
+        "label": "SriPraPhai location-specific menu",
+        "url": "https://www.ubereats.com/store/sripraphai-thai-restaurant-woodsides/mbrHNfKpUfGEl_hiHFHmDg",
+        "checkedOn": "2026-12-03"
+      },
+      "priceChannel": "online_ordering",
+      "highlights": [
+        {
+          "name": "Pad Thai",
+          "price": {
+            "amount": 16.75
+          },
+          "tags": [
+            "pad thai",
+            "rice noodles",
+            "stir fried",
+            "tamarind"
+          ],
+          "photo": {
+            "url": "/images/sripraphai/sri-pad-thai.jpeg",
+            "alt": "SriPraPhai Pad Thai",
+            "credit": "SriPraPhai ordering-menu photo via Uber Eats",
+            "source": {
+              "label": "SriPraPhai ordering-menu photo via Uber Eats",
+              "url": "https://www.ubereats.com/store/sripraphai-thai-restaurant-woodsides/mbrHNfKpUfGEl_hiHFHmDg",
+              "checkedOn": "2026-12-03"
+            }
+          },
+          "description": "Stir-fried rice noodles with egg, sprouts, and peanuts.",
+          "category": "Noodles"
+        },
+        {
+          "name": "Pad See Ew",
+          "price": {
+            "amount": 16.25
+          },
+          "tags": [
+            "pad see ew",
+            "wide rice noodles",
+            "stir fried",
+            "soy sauce"
+          ],
+          "photo": {
+            "url": "/images/sripraphai/sri-pad-see-ew.jpeg",
+            "alt": "SriPraPhai Pad See Ew",
+            "credit": "SriPraPhai ordering-menu photo via Uber Eats",
+            "source": {
+              "label": "SriPraPhai ordering-menu photo via Uber Eats",
+              "url": "https://www.ubereats.com/store/sripraphai-thai-restaurant-woodsides/mbrHNfKpUfGEl_hiHFHmDg",
+              "checkedOn": "2026-12-03"
+            }
+          },
+          "description": "Wide rice noodles stir-fried with soy sauce.",
+          "category": "Noodles"
+        },
+        {
+          "name": "Green Curry",
+          "price": {
+            "amount": 16.75
+          },
+          "tags": [
+            "green curry",
+            "coconut curry",
+            "thai eggplant"
+          ],
+          "photo": {
+            "url": "/images/sripraphai/sri-green-curry.jpeg",
+            "alt": "SriPraPhai Green Curry",
+            "credit": "SriPraPhai ordering-menu photo via Uber Eats",
+            "source": {
+              "label": "SriPraPhai ordering-menu photo via Uber Eats",
+              "url": "https://www.ubereats.com/store/sripraphai-thai-restaurant-woodsides/mbrHNfKpUfGEl_hiHFHmDg",
+              "checkedOn": "2026-12-03"
+            }
+          },
+          "description": "Thai green curry with coconut milk and eggplant.",
+          "category": "Curries"
+        },
+        {
+          "name": "Southern Style Curry",
+          "price": {
+            "amount": 19.75
+          },
+          "tags": [
+            "southern thai curry",
+            "curry"
+          ],
+          "photo": {
+            "url": "/images/sripraphai/sri-southern-curry.jpeg",
+            "alt": "SriPraPhai Southern Style Curry",
+            "credit": "SriPraPhai ordering-menu photo via Uber Eats",
+            "source": {
+              "label": "SriPraPhai ordering-menu photo via Uber Eats",
+              "url": "https://www.ubereats.com/store/sripraphai-thai-restaurant-woodsides/mbrHNfKpUfGEl_hiHFHmDg",
+              "checkedOn": "2026-12-03"
+            }
+          },
+          "description": "A regional Southern Thai curry with a spicier profile.",
+          "category": "Curries"
+        }
+      ],
+      "sampleOrder": {
+        "items": [
+          {
+            "name": "Pad Thai",
+            "quantity": 1,
+            "unitPrice": 16.75
+          },
+          {
+            "name": "Pad See Ew",
+            "quantity": 1,
+            "unitPrice": 16.25
+          }
+        ],
+        "partySize": 2,
+        "total": 33,
+        "perPerson": 16.5,
+        "includes": "Listed base prices before add-ons, fees, drinks, tax, and tip.",
+        "source": {
+          "label": "SriPraPhai location-specific menu",
+          "url": "https://www.ubereats.com/store/sripraphai-thai-restaurant-woodsides/mbrHNfKpUfGEl_hiHFHmDg",
+          "checkedOn": "2026-12-03"
+        },
+        "comparisonKey": "thai-two-noodle-mains"
+      },
+      "tastingMenuPrice": null
+    }
+  ],
+  "ratings": [
+    {
+      "score": 4.5,
+      "scale": 5,
+      "reviewCount": 2307,
+      "source": {
+        "label": "Google Maps via Restaurant Voyage",
+        "url": "https://restaurant.voyage/business/sripraphai-woodside",
+        "checkedOn": "2026-12-03"
+      }
+    },
+    {
+      "score": 4,
+      "scale": 5,
+      "reviewCount": 2639,
+      "source": {
+        "label": "Yelp via Overlook Maps",
+        "url": "https://overlookmaps.com/places/sripraphai-woodside-8149950113742832",
+        "checkedOn": "2026-12-03"
+      }
+    },
+    {
+      "score": 4.3,
+      "scale": 5,
+      "reviewCount": 312,
+      "source": {
+        "label": "Tripadvisor",
+        "url": "https://www.tripadvisor.co.uk/Restaurant_Review-g48914-d426017-Reviews-SriPraPhai-Woodside_Queens_New_York.html",
+        "checkedOn": "2026-12-03"
+      }
+    }
+  ],
+  "hype": null,
+  "socialPosts": [
+    {
+      "title": "Dinner at SriPraPhai in Woodside",
+      "creator": "Wat Ompal Bai",
+      "url": "https://www.youtube.com/watch?v=M9aleZCWfaE",
+      "note": "The visit covers crispy watercress salad, chive cakes, Pad Thai, and jungle curry.",
+      "thumbnail": "/images/sripraphai/sri-video-visit.jpg",
+      "platform": "YouTube",
+      "publishedOn": null
+    },
+    {
+      "title": "Thai-licious America: Crispy Morning Glory Salad",
+      "creator": "Thailand Insider",
+      "url": "https://www.youtube.com/watch?v=m9AwAT4K0a4",
+      "note": "A feature on SriPraPhai's crispy greens salad, listed on the restaurant menu as Crispy Chinese Watercress Salad.",
+      "thumbnail": "/images/sripraphai/sri-video-watercress.jpg",
+      "platform": "YouTube",
+      "publishedOn": null
+    }
+  ],
+  "socialMetrics": [],
+  "realityFindings": [
+    {
+      "title": "Green curry brings real heat",
+      "finding": "The Infatuation found the coconut-rich green curry noticeably spicy and fragrant, while some bites of the roast duck were dry.",
+      "reviewPeriod": "Review sources checked December 3, 2026",
+      "sources": [
+        {
+          "label": "The Infatuation",
+          "url": "https://www.theinfatuation.com/new-york/reviews/sripraphai",
+          "checkedOn": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "title": "The menu rewards ordering beyond noodles",
+      "finding": "Diners call out crispy watercress salad alongside the noodles and curries. The Infatuation also recommends exploring regional dishes such as khao soi and pork leg over rice.",
+      "reviewPeriod": "Review sources checked December 3, 2026",
+      "sources": [
+        {
+          "label": "The Infatuation",
+          "url": "https://www.theinfatuation.com/new-york/reviews/sripraphai",
+          "checkedOn": "2026-12-03"
+        },
+        {
+          "label": "Tripadvisor",
+          "url": "https://www.tripadvisor.co.uk/Restaurant_Review-g48914-d426017-Reviews-SriPraPhai-Woodside_Queens_New_York.html",
+          "checkedOn": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "title": "A back garden for warm-weather meals",
+      "finding": "The Infatuation highlights the courtyard for summer meals. A separate dining guide reports waits at weekend dinner, so use the restaurant’s reservation contact if timing matters.",
+      "reviewPeriod": "Review sources checked December 3, 2026",
+      "sources": [
+        {
+          "label": "The Infatuation",
+          "url": "https://www.theinfatuation.com/new-york/reviews/sripraphai",
+          "checkedOn": "2026-12-03"
+        },
+        {
+          "label": "LovelyNYC",
+          "url": "https://lovelynyc.com/eat-drink/sripraphai/",
+          "checkedOn": "2026-12-03"
+        },
+        {
+          "label": "SriPraPhai",
+          "url": "https://sripraphai.com/",
+          "checkedOn": "2026-12-03"
+        }
+      ]
+    }
+  ],
+  "illustrativeSocialMetrics": {
+    "weeks": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "previousPosts": 19,
+    "topics": [
+      [
+        "Curries and heat",
+        45
+      ],
+      [
+        "Noodles and salads",
+        35
+      ],
+      [
+        "Visiting and seating",
+        20
+      ]
+    ]
+  }
+}

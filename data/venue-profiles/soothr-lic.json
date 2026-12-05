@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "soothr-lic",
+  "camis": "50175871",
+  "name": "Soothr LIC",
+  "aliases": [
+    "Soothr Long Island City"
+  ],
+  "neighborhood": "Long Island City",
+  "address": "25-20 43rd Avenue, Long Island City, NY 11101",
+  "cuisine": "Thai",
+  "coordinates": null,
+  "website": "https://soothrlic.com/",
+  "photo": null,
+  "hours": null,
+  "reservation": null,
+  "meals": [
+    {
+      "id": "dinner",
+      "label": "Dinner",
+      "format": "a_la_carte",
+      "hours": null,
+      "menu": {
+        "label": "Soothr LIC location-specific menu",
+        "url": "https://soothrlic.com/food-menu",
+        "checkedOn": "2026-12-03"
+      },
+      "priceChannel": "dine_in",
+      "highlights": [
+        {
+          "name": "Marinated Raw Crabs",
+          "price": {
+            "amount": 20
+          },
+          "tags": [
+            "raw crab",
+            "chili-lime marinade"
+          ],
+          "signature": true
+        },
+        {
+          "name": "Marinated Raw Shrimps",
+          "price": {
+            "amount": 14
+          },
+          "tags": [
+            "raw shrimp",
+            "chili-lime marinade"
+          ]
+        },
+        {
+          "name": "Chicken Khao Soi",
+          "price": {
+            "amount": 24
+          },
+          "tags": [
+            "khao soi",
+            "chicken",
+            "curry noodles"
+          ]
+        },
+        {
+          "name": "Soothr Jeeb Dumplings",
+          "price": {
+            "amount": 15
+          },
+          "tags": [
+            "dumplings",
+            "steamed"
+          ]
+        }
+      ],
+      "sampleOrder": {
+        "items": [
+          {
+            "name": "Marinated Raw Crabs",
+            "quantity": 1,
+            "unitPrice": 20
+          },
+          {
+            "name": "Chicken Khao Soi",
+            "quantity": 1,
+            "unitPrice": 24
+          }
+        ],
+        "partySize": 2,
+        "total": 44,
+        "perPerson": 22,
+        "includes": "Listed base prices before add-ons, fees, drinks, tax, and tip.",
+        "source": {
+          "label": "Soothr LIC location-specific menu",
+          "url": "https://soothrlic.com/food-menu",
+          "checkedOn": "2026-12-03"
+        }
+      },
+      "tastingMenuPrice": null
+    }
+  ],
+  "ratings": [],
+  "hype": null,
+  "socialPosts": [],
+  "socialMetrics": [],
+  "realityFindings": []
+}

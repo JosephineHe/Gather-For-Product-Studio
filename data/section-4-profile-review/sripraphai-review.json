@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "dateChecked": "2026-12-03",
+  "status": "ready_for_review",
+  "scope": "Research and assets only. Files in this folder are staged outside the prototype's published data and public assets.",
+  "profile": {
+    "venueId": "sripraphai",
+    "camis": "41461099",
+    "name": "SriPraPhai",
+    "cuisine": "Thai",
+    "neighborhood": "Woodside, Queens",
+    "displayAddress": "64-13 39th Avenue, Woodside, NY 11377",
+    "website": "https://sripraphai.com/",
+    "locationNote": "Use the official 64-13 address for the cover. The inspection permit lists 64-15. Community Board 2 lists 64-11, 64-13 and 64-15 for the same business.",
+    "addressSources": [
+      "https://sripraphai.com/",
+      "https://www.nyc.gov/assets/queenscb2/downloads/pdf/committee-agendas-minutes/2023/SLA-August-2023.pdf#page=1"
+    ],
+    "cover": "sri-cover.webp",
+    "overview": {
+      "sectionOrder": [
+        "Ratings",
+        "Hype Rating",
+        "What to order",
+        "Plan your visit"
+      ],
+      "ratings": [
+        {
+          "label": "Google Maps via Restaurant Voyage",
+          "score": 4.5,
+          "scale": 5,
+          "reviewCount": 2307,
+          "url": "https://restaurant.voyage/business/sripraphai-woodside"
+        },
+        {
+          "label": "Yelp via Overlook Maps",
+          "score": 4,
+          "scale": 5,
+          "reviewCount": 2639,
+          "url": "https://overlookmaps.com/places/sripraphai-woodside-8149950113742832"
+        },
+        {
+          "label": "Tripadvisor",
+          "score": 4.3,
+          "scale": 5,
+          "reviewCount": 312,
+          "url": "https://www.tripadvisor.co.uk/Restaurant_Review-g48914-d426017-Reviews-SriPraPhai-Woodside_Queens_New_York.html"
+        }
+      ],
+      "hype": {
+        "score": 75,
+        "type": "calibrated estimate",
+        "action": "Explore Restaurant Twins",
+        "evidenceFile": "../gather-hype-pilot.json"
+      },
+      "sampleOrder": {
+        "partySize": 2,
+        "items": [
+          {
+            "name": "Pad Thai",
+            "price": 16.75
+          },
+          {
+            "name": "Pad See Ew",
+            "price": 16.25
+          }
+        ],
+        "total": 33,
+        "perPerson": 16.5,
+        "note": "Online menu base prices before protein upgrades, fees, drinks, tax, and tip.",
+        "source": "https://www.ubereats.com/store/sripraphai-thai-restaurant-woodsides/mbrHNfKpUfGEl_hiHFHmDg"
+      },
+      "visit": {
+        "openDays": [
+          "Monday",
+          "Tuesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "11:30 AM",
+        "closes": "8:30 PM",
+        "closed": [
+          "Wednesday"
+        ],
+        "booking": {
+          "label": "Call Woodside to reserve",
+          "phone": "718-899-9599",
+          "href": "tel:+17188999599",
+          "source": "https://sripraphai.com/parties-and-groups"
+        },
+        "source": "https://sripraphai.com/"
+      }
+    },
+    "menu": {
+      "source": "https://www.ubereats.com/store/sripraphai-thai-restaurant-woodsides/mbrHNfKpUfGEl_hiHFHmDg",
+      "service": "Dinner",
+      "highlights": [
+        {
+          "name": "Pad Thai",
+          "price": 16.75,
+          "description": "Stir-fried rice noodles with egg, sprouts, and peanuts.",
+          "asset": "sri-pad-thai.jpeg"
+        },
+        {
+          "name": "Pad See Ew",
+          "price": 16.25,
+          "description": "Wide rice noodles stir-fried with soy sauce.",
+          "asset": "sri-pad-see-ew.jpeg"
+        },
+        {
+          "name": "Green Curry",
+          "price": 16.75,
+          "description": "Thai green curry with coconut milk and eggplant.",
+          "asset": "sri-green-curry.jpeg"
+        },
+        {
+          "name": "Southern Style Curry",
+          "price": 19.75,
+          "description": "A regional Southern Thai curry with a spicier profile.",
+          "asset": "sri-southern-curry.jpeg"
+        }
+      ]
+    },
+    "social": {
+      "videos": [
+        {
+          "title": "Dinner at SriPraPhai in Woodside",
+          "creator": "Wat Ompal Bai",
+          "url": "https://www.youtube.com/watch?v=M9aleZCWfaE",
+          "thumbnail": "sri-video-visit.jpg",
+          "note": "The visit covers crispy watercress salad, chive cakes, Pad Thai, and jungle curry."
+        },
+        {
+          "title": "Thai-licious America: Crispy Morning Glory Salad",
+          "creator": "Thailand Insider",
+          "url": "https://www.youtube.com/watch?v=m9AwAT4K0a4",
+          "thumbnail": "sri-video-watercress.jpg",
+          "note": "A feature on SriPraPhai's crispy greens salad, listed on the restaurant menu as Crispy Chinese Watercress Salad."
+        }
+      ],
+      "illustrativeMetrics": {
+        "label": "Illustrative metrics · 30-day demo report",
+        "weeks": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "previousPosts": 19,
+        "topics": [
+          [
+            "Curries and heat",
+            45
+          ],
+          [
+            "Noodles and salads",
+            35
+          ],
+          [
+            "Visiting and seating",
+            20
+          ]
+        ],
+        "note": "Sample data for the shared chart. These figures are not observed social counts and do not feed Hype Rating."
+      }
+    },
+    "reality": [
+      {
+        "title": "Green curry brings real heat",
+        "finding": "The Infatuation found the coconut-rich green curry noticeably spicy and fragrant, while some bites of the roast duck were dry.",
+        "sources": [
+          "https://www.theinfatuation.com/new-york/reviews/sripraphai"
+        ]
+      },
+      {
+        "title": "The menu rewards ordering beyond noodles",
+        "finding": "Diners call out crispy watercress salad alongside the noodles and curries. The Infatuation also recommends exploring regional dishes such as khao soi and pork leg over rice.",
+        "sources": [
+          "https://www.theinfatuation.com/new-york/reviews/sripraphai",
+          "https://www.tripadvisor.co.uk/Restaurant_Review-g48914-d426017-Reviews-SriPraPhai-Woodside_Queens_New_York.html"
+        ]
+      },
+      {
+        "title": "A back garden for warm-weather meals",
+        "finding": "The Infatuation highlights the courtyard for summer meals. A separate dining guide reports waits at weekend dinner, so use the restaurant’s reservation contact if timing matters.",
+        "sources": [
+          "https://www.theinfatuation.com/new-york/reviews/sripraphai",
+          "https://lovelynyc.com/eat-drink/sripraphai/",
+          "https://sripraphai.com/"
+        ]
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "id": "saranrom-thai",
+      "name": "Saranrom Thai",
+      "address": "81-10 Broadway, Elmhurst",
+      "pricePerPerson": 16.95,
+      "priceDifference": 0.45,
+      "straightLineKm": 1.39,
+      "dishes": [
+        "Pad Thai",
+        "Pad See Ew",
+        "Green Curry"
+      ],
+      "note": "All three core dishes are listed. Use the actual storefront photo rather than the official site's illustrative dish photos.",
+      "asset": "saranrom-storefront.jpg",
+      "menu": "https://order.online/store/-24784487/"
+    },
+    {
+      "id": "ayada-thai-elmhurst",
+      "name": "Ayada Thai",
+      "address": "77-08 Woodside Avenue, Elmhurst",
+      "pricePerPerson": 19,
+      "priceDifference": 2.5,
+      "straightLineKm": 1.04,
+      "dishes": [
+        "Pad Thai",
+        "Pad See Ew",
+        "Green Curry"
+      ],
+      "note": "All three core dishes are listed. The ordering menu describes the Pad See Ew as wide noodles with black soy, egg, and Chinese broccoli.",
+      "asset": "ayada-pad-thai.jpeg",
+      "menu": "https://www.ubereats.com/store/ayada-thai/6hHRhMpLQE2STL9QOCqZ6Q"
+    },
+    {
+      "id": "chao-thai",
+      "name": "Chao Thai",
+      "address": "85-03 Whitney Avenue, Elmhurst",
+      "pricePerPerson": 15.95,
+      "priceDifference": -0.55,
+      "straightLineKm": 1.74,
+      "dishes": [
+        "Pad Thai",
+        "Pad See Ew",
+        "Green Curry"
+      ],
+      "note": "All three core dishes are listed. The ordering menu describes the green curry as coconut milk, eggplant, basil, and bamboo shoots.",
+      "asset": "chao-pad-thai.jpeg",
+      "menu": "https://www.ubereats.com/store/chao-thai/yG2CJNglUMycQPRUztZsQQ"
+    },
+    {
+      "id": "zaab-zaab-elmhurst",
+      "name": "Zaab Zaab",
+      "address": "76-04 Woodside Avenue, Elmhurst",
+      "pricePerPerson": 18,
+      "priceDifference": 1.5,
+      "straightLineKm": 0.98,
+      "dishes": [
+        "Pad Thai",
+        "Pad See Ew with pork collar and bacon",
+        "Chicken green curry (Keow Wan Gai)"
+      ],
+      "note": "Comparable dishes with a more specific chicken green curry and a pork-collar-and-bacon Pad See Ew. The card photo is a representative spread.",
+      "asset": "zaab-spread.webp",
+      "menu": "https://zaabzaabnyc.com/menu/woodside"
+    }
+  ],
+  "filterPreview": {
+    "service": "Dinner",
+    "priceBasis": "One Pad Thai plus one Pad See Ew, split between two people, using online base prices.",
+    "dishes": {
+      "proposedTopThree": [
+        "saranrom-thai",
+        "ayada-thai-elmhurst",
+        "chao-thai"
+      ],
+      "explanation": "All three list Pad Thai, Pad See Ew and a classic green curry. Treat them as the preferred group; the exact order depends on dish comparison details. Zaab Zaab is a near match with more specific preparation and protein."
+    },
+    "price": {
+      "proposedTopThree": [
+        "saranrom-thai",
+        "chao-thai",
+        "zaab-zaab-elmhurst"
+      ],
+      "explanation": "Order by absolute price gap from $16.50 per person."
+    },
+    "location": {
+      "proposedTopThree": [
+        "zaab-zaab-elmhurst",
+        "ayada-thai-elmhurst",
+        "saranrom-thai"
+      ],
+      "explanation": "Straight-line distance within the comparable sit-down dinner pool. Khao Kang is a counter-service format and is outside that pool."
+    },
+    "multiple": {
+      "explanation": "Selected factors produce one ranked set of up to three venues. Rescale the 60/25/15 weights across the selected factors only. Use only venues with comparable evidence for the active factors."
+    }
+  },
+  "assets": [
+    {
+      "file": "assets/sri-cover.webp",
+      "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_1200,ar_4:3,g_center,f_webp/images/NYC_SriPraPhai_FoodGroup_KatePrevite_00001_aajia0",
+      "caption": "SriPraPhai food spread",
+      "credit": "Kate Previte / The Infatuation",
+      "source": "https://www.theinfatuation.com/new-york/reviews/sripraphai"
+    },
+    {
+      "file": "assets/sri-pad-thai.jpeg",
+      "url": "https://tb-static.uber.com/prod/image-proc/processed_images/4d86a3d970b153eb1161b6a7d9ca62d0/3093d07d5a810674a6d7adf26679874b.jpeg",
+      "caption": "SriPraPhai Pad Thai",
+      "credit": "SriPraPhai ordering-menu photo via Uber Eats",
+      "source": "https://www.ubereats.com/store/sripraphai-thai-restaurant-woodsides/mbrHNfKpUfGEl_hiHFHmDg"
+    },
+    {
+      "file": "assets/sri-pad-see-ew.jpeg",
+      "url": "https://tb-static.uber.com/prod/image-proc/processed_images/5c0dddd92e4c0037bfc95066a00a0cfa/3093d07d5a810674a6d7adf26679874b.jpeg",
+      "caption": "SriPraPhai Pad See Ew",
+      "credit": "SriPraPhai ordering-menu photo via Uber Eats",
+      "source": "https://www.ubereats.com/store/sripraphai-thai-restaurant-woodsides/mbrHNfKpUfGEl_hiHFHmDg"
+    },
+    {
+      "file": "assets/sri-green-curry.jpeg",
+      "url": "https://tb-static.uber.com/prod/image-proc/processed_images/45877e0ca6e3fc04003321f95c7d5467/3093d07d5a810674a6d7adf26679874b.jpeg",
+      "caption": "SriPraPhai Green Curry",
+      "credit": "SriPraPhai ordering-menu photo via Uber Eats",
+      "source": "https://www.ubereats.com/store/sripraphai-thai-restaurant-woodsides/mbrHNfKpUfGEl_hiHFHmDg"
+    },
+    {
+      "file": "assets/sri-southern-curry.jpeg",
+      "url": "https://tb-static.uber.com/prod/image-proc/processed_images/1a4993916c87c310f395f9d9e59a6c16/3093d07d5a810674a6d7adf26679874b.jpeg",
+      "caption": "SriPraPhai Southern Style Curry",
+      "credit": "SriPraPhai ordering-menu photo via Uber Eats",
+      "source": "https://www.ubereats.com/store/sripraphai-thai-restaurant-woodsides/mbrHNfKpUfGEl_hiHFHmDg"
+    },
+    {
+      "file": "assets/saranrom-storefront.jpg",
+      "url": "https://saranromthai.com/wp-content/themes/saranrom-thai/assets/images/restaurant/saranrom-thai-storefront-81-10-broadway-elmhurst.jpg",
+      "caption": "Saranrom Thai storefront",
+      "credit": "Saranrom Thai",
+      "source": "https://saranromthai.com/"
+    },
+    {
+      "file": "assets/ayada-pad-thai.jpeg",
+      "url": "https://tb-static.uber.com/prod/image-proc/processed_images/733ee19e5a74680973a9f2a950774357/4218ca1d09174218364162cd0b1a8cc1.jpeg",
+      "caption": "Ayada Thai Pad Thai",
+      "credit": "Ayada Thai Elmhurst ordering-menu photo via Uber Eats",
+      "source": "https://www.ubereats.com/store/ayada-thai/6hHRhMpLQE2STL9QOCqZ6Q"
+    },
+    {
+      "file": "assets/chao-pad-thai.jpeg",
+      "url": "https://tb-static.uber.com/prod/image-proc/processed_images/4e5aa3d8b434e3061e3d84fa838429f3/f47cec1eac1d3b43eccf2318d065819a.jpeg",
+      "caption": "Chao Thai Pad Thai",
+      "credit": "Chao Thai ordering-menu photo via Uber Eats",
+      "source": "https://www.ubereats.com/store/chao-thai/yG2CJNglUMycQPRUztZsQQ"
+    },
+    {
+      "file": "assets/zaab-spread.webp",
+      "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_1000,ar_4:3,g_center,f_webp/Studio_Session-057_fa7pbc",
+      "caption": "Zaab Zaab food spread",
+      "credit": "Will Engelmann / The Infatuation",
+      "source": "https://www.theinfatuation.com/new-york/reviews/zaab-zaab"
+    },
+    {
+      "file": "assets/sri-video-visit.jpg",
+      "url": "https://i.ytimg.com/vi/M9aleZCWfaE/hqdefault.jpg",
+      "caption": "Video thumbnail, SriPraPhai visit",
+      "credit": "Wat Ompal Bai / YouTube",
+      "source": "https://www.youtube.com/watch?v=M9aleZCWfaE"
+    },
+    {
+      "file": "assets/sri-video-watercress.jpg",
+      "url": "https://i.ytimg.com/vi/m9AwAT4K0a4/hqdefault.jpg",
+      "caption": "Video thumbnail, crispy morning glory salad feature",
+      "credit": "Thailand Insider / YouTube",
+      "source": "https://www.youtube.com/watch?v=m9AwAT4K0a4"
+    }
+  ]
+}
